@@ -16,7 +16,7 @@
   --line: #2a2a2a;
   --text: #f1f1ef;
   --muted: #9a9a96;
-  --yellow: #f3d23b;
+  --yellow: #ffd220;   /* from the logo */
 
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --gutter: clamp(16px, 4vw, 48px);
@@ -25,7 +25,7 @@
 
 /* Show only the active language. German is the default when JS is off. */
 html[lang="de"] [lang="en"],
-html[lang="en"] [lang="de"] { display: none !important; }
+html[lang="en"] [lang="de"]:not([data-keep]) { display: none !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -99,11 +99,7 @@ img { max-width: 100%; display: block; }
 }
 
 .hero-logo { margin: 0; line-height: 0; }
-.hero-logo img {
-  width: min(100%, 520px); height: auto;
-  /* The logo sits on pure black; this blends that black into the page background. */
-  mix-blend-mode: lighten;
-}
+.hero-logo img { width: min(100%, 600px); height: auto; }
 
 .hero-tag {
   margin: clamp(28px, 4vw, 44px) 0 0;
@@ -190,6 +186,9 @@ img { max-width: 100%; display: block; }
   .episode.upcoming .photo { display: none; }
   .episode.upcoming .ep-name { margin-bottom: 0; }
 }
+.ep-link { text-decoration: none; display: block; }
+.ep-link:hover .ep-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.ep-quote { margin: 0 0 12px; color: var(--muted); font-size: 16px; line-height: 1.45; }
 .more { font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--line); align-self: flex-start; }
 .more:hover { border-color: var(--yellow); }
 
@@ -253,3 +252,33 @@ img { max-width: 100%; display: block; }
 .legal h2 { margin: 32px 0 8px; font-size: 18px; }
 .legal p { margin: 0 0 1em; color: var(--muted); }
 .legal .back { display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--muted); text-decoration: none; }
+
+/* ---------- Interview pages ---------- */
+
+.interview { max-width: 46rem; margin: 0 auto; padding: clamp(32px, 6vw, 64px) var(--gutter) clamp(48px, 8vw, 96px); }
+.interview .back { display: inline-block; margin-bottom: clamp(32px, 6vw, 56px); font-size: 15px; color: var(--muted); text-decoration: none; }
+.interview .back:hover { color: var(--text); }
+.ep-title {
+  margin: 4px 0 28px;
+  font-size: clamp(64px, 16vw, 140px); font-weight: 900; font-stretch: 125%;
+  line-height: 0.85; letter-spacing: -0.03em; text-transform: uppercase; color: var(--yellow);
+}
+.interview .photo { width: 100%; max-width: 420px; max-height: 70vh; margin: 0 0 36px; }
+.notice {
+  margin: 0 0 32px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 15px; color: var(--muted);
+}
+.notice a { color: var(--text); }
+.intro { padding-bottom: 32px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.intro p { margin: 0 0 1em; font-size: clamp(19px, 2.2vw, 21px); line-height: 1.6; }
+.intro p:last-child { margin-bottom: 0; }
+.qa p { margin: 0 0 1em; font-size: 18px; line-height: 1.7; }
+.qa .q { margin: 2.2em 0 0.9em; font-weight: 700; line-height: 1.45; color: var(--yellow); }
+.qa .closing { margin-top: 2.6em; }
+.ep-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  margin-top: clamp(40px, 6vw, 64px); padding-top: 24px; border-top: 1px solid var(--line);
+}
+.ep-nav a { text-decoration: none; font-weight: 700; font-stretch: 112%; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; }
+.ep-nav a:hover { color: var(--yellow); }
+.interview + .help { margin-top: 0; }
