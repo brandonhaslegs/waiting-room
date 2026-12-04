@@ -98,14 +98,12 @@ img { max-width: 100%; display: block; }
   max-width: var(--max); margin: 0 auto;
 }
 
-.hero-title {
-  margin: 0;
-  font-weight: 900; font-stretch: 125%;
-  font-size: clamp(64px, 20vw, 230px);
-  line-height: 0.8; letter-spacing: -0.035em;
-  text-transform: uppercase; color: var(--yellow);
+.hero-logo { margin: 0; line-height: 0; }
+.hero-logo img {
+  width: min(100%, 520px); height: auto;
+  /* The logo sits on pure black; this blends that black into the page background. */
+  mix-blend-mode: lighten;
 }
-.hero-title span { display: block; }
 
 .hero-tag {
   margin: clamp(28px, 4vw, 44px) 0 0;
@@ -114,6 +112,11 @@ img { max-width: 100%; display: block; }
 }
 .hero-tag .sep { color: var(--muted); margin: 0 0.2em; }
 .nowrap { white-space: nowrap; }
+/* On phones, "berlin" gets its own line instead of a dangling separator. */
+@media (max-width: 559px) {
+  .hero-tag .nowrap { display: block; }
+  .hero-tag .sep { display: none; }
+}
 
 /* ---------- Sections ---------- */
 
