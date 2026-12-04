@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitmachen — Waiting Room</title>
+  <meta name="description" content="Waiting Room: ein Projekt über das Warten auf einen Therapieplatz in Berlin.">
+  <meta property="og:title" content="Waiting Room">
+  <meta property="og:description" content="über das warten auf einen therapieplatz | berlin">
+  <!-- TODO: once the site has a domain, use the full address here, e.g. https://example.de/images/og.jpg -->
+  <meta property="og:image" content="../../images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+  <script src="../../concepts.js" defer></script>
+</head>
+<body class="page">
+  <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
+  <main id="main" class="stack">
+    <section class="card join page-card" id="mitmachen" aria-labelledby="mitmachen-title">
+      <div class="topbar">
+        <a class="logo" href="index.html"><img src="../../images/chair.png" alt="" width="474" height="703"><span class="vh">Waiting Room</span></a>
+        <nav class="nav" aria-label="Seiten / Pages">
+          <a href="index.html"><span lang="de">Projekt</span><span lang="en">Project</span></a>
+          <a href="folgen.html"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
+          <a href="ueber-mich.html"><span lang="de">Über mich</span><span lang="en">About me</span></a>
+          <a href="hilfe.html"><span lang="de">Hilfe</span><span lang="en">Help</span></a>
+        </nav>
+        <div class="topbar-end">
+          <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+            <button type="button" data-set-lang="de">DE</button>
+            <button type="button" data-set-lang="en">EN</button>
+          </div>
+          <a class="pill dark" href="mitmachen.html" aria-current="page"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
+        </div>
+      </div>
+      <h1 class="card-title" id="mitmachen-title"><span lang="de">Mitmachen</span><span lang="en">Take part</span></h1>
+      <p class="join-text" lang="de">
+        Wartest du gerade auf einen Therapieplatz – oder hast du lange gewartet?
+        Ich freue mich, von dir zu hören.
+      </p>
+      <p class="join-text" lang="en">
+        Are you waiting for a therapy spot right now – or did you wait a long time?
+        I'd love to hear from you.
+      </p>
+      <div class="actions">
+        <span class="scribbled">
+          <!-- TODO: put the project's real email address here -->
+          <a class="pill yellow" href="mailto:hallo@example.com">
+            <span lang="de">Schreib mir</span><span lang="en">Write to me</span> →
+          </a>
+          <svg class="scribble" viewBox="0 0 240 90" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M30 52 C 18 30, 70 10, 128 9 C 186 8, 232 20, 229 45 C 226 70, 170 83, 112 82 C 58 81, 10 70, 14 47 C 17 29, 52 18, 92 15"/>
+          </svg>
+        </span>
+        <a class="pill outline" href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </section>
+    <aside class="card help" id="hilfe" aria-labelledby="help-title">
+      <h2 class="help-title" id="help-title">
+        <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
+      </h2>
+      <p lang="de">
+        Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
+        <a href="tel:08001110111">0800 111 0 111</a>,
+        <a href="tel:08001110222">0800 111 0 222</a> oder
+        <a href="tel:116123">116 123</a>.
+        Im Notfall: <a href="tel:112">112</a>.
+        Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
+        Termine für eine psychotherapeutische Sprechstunde.
+      </p>
+      <p lang="en">
+        TelefonSeelsorge is available around the clock, free and anonymous:
+        <a href="tel:08001110111">0800 111 0 111</a>,
+        <a href="tel:08001110222">0800 111 0 222</a> or
+        <a href="tel:116123">116 123</a>.
+        In an emergency: <a href="tel:112">112</a>.
+        Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
+        can arrange a first consultation with a psychotherapist.
+      </p>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <p class="micro">© 2026 Waiting Room</p>
+    <p class="footer-mid">Waiting Room — Berlin</p>
+    <nav class="micro" aria-label="Footer">
+      <a href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
+    </nav>
+  </footer>
+</body>
+</html>

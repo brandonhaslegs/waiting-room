@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Waiting Room — über das Warten auf einen Therapieplatz</title>
+  <title>Waiting Room | über das Warten auf einen Therapieplatz</title>
   <meta name="description" content="Waiting Room: ein Projekt über das Warten auf einen Therapieplatz in Berlin.">
   <meta property="og:title" content="Waiting Room">
   <meta property="og:description" content="über das warten auf einen therapieplatz | berlin">
@@ -16,178 +16,52 @@
   <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js"></script>
+  <script src="fontswitch.js"></script>   <!-- temporary: the font menu, bottom left -->
+  <script src="scrawl.js" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
 
-  <main id="main" class="stack">
-    <section class="card hero" id="top" aria-labelledby="site-title">
-      <header class="topbar">
-        <a class="logo" href="index.html"><img src="images/chair.png" alt="" width="474" height="703"><span class="vh">Waiting Room</span></a>
-        <nav class="nav" aria-label="Sections">
-          <a href="#projekt"><span lang="de">Projekt</span><span lang="en">Project</span></a>
-          <a href="#folgen"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
-          <a href="#about"><span lang="de">Über mich</span><span lang="en">About me</span></a>
-          <a href="#hilfe"><span lang="de">Hilfe</span><span lang="en">Help</span></a>
-        </nav>
-        <div class="topbar-end">
-          <div class="lang-toggle" role="group" aria-label="Sprache / Language">
-            <button type="button" data-set-lang="de">DE</button>
-            <button type="button" data-set-lang="en">EN</button>
-          </div>
-          <a class="pill dark" href="#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
-        </div>
-      </header>
-
-      <h1 class="mark" id="site-title">
-        <span class="vh">Waiting Room</span>
-        <span class="mark-art" aria-hidden="true">
-          <span class="mark-line">
-            <span class="bx up">W<i class="bx-l"><span lang="de">Warteliste</span><span lang="en">Waiting list</span></i></span>AI<span class="bx up">T<i class="bx-l"><span lang="de">Erstgespräch</span><span lang="en">First consultation</span></i></span>IN<span class="bx up">G<i class="bx-l">116 117</i></span>
-          </span>
-          <span class="mark-line two">
-            <img class="mark-chair" src="images/chair.png" alt="" width="474" height="703"><span class="bx">R<i class="bx-l"><span lang="de">Ablehnung</span><span lang="en">Rejection</span></i></span>OO<span class="bx">M<i class="bx-l"><span lang="de">Monate</span><span lang="en">Months</span></i></span>
-          </span>
-        </span>
-      </h1>
-
-      <div class="hero-text" id="projekt">
-        <!-- DRAFT COPY — rewrite in your own words. -->
-        <p lang="de">
-          Waiting Room ist ein Projekt über das Warten auf einen Therapieplatz in Berlin.
-          Zwischen dem ersten Anruf und der ersten Sitzung vergehen oft Monate –
-          eine Zeit, über die kaum jemand spricht.
-        </p>
-        <p lang="en">
-          Waiting Room is a project about waiting for a therapy spot in Berlin.
-          Months often pass between the first call and the first session –
-          a stretch of time hardly anyone talks about.
-        </p>
-        <p class="hero-sub" lang="de">Hier erzählen Menschen, wie sich dieses Warten anfühlt.</p>
-        <p class="hero-sub" lang="en">Here, people talk about what that waiting feels like.</p>
-      </div>
-
-      <p class="corner corner-l micro"><span lang="de">Interviews / Warten / Berlin</span><span lang="en">Interviews / Waiting / Berlin</span></p>
-      <p class="corner corner-r micro">Waiting Room 01—02</p>
-    </section>
-
-    <section class="card episodes" id="folgen" aria-labelledby="folgen-title">
-      <div class="huge-wrap">
-        <h2 class="huge" id="folgen-title"><span lang="de">Folgen</span><span lang="en">Episodes</span></h2>
-        <a class="float-card" href="jenni.html">
-          <img class="photo" src="images/02-jenni.jpg" alt="Portrait von Jenni">
-          <span class="float-label">
-            <span class="tag"><span lang="de">Neu</span><span lang="en">New</span></span>
-            <b>Jenni</b>
-            <span><span lang="de">Interview lesen</span><span lang="en">Read the interview</span> →</span>
-          </span>
-        </a>
-      </div>
-
-      <div class="tracks-head micro" aria-hidden="true">
-        <span>Nr.</span>
-        <span><span lang="de">Folge</span><span lang="en">Episode</span></span>
-        <span><span lang="de">Zitat</span><span lang="en">Quote</span></span>
-        <span><span lang="de">Lesezeit</span><span lang="en">Reading time</span></span>
-      </div>
-      <ol class="tracks">
-        <li>
-          <a class="track" href="jonah.html">
-            <span class="t-no"><span class="vh">Waiting Room </span>01</span>
-            <span class="t-name"><img class="photo" src="images/01-jonah.jpg" alt=""> Jonah</span>
-            <span class="t-quote" lang="de">„Hi, mein Name ist Jonah, und ich brauche Hilfe.“</span>
-            <span class="t-quote" lang="en">“Hi, my name is Jonah, and I need help.”</span>
-            <span class="t-time"><span lang="de">12 Min.</span><span lang="en">13 min</span></span>
-            <span class="t-go" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a class="track" href="jenni.html">
-            <span class="t-no"><span class="vh">Waiting Room </span>02</span>
-            <span class="t-name"><img class="photo" src="images/02-jenni.jpg" alt=""> Jenni <span class="tag"><span lang="de">Neu</span><span lang="en">New</span></span></span>
-            <span class="t-quote" lang="de" data-keep>„Aber es sieht keiner, wie es wirklich ist.“</span>
-            <span class="t-time"><span lang="de">10 Min.</span><span lang="en">10 min, German</span></span>
-            <span class="t-go" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <div class="track soon">
-            <span class="t-no"><span class="vh">Waiting Room </span>03</span>
-            <span class="t-name"><span class="t-ph" aria-hidden="true"></span> <span lang="de">Bald</span><span lang="en">Soon</span></span>
-            <span class="t-quote">—</span>
-            <span class="t-time">—</span>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <div class="duo">
-      <section class="card about" id="about" aria-labelledby="about-title">
-        <h2 class="card-title" id="about-title"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
-        <div class="about-body">
-          <!-- Replace with: <img class="photo" src="images/me.jpg" alt="…"> -->
-          <div class="about-photo placeholder" role="img" aria-label="Foto / Photo"></div>
-          <div>
-            <p class="todo" lang="de">[Ein paar Sätze über dich: wer du bist und warum du dieses Projekt machst.]</p>
-            <p class="todo" lang="en">[A few lines about you: who you are and why you're making this project.]</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="card join" id="mitmachen" aria-labelledby="mitmachen-title">
-        <h2 class="card-title" id="mitmachen-title"><span lang="de">Mitmachen</span><span lang="en">Take part</span></h2>
-        <p class="join-text" lang="de">
-          Wartest du gerade auf einen Therapieplatz – oder hast du lange gewartet?
-          Ich freue mich, von dir zu hören.
-        </p>
-        <p class="join-text" lang="en">
-          Are you waiting for a therapy spot right now – or did you wait a long time?
-          I'd love to hear from you.
-        </p>
-        <div class="actions">
-          <span class="scribbled">
-            <!-- TODO: put the project's real email address here -->
-            <a class="pill yellow" href="mailto:hallo@example.com">
-              <span lang="de">Schreib mir</span><span lang="en">Write to me</span> →
-            </a>
-            <svg class="scribble" viewBox="0 0 240 90" aria-hidden="true" preserveAspectRatio="none">
-              <path d="M30 52 C 18 30, 70 10, 128 9 C 186 8, 232 20, 229 45 C 226 70, 170 83, 112 82 C 58 81, 10 70, 14 47 C 17 29, 52 18, 92 15"/>
-            </svg>
-          </span>
-          <a class="pill outline" href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram ↗</a>
-        </div>
-      </section>
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><img src="images/chair-mark.png" alt="Waiting Room" width="81" height="120"></a>
+    <nav class="nav" aria-label="Seiten / Pages">
+      <a href="interviews.html">Interviews</a>
+      <a href="projekt.html"><span lang="de">Projekt</span><span lang="en">Project</span></a>
+      <a href="hilfe.html"><span lang="de">Hilfe</span><span lang="en">Help</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
     </div>
+  </header>
 
-    <aside class="card help" id="hilfe" aria-labelledby="help-title">
-      <h2 class="help-title" id="help-title">
-        <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
-      </h2>
-      <p lang="de">
-        Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> oder
-        <a href="tel:116123">116 123</a>.
-        Im Notfall: <a href="tel:112">112</a>.
-        Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
-        Termine für eine psychotherapeutische Sprechstunde.
-      </p>
-      <p lang="en">
-        TelefonSeelsorge is available around the clock, free and anonymous:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> or
-        <a href="tel:116123">116 123</a>.
-        In an emergency: <a href="tel:112">112</a>.
-        Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
-        can arrange a first consultation with a psychotherapist.
-      </p>
-    </aside>
+  <main id="main">
+    <section class="hero" id="top">
+      <h1 class="mark"><span class="mark-a">Waiting</span> <span class="mark-b">Room</span></h1>
+      <figure class="hero-object">
+        <span class="chair"><img class="hero-chair" src="images/chair.png" alt="" width="474" height="703"></span>
+        <figcaption class="hero-tag">
+          <span lang="de">über das warten auf einen therapieplatz</span>
+          <span lang="en">on waiting for a therapy spot</span>
+          <span class="nowrap"><span class="sep">|</span> berlin</span>
+        </figcaption>
+      </figure>
+      <!-- The latest interview: update this when a new one goes up. -->
+      <a class="teaser latest" href="jenni.html">
+        <img class="photo" src="images/02-jenni.jpg" alt="" width="48" height="60">
+        <span class="teaser-text">
+          <span class="teaser-label"><span lang="de">Neues Interview</span><span lang="en">New interview</span></span>
+          <span class="scrawl" data-scrawl="jenni"><span class="vh">Jenni</span></span>
+          <span class="teaser-quote" lang="de" data-keep>„Aber es sieht keiner, wie es wirklich ist.“</span>
+        </span>
+      </a>
+    </section>
+
   </main>
 
   <footer class="site-footer">
-    <p class="micro">© 2026 Waiting Room</p>
-    <p class="footer-mid">Waiting Room — Berlin</p>
-    <nav class="micro" aria-label="Footer">
+    <p>© 2026 Waiting Room</p>
+    <nav aria-label="Footer">
       <a href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>

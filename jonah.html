@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jonah — Waiting Room</title>
+  <title>Jonah | Waiting Room</title>
   <meta name="description" content="Waiting Room 01: Jonah über die Jahre, in denen er einen Therapieplatz gesucht hat.">
   <meta property="og:title" content="Waiting Room 01: Jonah">
   <meta property="og:description" content="Waiting Room 01: Jonah über die Jahre, in denen er einen Therapieplatz gesucht hat.">
@@ -14,58 +14,46 @@
   <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js"></script>
+  <script src="fontswitch.js"></script>   <!-- temporary: the font menu, bottom left -->
+  <script src="scrawl.js" defer></script>
+  <script src="lightbox.js" defer></script>
 </head>
-<body class="ep-jonah">
-  <a class="skip" href="#text"><span lang="de">Zum Text</span><span lang="en">Skip to the text</span></a>
+<body>
+  <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
 
-  <main id="main" class="stack">
-    <header class="card ep-hero">
-      <div class="ep-stage">
-        <div class="topbar">
-          <a class="logo" href="index.html"><img src="images/chair.png" alt="" width="474" height="703"><span class="vh">Waiting Room</span></a>
-          <nav class="nav" aria-label="Sections">
-            <a href="index.html#projekt"><span lang="de">Projekt</span><span lang="en">Project</span></a>
-            <a href="index.html#folgen"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
-            <a href="index.html#about"><span lang="de">Über mich</span><span lang="en">About me</span></a>
-            <a href="#hilfe"><span lang="de">Hilfe</span><span lang="en">Help</span></a>
-          </nav>
-          <div class="topbar-end">
-            <div class="lang-toggle" role="group" aria-label="Sprache / Language">
-              <button type="button" data-set-lang="de">DE</button>
-              <button type="button" data-set-lang="en">EN</button>
-            </div>
-            <a class="pill dark" href="index.html#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
-          </div>
-        </div>
-        <img class="photo ep-portrait" src="images/01-jonah.jpg" alt="Portrait von Jonah">
-        <h1 class="ep-name"><span class="vh">Waiting Room 01: </span>Jonah</h1>
-        <p class="ep-side micro" aria-hidden="true">Waiting Room 01 — Interview — Berlin</p>
-        <p class="ep-facts micro">Nr. 01<br><span lang="de">12 Min. Lesezeit</span><span lang="en">13 min read</span></p>
-        <a class="ep-scroll micro" href="#text"><span lang="de">Lesen</span><span lang="en">Read</span> ↓</a>
-      </div>
-      <div class="ep-strip">
-        <p class="ep-strip-a micro"><span lang="de">Inhaltshinweis</span><span lang="en">Content note</span></p>
-        <div class="ep-strip-b">
-          <p class="notice" lang="de">In diesem Gespräch geht es um Depression, Suizidgedanken, einen Psychiatrieaufenthalt und Sucht. <a href="#hilfe">Hilfe findest du unten.</a></p>
-          <p class="notice" lang="en">This conversation covers depression, suicidal thoughts, a stay in a psychiatric hospital and addiction. <a href="#hilfe">Where to find help is listed below.</a></p>
-        </div>
-      </div>
-    </header>
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><img src="images/chair-mark.png" alt="Waiting Room" width="81" height="120"></a>
+    <nav class="nav" aria-label="Seiten / Pages">
+      <a href="interviews.html">Interviews</a>
+      <a href="projekt.html"><span lang="de">Projekt</span><span lang="en">Project</span></a>
+      <a href="hilfe.html"><span lang="de">Hilfe</span><span lang="en">Help</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
 
-    <article class="card ep-text" id="text">
-      <aside class="ep-meta micro" aria-label="Folge / Episode">
-        <p>Waiting Room 01</p>
-        <p class="meta-name">Jonah</p>
-        <p><span lang="de">12 Min. Lesezeit</span><span lang="en">13 min read</span></p>
-        <a class="meta-top" href="#main">↑ <span lang="de">Nach oben</span><span lang="en">Back to top</span></a>
-      </aside>
+  <main id="main">
+    <article class="interview">
+      <header class="ep-head">
+      <a class="back" href="interviews.html">← <span lang="de">Alle Interviews</span><span lang="en">All interviews</span></a>
+      <p class="ep-num">01</p>
+      <h1 class="ep-title scrawl" data-scrawl="jonah"><span class="vh">Jonah</span></h1>
+      <img class="photo" src="images/01-jonah.jpg" alt="Portrait von Jonah">
+      <p class="notice" lang="de">In diesem Gespräch geht es um Depression, Suizidgedanken, einen Psychiatrieaufenthalt und Sucht. <a href="hilfe.html">Hier findest du Hilfe.</a></p>
+      <p class="notice" lang="en">This conversation covers depression, suicidal thoughts, a stay in a psychiatric hospital and addiction. <a href="hilfe.html">Here is where to find help.</a></p>
+      </header>
       <div class="ep-body">
       <div lang="de">
       <div class="intro">
         <p>Jonah und ich kennen uns schon einige Jahre. Sein Atelier hat damals einem Freund von uns gehört, ich war ewig nicht mehr hier. Während Jonah mir einen Tee macht, schaue ich mich um. Überall stehen Ölfarben (Jonah sagt, ich soll aufpassen, wo ich langgehe). An den Wänden stehen unfertige Bilder, im Raum verteilt liegen Skizzen. Neben der Tür ist eine Art Altar aufgebaut (Jonah’s Worte, nicht meine). Dort liegen eine Schlangenhaut, ein alter Reisepass, ein Aschenbecher, ein Buch von Byung-Chul Han mit dem Titel: “Palliativgesellschaft Schmerz heute”.</p>
         <p>Jonah ist ein guter Erzähler, ich stelle nur wenige Fragen, wir reden über 1,5 Stunden.  Er zeigt mir am Ende noch Skizzen und Zeichnungen, die er während der letzten Jahre gemalt hat. Immer wiederkehrend das Motiv des Ouroboros.</p>
         <p>Die Schlange, die sich selbst verschlingt.</p>
-        <img class="photo" src="images/01-jonah-snake.jpg" alt="Schlangenhäute in Jonahs Atelier" loading="lazy">
+        <figure class="fig fig-pair">
+          <img class="photo" src="images/01-jonah-snake.jpg" alt="Schlangenhäute in Jonahs Atelier" loading="lazy">
+          <img class="photo" src="images/01-jonah-sketchbook.jpg" alt="Jonah blättert in einem Skizzenbuch" loading="lazy">
+        </figure>
       </div>
       <div class="qa">
         <p class="q">Danke Jonah, dass du dir heute Zeit nimmst. Magst du dich kurz vorstellen?</p>
@@ -77,37 +65,43 @@
         <p>Das war mein Satz. Dann wurde ich weitergeleitet. An das Erstgespräch bei der Institution kann ich mich gar nicht erinnern. Ich weiß nur, dass irgendwann, so drei, vier Monate später, die Zusage kam.”</p>
         <p class="q">Das heißt, du hattest erst mal ein Erstgespräch und kamst dann auf eine Warteliste? Drei bis vier Monate sind ja, vor allem in so einer akuten Phase, echt eine lange Zeit.</p>
         <p>“Ja, das war dann so der Pandemiebeginn, da war eh einfach super viel los. Ich steckte damals auch noch in einer Trennung. Mir ging es sau schlecht. Ich hatte aber gleichzeitig ganz komische Hochphasen und ich war sehr oft sehr euphorisiert. Zwar habe ich in der Zeit keinen Alkohol getrunken, aber sehr viel gekifft. Irgendwie gab es halt immer wieder mal gute Momente. Ich glaube, im Inneren ging es mir aber katastrophal.”</p>
+        <img class="photo fig-m l" src="images/01-jonah-drawings.jpg" alt="Jonahs Zeichnungen in einer Schublade" loading="lazy">
         <p class="q">Wie hast du dich während der Therapie gefühlt?</p>
         <p>“Ich wusste ja gar nicht, wie das geht und ich musste mich erst mal reingrooven, dass man nur 50 Minuten Sprechzeit hat. Mir wurde aber auch eigentlich nicht wirklich erklärt, was für eine Therapieform ich da mache. Ich war dann irgendwann so lost und sauer. Weil, ich rede hier die ganze Zeit nur von mir, aber mir wird nichts an die Hand gegeben. Ich meinte so: Ich habe gute Freunde. Das ist mein größter Luxus, ich habe verdammt gute Freunde, die hören mir auch zu. Warum sitze ich hier? Mir geht es keinen Meter besser. Dann wurde mir das irgendwann mal erklärt, und ich so: Ah, okay.”</p>
         <p class="q">Wurde dir erklärt, dass du eine tiefenpsychologische Therapie machst?</p>
         <p>“Genau, und dass die Resultate da halt ein bisschen länger dauern. Und ich war so: Ja, okay, good to know. Aber ich hätte irgendwie mehr Hands-on gebraucht. Aber gut, ich wusste gar nicht, was ich brauche. Ich habe ja nur gemerkt: Mir geht es nicht besser. Ich hatte irgendwann meine Zweifel, weil es dann hieß, ich muss auch noch abstinent werden. Da war ich kurz davor, die Therapie abzubrechen. Ich dachte immer, ich bin nicht süchtig nach Gras. Ich wollte mir das nicht eingestehen. Ich sollte dann auch noch Urin-Tests abgeben. Ich fand aber auch einfach dieses Prinzip so whack. Das war für mich so ein Vertrauensbruch. Ich hab mich dann aber trotzdem drauf eingelassen. Und dann, genau ab dem Zeitpunkt, wo die Therapie so langsam Wirkung gezeigt hat, wurde sie einfach pausiert.</p>
         <p>Ich war damals Student, ich komme aus Luxemburg und hatte eine Krankenversicherung aus dem Ausland. Nach meinem Abschluss hatte ich dann aber keinen Studentenstatus mehr. Naja, das war so Februar, Anfang 2021. Und im Oktober 2021 sollte ich dann an einer anderen Universität in Berlin starten. Dann hieß es, man kann einen Pausierungsantrag oder so stellen, der maximal sechs Monate geht. Bei mir waren es aber sieben Monate bis zum nächsten Studium.”</p>
         <p class="q">Und dir wurde keine Alternative vorgeschlagen oder Hilfe angeboten?</p>
+        <blockquote class="pull" aria-hidden="true"><p>Dann war mein Therapieplatz weg.</p></blockquote>
         <p>“Nein. Und dann habe ich einen Anruf bekommen, dass ich den Platz verliere, weil der Pausierungsantrag eben nur für sechs Monate gilt. Dann war mein Therapieplatz weg. Mir ging es zu dem Zeitpunkt wirklich überhaupt nicht gut. Ich war in einer ganz schlimmen Verfassung. Ich habe mich auch noch mehr geschämt, weil ich mich ständig gefragt habe: Lag der Fehler bei mir?</p>
+        <blockquote class="pull pull-side" aria-hidden="true"><p>Ich saß jeden Tag alleine in einer wunderschönen Wohnung.</p></blockquote>
         <p>Naja, das war auch dasselbe Jahr, in dem ich nochmal versucht habe, einen neuen Therapeuten zu finden. Ich hatte zu der Zeit auch Angst vor mir selbst, weil ich wirklich gemerkt habe: Okay … Depression kenne ich, seit ich 14 bin, oder 15. Aber in dem Sommer 2021 wurden diese ganzen suizidalen Visionen zu Fantasien. Also wirklich etwas, was ich mir immer deutlicher gewünscht habe. Ich saß jeden Tag alleine in einer wunderschönen Wohnung. Boah, alle hatten Spaß. Es ist Sommer, es ist gutes Wetter. Freunde sind morgens zu mir in die Wohnung gekommen sind, haben mich aus dem Bett geklingelt und mir Essen vorbeigebracht haben, weil ich einfach seit drei Tagen nichts gegessen hatte. Ich habe in der Zeit auch ein paar Freunde verloren, weil ich einfach ein Pflegefall wurde. Genau, und deswegen hatte ich dann irgendwann gesagt: Bis hierhin, mir reicht's. Ich hab gemerkt, ich muss sofort Hilfe suchen.”</p>
         <p>“Ich bin dann aus irgendeinem Grund, weil ich völlig verzweifelt war, zu meinen Eltern nach Luxemburg gefahren. Da bin ich dann am Esstisch nochmal so richtig zusammengebrochen. Dann war ich in der Psychiatrie, zwei Wochen stationär. Komplette Katastrophe.</p>
         <p class="q">Warum war das eine Katastrophe?</p>
         <p>“Ich glaube ich hab in zwei Wochen, nicht mal 15 Minuten mit dem Therapeuten gesprochen. Der Arzt, der mich in der Notaufnahme aufgenommen hat, meinte, er wird sich um mich kümmern. Zwei Tage später war ich auf der Station und dann hieß es, der macht jetzt erstmal eine Woche Urlaub. Das war alles ein Fiebertraum. Plötzlich stehst du da, hinter dir wird die Tür zugezogen, und du bist so: Wo bin ich hier? Wie konnte es so weit kommen?</p>
         <p>Ich hab mich selber eingewiesen und hätte jeden Tag gehen können, aber ich bin dann zwei Wochen geblieben. Ich habe mir die Station mit den harten Notfällen geteilt. Das heißt, ich war mit Leuten auf einer Station, die an einer sehr starken Schizophrenie erkrankt sind, mit krassen Alkoholikern. Leute, die schon einiges hinter sich hatten. Das war aber auch irgendwo interessant, und ich habe dann irgendwie gelernt … denen geht es nochmal 10.000 Mal schlimmer als mir. Ich habe dann einfach gesagt: Okay, ich ziehe das hier durch, vielleicht bringt es mir ja für irgendwas was. Aber das war eine Katastrophe auf der Station. Da ist so viel kranker Scheiß passiert.”</p>
+        <img class="photo" src="images/01-jonah-cutter.jpg" alt="Das Cuttermesser auf dem Boden des Ateliers" loading="lazy">
         <p>“Dieses Cuttermesser - <em>Jonah deutet auf ein Messer auf dem Tisch neben uns - </em>das hatte ich damals mit. Ich hatte einen Zeichenblock dabei, und ich spitze meine Bleistifte immer mit diesem Cuttermesser. Meine Sachen wurden nicht durchsucht. Alle anderen mussten sogar ihr Handykabel abgeben, alles. Ich durfte mein Handykabel behalten. In die Tasche wurde nicht geguckt, und ich hatte dieses Cuttermesser dabei. Und das Ding ist, bei uns konnte man keine Türen abschließen. Ich saß ganz oft außerhalb von meinem Zimmer und habe gezeichnet. Und irgendwann komme ich zurück in mein Zimmer, und das Cuttermesser fehlt. Ich habe mega Panik bekommen. Wenn ich jetzt zu dieser Schwester gehe und sage: Ich hatte eigentlich ein Cuttermesser dabei, und das fehlt jetzt … Ich hatte richtig Angst. Ich meine, rechtlich wäre mir nie was passiert. Aber trotzdem … Ich habe so geschwitzt. Es war auch die heißeste Phase des Jahres. In der geschlossenen Psychiatrie, wo man keine Fenster öffnen kann, bei 37 Grad Außentemperatur. Das war alles so wild, ich hatte nicht mal ein Kopfkissen.”</p>
         <p class="q">Was, du hattest kein Kopfkissen?</p>
         <p>“Ich hatte kein Kopfkissen, die hatten einfach keine mehr. Naja, jedenfalls fehlt da jetzt das Cuttermesser. Und dann ist mir plötzlich aufgefallen: Es ist mir einfach in so eine Sofaritze gefallen, in meinem Zimmer. Und als ich das dann wiedergefunden habe – Halleluja, Alter. Dieser Gedanke, stell dir vor, mir fehlt dieses Cuttermesser hier in der Psychiatrie.”</p>
         <p class="q">Oh Gott, ja.</p>
         <p>“Naja, es war irgendwie alles verrückt. Ich habe viele Dinge in die Psychiatrie reingeschmuggelt. Ich hatte ja Freigang, 30 Minuten am Tag. Das hat gereicht, dass ich in die Mall gegenüber gehen konnte. Und ich habe auch von den anderen Leuten Einkaufszettel bekommen, was sie sich gewünscht haben. Martin <em>(Name geändert)</em> zum Beispiel, der hat sich unbedingt Street Fighter 2 gewünscht. Für die Playstation. Der hatte eine Sammlung an Spielen, aber nicht mal eine Playstation. Die Krankenschwester hatte ihm alle Spiele abgenommen. Und anstatt in meiner kurzen Zeit irgendwas Geiles zu essen zu holen, bin ich einfach in die Multimedia-Abteilung gerannt. Street Fighter 2. Nicht 3, nicht 1, es sollte 2 sein. Sehr wichtig. Wir wurden beim Reinkommen nicht abgetastet. Dann habe ich mir das wirklich in den Schritt gepackt. Und dann gab es eine offizielle Übergabe. Für Street Fighter 2. Herrlich, das war irgendwie gut.”</p>
-        <img class="photo" src="images/01-jonah-studio.jpg" alt="Jonah im Atelier" loading="lazy">
+        <figure class="fig fig-xl fig-left"><img class="photo" src="images/01-jonah-studio.jpg" alt="Jonah im Atelier" loading="lazy"></figure>
         <p class="q">Und wie ging es dann weiter, als du entlassen wurdest?</p>
         <p>“Naja, ich glaube, ich habe mich da belogen. Ich dachte, es muss mir jetzt besser gehen, weil, was soll denn jetzt sonst noch kommen? Wenn das nicht mal hilft, was hilft denn dann? Und dann bin ich mit meiner damaligen Freundin zusammengezogen, dann kam die neue Uni, und ab da ist dann alles schiefgegangen. Ich habe mich aber immer noch um Therapieplätze beworben. Keine Ahnung, 20 Erstgespräche, immer nur Ablehnung, hier und da. Keine Plätze frei, nix. Mir ging es immer schlechter. Dann bin ich irgendwann in meine zweite suizidale Phase gekommen. Das war alles so zwischen 2022 und 2024. Letztes Jahr im Winter, Frühling ging es mir richtig schlecht.”</p>
         <p class="q">Du hast also quasi monate-, jahrelang Therapieplätze gesucht?</p>
         <p>“Ich habe es jahrelang versucht, aber es hat nicht funktioniert. Dann habe ich versucht, eine Tagesklinik zu finden. Da gab es dann aber das nächste Problem: Ich war selbstständig. Und die Krankenkasse übernimmt erst ab sechs Wochen die Arbeitsunfähigkeit. Ich war so: Ah, okay, dann würde ich gerne die sechs Wochen Programm machen. Ich rufe also bei der TK an und die sagen: „Ja, nee, dafür zahlen Sie zu wenig Beitrag.“ Und es waren ja schon so 280 Euro im Monat als Selbstständiger. Zu dem Zeitpunkt war außerdem klar, dass ich Ende des Jahres meine Wohnung aufgeben muss. Das war August 2024. Also: ich muss eigentlich dringend in die Tagesklinik, aber kann ich mir das überhaupt leisten?”</p>
         <p class="q">Und die Klinik hat da auch keine Unterstützung angeboten?</p>
         <p>“Nein, die meinten, die können da nichts machen. Ich musste dann aus meiner Wohnung raus und hatte keine neue. Dann habe ich halt in meinem Atelier geschlafen, auf einer Luftmatratze. Das war eine Katastrophe. So beschissen. In der schlimmsten Phase musste ich also eine Wohnung finden und nebenher immer noch einen Therapieplatz. Ich bin immer über die 116 117 gegangen, für die Therapievermittlung. Irgendwann habe ich einen Termin bekommen, hätte den aber anscheinend nochmal telefonisch bestätigen müssen. Das habe ich aber nicht gelesen. Und dann wurde ich da blockiert. Wenn ich jetzt, heute noch, mit meinem Telefon die 116 117 wähle, dann steht da, dass die Nummer blockiert ist. Was ich auch krass finde.”</p>
+        <img class="photo fig-m" src="images/01-jonah-stool.jpg" alt="Jonah auf seinem Hocker im Atelier" loading="lazy">
         <p class="q">Ja, je nachdem, in was für einer psychischen Verfassung man gerade ist, ist man einfach nicht in der Lage, Telefonate zu führen. Gerade Telefonate sind ja auch nochmal …</p>
         <p>“... eine krasse Überwindung. Irgendwann hatte ich dann auf einmal Glück und habe einen Therapieplatz angeboten bekommen. Insgesamt war ich so zwei bis drei Jahre auf der Suche. Dann hatte ich endlich eine Therapeutin. Ich fand sie nicht so toll, aber es war das Beste, was ich hatte. Naja, dann trennt sich meine Partnerin von mir. Und plötzlich kriege ich auch noch die Nachricht, dass ich meinen Therapieplatz wieder verloren habe. Die Therapeutin hat in einer Gemeinschaftspraxis gearbeitet und wurde plötzlich gekündigt. Die Praxisleiterin hat mich damals kontaktiert. Sie würden versuchen, alle Patienten weiterzuvermitteln, weil die Praxis selbst keine Kapazitäten hätte. Und dann stand ich da wieder: ohne Therapie. Dann war meine Therapie halt Alkohol und so. Schön zum Berliner Winter, natürlich super.</p>
         <p>Irgendwann habe ich aber nochmal einen Rückruf von der Praxisleiterin bekommen. Sie meinte, sie habe sich meine Akte durchgelesen, und es gibt diverse Gründe, warum sie mich unbedingt als Patienten haben will. Seitdem bin ich bei ihr. Sie ist die beste Therapeutin, die ich jemals hatte. Sie hat nochmal eine neue Diagnostik gemacht und mich auch an einen Psychiater weiterempfohlen.”</p>
+        <blockquote class="pull" aria-hidden="true"><p>Wie viele Menschen gibt es, die eigentlich nicht mehr können, weil sie einfach alleine sind?</p></blockquote>
         <p>“Und ich glaube, was super wichtig war, in der ganzen Phase, immer gute Freunde zu haben. Ich habe aufgrund meiner Gesundheit auch manche Leute verloren. Unter anderem zwei tolle Partnerinnen. Man macht ja nicht nur Therapie für sich selbst, man macht auch Therapie, um umgänglich für andere Menschen zu sein. Mir wird ganz viel von meinen Freunden gegeben, und dann ist es das Mindeste …</p>
+        <img class="photo l" src="images/01-jonah-dark.jpg" alt="Jonah im Halbdunkel" loading="lazy">
         <p>Ich konnte mir gar keine Zukunft mehr für mich vorstellen, und das ist natürlich auch einfach anstrengend für andere Leute. Ich meine, das ist ja das Beschissene an Depressionen. Leute können einem keine Vorwürfe machen, und gleichzeitig muss man aber auch irgendwann… Ja, irgendwann steht man sonst alleine da, weil man kaum mehr tragbar ist für sein Umfeld. Zwischen 15 und 20 war mein Leben absolut scheiße. Ich habe mir damals versprochen: Ich will nie wieder so werden. Ja, ich habe eine chronische Depression, die wird mich noch lange begleiten. Aber du musst halt einen Umgang damit finden. Du musst irgendwie wissen, wohin mit dir, weil sonst stehst du wirklich alleine da, und ey, dann wird's wieder düster. Immer dann, wenn ich alleine war, dann wurde es düster. Und ich glaube, das ist Tatsache, ohne es genau zu wissen: Wie viele Menschen gibt es, die eigentlich nicht mehr können, weil sie einfach alleine sind? Und ich will das nicht mehr, ich will das einfach nicht mehr erleben. Nie wieder.”</p>
         <p class="q closing">Danke Jonah, für deine Offenheit.</p>
-        <img class="photo" src="images/01-jonah-sketchbook.jpg" alt="Jonah blättert in einem Skizzenbuch" loading="lazy">
       </div>
       </div>
       <div lang="en">
@@ -115,7 +109,10 @@
         <p>Jonah and I have known each other for a few years. His studio used to belong to a mutual friend of ours, and I haven't been here in ages. While Jonah makes me some tea, I look around. There are oil paints everywhere (Jonah tells me to watch where I step). Unfinished paintings lean against the walls, sketches are scattered around the room. Next to the door, there's something resembling an altar (Jonah's words, not mine). There's a snakeskin, an old passport, an ashtray, and a book by Byung-Chul Han titled <em>The Palliative Society: Pain Today</em>.</p>
         <p>Jonah is a good storyteller. I barely have to ask any questions. We talk for an hour and a half. At the end, he shows me some sketches and drawings he's made over the past few years. One motif keeps coming back: the ouroboros.</p>
         <p>The snake devouring itself.</p>
-        <img class="photo" src="images/01-jonah-snake.jpg" alt="Snake skins in Jonah’s studio" loading="lazy">
+        <figure class="fig fig-pair">
+          <img class="photo" src="images/01-jonah-snake.jpg" alt="Snake skins in Jonah’s studio" loading="lazy">
+          <img class="photo" src="images/01-jonah-sketchbook.jpg" alt="Jonah leafing through a sketchbook" loading="lazy">
+        </figure>
       </div>
       <div class="qa">
         <p class="q">Thanks for taking time today, Jonah. Would you like to briefly introduce yourself?</p>
@@ -127,6 +124,7 @@
         <p>That was my line. Then they referred me to someone. I honestly can't remember the initial assessment appointment. For all I know, at some point, three or four months later, I got the confirmation that they'd take me on.”</p>
         <p class="q">So you had an initial assessment and then went on a waiting list? Three to four months is a pretty long time, especially when you're going through an acute crisis.</p>
         <p>“Yeah, that was around the beginning of the pandemic, so everything was already completely overwhelmed. I was also going through a breakup at the time. I was doing so bad. At the same time, though, I had these really strange highs. I was euphoric a lot of the time. I wasn't drinking alcohol during that period, but I was smoking a lot of weed. Somehow, there were always these moments when things felt good. But I think deep down, I was miserable.</p>
+        <img class="photo fig-m l" src="images/01-jonah-drawings.jpg" alt="Jonah’s drawings in a drawer" loading="lazy">
         <p class="q">How did you feel during therapy?</p>
         <p>“I had no idea how any of it worked, so I first had to get used to the fact that you only get 50 minutes to talk. Nobody really explained what kind of therapy I was doing, either. At some point, I was just completely lost and angry. Because I'm sitting here talking about myself all the time, but nobody's actually giving me anything to work with. I said: I've got good friends. That's my biggest luxury. I have fucking amazing friends, and they'll listen to me, too. So why am I sitting here? I don't feel any better. Eventually, someone explained it to me, and I was like: Oh, okay.”</p>
         <p class="q">Did they explain that you were doing psychodynamic therapy?</p>
@@ -135,12 +133,15 @@
         <p>And then, just as the therapy was finally starting to have an effect, they put it on hold.</p>
         <p>I was a student back then. I'm from Luxembourg and had health insurance from abroad. But after I graduated, I wasn’t a student anymore. This was around February, early 2021. I was supposed to start at another university in Berlin in October 2021. They told me I could apply for some kind of therapy pause, which could last up to six months. I had seven months before my next program started.</p>
         <p class="q">And they didn't suggest an alternative or offer you any help?</p>
+        <blockquote class="pull" aria-hidden="true"><p>Just like that, my therapy place was gone.</p></blockquote>
         <p>“No. Then I got a phone call telling me I was going to lose my place because the suspension was only valid for six months. Just like that, my therapy place was gone. I was in a really, really bad place at the time. I was in a terrible place. And I felt even more ashamed because I kept asking myself: Was this somehow my fault?</p>
+        <blockquote class="pull pull-side" aria-hidden="true"><p>I was sitting alone every day in this beautiful apartment.</p></blockquote>
         <p>Anyway, that was also the year I tried to find another therapist. I was actually scared of myself at that point because I could really feel it: Okay … I've known depression since I was 14, maybe 15. But in the summer of 2021, all these suicidal visions started turning into fantasies. Something I was actually beginning to want more and more. I was sitting alone every day in this beautiful apartment. Man, everyone else was having fun. It was summer, the weather was good. Friends would come over in the morning, ring my doorbell until I got out of bed, and bring me food because I hadn't eaten in three days. I also lost a few friends during that time because I basically became someone who needed constant care. And that's why, at some point, I said: That’s enough, I’ve realised I needed to get help immediately.”</p>
         <p>“For some reason I was so desperate, I went to stay with my parents in Luxembourg. That's where I completely broke down again, at the dinner table. Then I ended up in a psychiatric hospital for two weeks as an inpatient. A complete disaster.”</p>
         <p class="q">Why was it a disaster?</p>
         <p>“I don't think I spoke to the therapist for more than 15 minutes in those two weeks. The doctor who admitted me through the emergency department told me he would look after me. Two days later, I was in the hospital, and then they told me he was going on vacation for a week. The whole thing was a fever dream. Suddenly you're standing there, the door closes behind you, and you're thinking: Where am I? How did it come to this?</p>
         <p>I admitted myself voluntarily and could have left every single day, but I stayed for two weeks. I was in there with people who were in really serious crisis. People with severe schizophrenia, people with severe alcohol addiction. People who'd already been through a lot. But somehow, it was interesting, too. I somehow learned that … these people were having it 10,000 times worse than I was. So I just thought: Okay, I'll see this through, maybe I'll get something out of it. But that ward was a disaster. So much seriously fucked-up shit happened there.”</p>
+        <img class="photo" src="images/01-jonah-cutter.jpg" alt="The box cutter on the studio floor" loading="lazy">
         <p>“This box cutter — <em>Jonah points to a knife on the table next to us</em> — I actually had that with me back then. I'd brought a sketchbook, and I always sharpen my pencils with a box cutter. They never searched my belongings. Everyone else even had to hand over their charging cables, everything. I was allowed to keep mine. Nobody checked my bag, and I had this box cutter with me.</p>
         <p>And the thing is, we couldn't lock the doors. I would often sit outside my room drawing. Then one day I came back to my room, and the box cutter was gone. I completely panicked. If I went to a nurse and said: Actually, I had a box cutter with me, and now it's missing … I was really scared. I mean, legally, nothing would ever have happened to me. But still … I was sweating like crazy. It was also the hottest time of the year. A locked psychiatric ward where you can't open the windows, with outside temperatures of 37 degrees Celsius. The whole thing was so wild. I didn't even have a pillow.”</p>
         <p class="q">What? You didn't have a pillow?</p>
@@ -149,7 +150,7 @@
         <p>“Anyway, the whole thing was insane. I smuggled all kinds of things into the hospital. I was allowed out for 30 minutes a day. That was enough time to go to the mall across the street. Other patients would give me shopping lists of things they wanted, too.</p>
         <p>Martin <em>(name changed)</em>, for example, desperately wanted Street Fighter 2. For the PlayStation. He had a whole collection of games but didn't even have a PlayStation. The nurse had confiscated all his games. So instead of using my short break to get myself something nice to eat, I just ran straight to the electronics department. Street Fighter 2. Not 3, not 1. It had to be 2. Very important.</p>
         <p>They didn't pat us down when we came back in. So I literally stuffed it down my pants. And then there was an official handover. Of Street Fighter 2. Yeah, that was pretty nice.”</p>
-        <img class="photo" src="images/01-jonah-studio.jpg" alt="Jonah in the studio" loading="lazy">
+        <figure class="fig fig-xl fig-left"><img class="photo" src="images/01-jonah-studio.jpg" alt="Jonah in the studio" loading="lazy"></figure>
         <p class="q">And what happened after you were discharged?</p>
         <p>“Well, I think I lied to myself. I thought I had to be feeling better now, because what else was supposed to happen? If this doesn't help, what will? Then I moved in with my girlfriend at the time, started at the new university, and from that point on, everything went wrong.</p>
         <p>I kept applying for therapy places. I don't know, maybe 20 initial consultations and always just got rejected. No spaces available, nothing. I kept getting worse. Then, I entered my second suicidal phase. This was all between 2022 and 2024. Last winter, going into spring, I was doing really badly.”</p>
@@ -160,59 +161,43 @@
         <p>“No. They said there was nothing they could do. Then I had to move out of my apartment and didn't have anywhere else to go. So I started sleeping in my studio, on an air mattress. It was a disaster. So shitty.</p>
         <p>So at the worst point of my life, I had to find somewhere to live while still trying to find a therapist. I kept going through 116 117, the or therapy referrals. Eventually, I got an appointment, but apparently I was supposed to confirm it again over the phone. I hadn't read that part. And then I got blocked.</p>
         <p>Even now, if I call 116 117 from my phone, it tells me that the number has been blocked. Which I also find pretty crazy.“</p>
+        <img class="photo fig-m" src="images/01-jonah-stool.jpg" alt="Jonah on his stool in the studio" loading="lazy">
         <p class="q">Yeah, depending on what kind of mental state you're in, sometimes you're simply not capable of making phone calls. And phone calls can be particularly difficult in themselves …</p>
         <p>“… a massive hurdle. Eventually, I got lucky and was offered a place in therapy. In total, I'd been looking for somewhere for about two or three years.</p>
         <p>Finally, I had a therapist. She wasn’t that great, but she was the best I had. Anyway, then my partner broke up with me. And suddenly I got another message telling me I'd lost my therapy place again.</p>
         <p>The therapist had been working at a group practice and was suddenly dismissed. The head of the practice contacted me at the time. They said they'd try to refer all the patients elsewhere because the practice itself didn't have the capacity to take them on. And there I was again: without therapy.</p>
         <p>So alcohol became my therapy. Just in time for a Berlin winter. Just brilliant.</p>
         <p>At some point, though, I got another call back from the head of the practice. She told me she'd read through my file and that there were several reasons why she really wanted to take me on as a patient. I've been seeing her ever since. She's the best therapist I've ever had. She did a completely new assessment and also recommended that I see a psychiatrist.”</p>
+        <blockquote class="pull" aria-hidden="true"><p>How many people are out there who simply can't go on anymore just because they're alone?</p></blockquote>
         <p>“And I think one thing that was incredibly important throughout that whole period was having good friends around me. I've also lost people because of my health. Two wonderful partners, among others.</p>
         <p>You don't just go to therapy for yourself. You also go to therapy so you can be someone other people can actually be around. My friends give me so much, and the least I can do is …</p>
+        <img class="photo l" src="images/01-jonah-dark.jpg" alt="Jonah in the half-dark" loading="lazy">
         <p>I couldn't even imagine a future for myself anymore, and that's obviously exhausting for other people. I mean, that's the shitty thing about depression. People can't really blame you for it, but at the same time, at some point … yeah, you end up completely alone because you're barely bearable for the people around you.</p>
         <p>Between the ages of 15 and 20, my life was absolutely shit. Back then, I promised myself: I never want to be like that again.</p>
         <p>Yeah, I have chronic depression. It's going to be with me for a long time. But you have to find a way to deal with it. You have to somehow figure out what to do with yourself, because otherwise you'll really be alone. And then, man, things get dark again.</p>
         <p>Whenever I was alone, things got dark. And I think this is actually true, although I can't say for sure: How many people are out there who simply can't go on anymore just because they're alone?</p>
         <p>I don't want that anymore. I just don't want to experience that again. Never again.”</p>
         <p class="q closing">Thank you, Jonah, for being so open.</p>
-        <img class="photo" src="images/01-jonah-sketchbook.jpg" alt="Jonah leafing through a sketchbook" loading="lazy">
       </div>
       </div>
-      <nav class="ep-nav" aria-label="Folgen">
-        <span></span>
-        <a href="jenni.html"><span lang="de">Nächste Folge: Jenni</span><span lang="en">Next episode: Jenni</span> →</a>
+      <nav class="ep-nav ep-nav-next" aria-label="Interviews">
+        <a class="teaser" href="jenni.html">
+          <img class="photo" src="images/02-jenni.jpg" alt="" width="48" height="60">
+          <span class="teaser-text">
+            <span class="teaser-label"><span lang="de">Nächstes Interview</span><span lang="en">Next interview</span></span>
+            <span class="scrawl" data-scrawl="jenni"><span class="vh">Jenni</span></span>
+            <span class="teaser-quote" lang="de" data-keep>„Aber es sieht keiner, wie es wirklich ist.“</span>
+          </span>
+        </a>
       </nav>
       </div>
     </article>
 
-    <aside class="card help" id="hilfe" aria-labelledby="help-title">
-      <h2 class="help-title" id="help-title">
-        <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
-      </h2>
-      <p lang="de">
-        Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> oder
-        <a href="tel:116123">116 123</a>.
-        Im Notfall: <a href="tel:112">112</a>.
-        Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
-        Termine für eine psychotherapeutische Sprechstunde.
-      </p>
-      <p lang="en">
-        TelefonSeelsorge is available around the clock, free and anonymous:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> or
-        <a href="tel:116123">116 123</a>.
-        In an emergency: <a href="tel:112">112</a>.
-        Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
-        can arrange a first consultation with a psychotherapist.
-      </p>
-    </aside>
   </main>
 
   <footer class="site-footer">
-    <p class="micro">© 2026 Waiting Room</p>
-    <p class="footer-mid">Waiting Room — Berlin</p>
-    <nav class="micro" aria-label="Footer">
+    <p>© 2026 Waiting Room</p>
+    <nav aria-label="Footer">
       <a href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>

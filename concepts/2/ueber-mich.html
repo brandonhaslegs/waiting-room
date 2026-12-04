@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Über mich — Waiting Room</title>
+  <meta name="description" content="Waiting Room: ein Projekt über das Warten auf einen Therapieplatz in Berlin.">
+  <meta property="og:title" content="Waiting Room">
+  <meta property="og:description" content="über das warten auf einen therapieplatz | berlin">
+  <!-- TODO: once the site has a domain, use the full address here, e.g. https://example.de/images/og.jpg -->
+  <meta property="og:image" content="../../images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+  <script src="../../concepts.js" defer></script>
+</head>
+<body class="page">
+  <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
+  <nav class="dock" aria-label="Navigation">
+    <a class="dock-mark" href="index.html">Waiting Room</a>
+    <a href="projekt.html"><span lang="de">Projekt</span><span lang="en">Project</span></a>
+    <a href="index.html"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
+    <a href="ueber-mich.html" aria-current="page"><span lang="de">Über mich</span><span lang="en">About me</span></a>
+    <a href="mitmachen.html"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
+    <span class="dock-clock" data-clock aria-hidden="true">00:00:00</span>
+    <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </nav>
+  <main id="main" class="split">
+    <section class="side" aria-hidden="true">
+      <p class="side-mark">Waiting Room</p>
+      <div class="side-foot">
+        <img class="side-chair" src="../../images/chair.png" alt="" width="474" height="703">
+        <div class="ticket">
+          <p class="ticket-head">
+            <span>Waiting Room</span>
+            <span>Berlin</span>
+          </p>
+          <p class="ticket-label"><span lang="de">Du wartest hier seit</span><span lang="en">You have been waiting here for</span></p>
+          <p class="ticket-time" data-clock aria-hidden="true">00:00:00</p>
+          <p class="ticket-foot">
+            <span lang="de">über das warten auf einen therapieplatz</span>
+            <span lang="en">on waiting for a therapy spot</span>
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="main-col">
+      <section class="block" id="about" aria-labelledby="about-title">
+        <h1 class="block-title" id="about-title"><span lang="de">Über mich</span><span lang="en">About me</span></h1>
+        <div class="about">
+          <!-- Replace with: <img class="photo" src="../../images/me.jpg" alt="…"> -->
+          <div class="about-photo placeholder" role="img" aria-label="Foto / Photo"></div>
+          <div class="prose">
+            <p class="todo" lang="de">[Ein paar Sätze über dich: wer du bist und warum du dieses Projekt machst.]</p>
+            <p class="todo" lang="en">[A few lines about you: who you are and why you're making this project.]</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <aside class="help" id="hilfe" aria-labelledby="help-title">
+    <h2 class="help-title" id="help-title">
+      <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
+    </h2>
+    <p lang="de">
+      Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
+      <a href="tel:08001110111">0800 111 0 111</a>,
+      <a href="tel:08001110222">0800 111 0 222</a> oder
+      <a href="tel:116123">116 123</a>.
+      Im Notfall: <a href="tel:112">112</a>.
+      Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
+      Termine für eine psychotherapeutische Sprechstunde.
+    </p>
+    <p lang="en">
+      TelefonSeelsorge is available around the clock, free and anonymous:
+      <a href="tel:08001110111">0800 111 0 111</a>,
+      <a href="tel:08001110222">0800 111 0 222</a> or
+      <a href="tel:116123">116 123</a>.
+      In an emergency: <a href="tel:112">112</a>.
+      Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
+      can arrange a first consultation with a psychotherapist.
+    </p>
+  </aside>
+  <footer class="site-footer">
+    <p>© 2026 Waiting Room</p>
+    <nav aria-label="Footer">
+      <a href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
+    </nav>
+  </footer>
+</body>
+</html>

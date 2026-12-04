@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jenni — Waiting Room</title>
+  <title>Jenni | Waiting Room</title>
   <meta name="description" content="Waiting Room 02: Jenni über ihre Therapie, ADHS und das Warten auf eine Diagnose.">
   <meta property="og:title" content="Waiting Room 02: Jenni">
   <meta property="og:description" content="Waiting Room 02: Jenni über ihre Therapie, ADHS und das Warten auf eine Diagnose.">
@@ -14,51 +14,34 @@
   <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js"></script>
+  <script src="fontswitch.js"></script>   <!-- temporary: the font menu, bottom left -->
+  <script src="scrawl.js" defer></script>
+  <script src="lightbox.js" defer></script>
 </head>
-<body class="ep-jenni">
-  <a class="skip" href="#text"><span lang="de">Zum Text</span><span lang="en">Skip to the text</span></a>
+<body>
+  <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
 
-  <main id="main" class="stack">
-    <header class="card ep-hero">
-      <div class="ep-stage">
-        <div class="topbar">
-          <a class="logo" href="index.html"><img src="images/chair.png" alt="" width="474" height="703"><span class="vh">Waiting Room</span></a>
-          <nav class="nav" aria-label="Sections">
-            <a href="index.html#projekt"><span lang="de">Projekt</span><span lang="en">Project</span></a>
-            <a href="index.html#folgen"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
-            <a href="index.html#about"><span lang="de">Über mich</span><span lang="en">About me</span></a>
-            <a href="#hilfe"><span lang="de">Hilfe</span><span lang="en">Help</span></a>
-          </nav>
-          <div class="topbar-end">
-            <div class="lang-toggle" role="group" aria-label="Sprache / Language">
-              <button type="button" data-set-lang="de">DE</button>
-              <button type="button" data-set-lang="en">EN</button>
-            </div>
-            <a class="pill dark" href="index.html#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
-          </div>
-        </div>
-        <img class="photo ep-portrait" src="images/02-jenni.jpg" alt="Portrait von Jenni">
-        <h1 class="ep-name"><span class="vh">Waiting Room 02: </span>Jenni</h1>
-        <p class="ep-side micro" aria-hidden="true">Waiting Room 02 — Interview — Berlin</p>
-        <p class="ep-facts micro">Nr. 02<br><span lang="de">10 Min. Lesezeit</span><span lang="en">10 min read, in German</span></p>
-        <a class="ep-scroll micro" href="#text"><span lang="de">Lesen</span><span lang="en">Read</span> ↓</a>
-      </div>
-      <div class="ep-strip">
-        <p class="ep-strip-a micro"><span lang="de">Zitat</span><span lang="en">Note</span></p>
-        <div class="ep-strip-b">
-          <p lang="de">„Aber es sieht keiner, wie es wirklich ist.“</p>
-          <p class="notice" lang="en">This interview is currently only available in German.</p>
-        </div>
-      </div>
-    </header>
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><img src="images/chair-mark.png" alt="Waiting Room" width="81" height="120"></a>
+    <nav class="nav" aria-label="Seiten / Pages">
+      <a href="interviews.html">Interviews</a>
+      <a href="projekt.html"><span lang="de">Projekt</span><span lang="en">Project</span></a>
+      <a href="hilfe.html"><span lang="de">Hilfe</span><span lang="en">Help</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
 
-    <article class="card ep-text" id="text">
-      <aside class="ep-meta micro" aria-label="Folge / Episode">
-        <p>Waiting Room 02</p>
-        <p class="meta-name">Jenni</p>
-        <p><span lang="de">10 Min. Lesezeit</span><span lang="en">10 min read, in German</span></p>
-        <a class="meta-top" href="#main">↑ <span lang="de">Nach oben</span><span lang="en">Back to top</span></a>
-      </aside>
+  <main id="main">
+    <article class="interview">
+      <header class="ep-head">
+      <a class="back" href="interviews.html">← <span lang="de">Alle Interviews</span><span lang="en">All interviews</span></a>
+      <p class="ep-num">02</p>
+      <h1 class="ep-title scrawl" data-scrawl="jenni"><span class="vh">Jenni</span></h1>
+      <img class="photo" src="images/02-jenni.jpg" alt="Portrait von Jenni">
+      </header>
       <div class="ep-body">
       <div lang="de" data-keep>
       <div class="intro">
@@ -69,72 +52,61 @@
       <div class="qa">
         <p class="q">Danke Jenni, dass du dir heute Zeit nimmst. Du hast mir erzählt, dass du deine Therapie vor einem Jahr abgeschlossen hast. Wie bist du zu deinem Therapieplatz gekommen?</p>
         <p>„Bei der Therapiesuche hat mir eine Freundin geholfen. Ich habe einer Praxis einfach blind eine E-Mail geschickt. Die Zusage kam relativ schnell, weil jemand abgesprungen ist. Ich glaub, das war 2021. Die Therapeutin war so eine jüngere Maus, Anfang 30 ungefähr. Die hat gleich in der zweiten Stunde gefragt: Haben Sie mal drüber nachgedacht, dass Sie ADHS haben? Hatte ich nicht. Dann haben wir so ein paar Tests gemacht. Sie wollte eigentlich meine Grundschulzeugnisse, die habe ich aber gar nicht mehr gefunden. Aber meine Mama hat gemeint: Du hast echt immer mit dem Stuhl geklappert. Damals hieß es wohl, ich hätte einfach eine Konzentrationsschwäche oder sei hyperaktiv oder so.“</p>
+        <img class="photo fig-m l" src="images/02-jenni-mirror.jpg" alt="Jenni im Spiegel, im dunklen Zimmer unter einer Lampe" loading="lazy">
         <p class="q">Das war also schon in deiner Kindheit ein Thema, wurde damals aber anders eingeordnet?</p>
         <p>„Das war in den 90ern, da war das eh noch nicht so ein Thema, vor allem nicht bei Mädchen. Ich war vielleicht sieben, acht. Und ansonsten, ich kenn’s ja nicht anders, ich habe mich nie damit befasst, bis die Therapeutin das vor ein paar Jahren angesprochen hat. Dann habe ich erst angefangen, drüber nachzudenken, und mir wurde klar: Boah, ja, macht schon voll viel Sinn, ne? Ich habe ihr oft gesagt, dass ich mir generell nichts Gutes tu. Und dann haben wir festgestellt, was mir alles schwerfällt, und dass ich das Haus nicht verlassen kann, wenn ich nicht dies und jenes gemacht habe vorher. So kamen wir da drauf. Leider konnten wir die Tests nicht vollenden, weil ich ja keine Grundschulzeugnisse hatte.“</p>
         <p class="q">Hat deine Therapeutin dich anschließend dabei unterstützt, die Diagnostik weiterzuverfolgen?</p>
+        <blockquote class="pull" aria-hidden="true"><p>Aber da ist echt kein Reinkommen, weil die Warteliste geschlossen ist.</p></blockquote>
         <p>„Ja, sie hat mir das schon empfohlen und gesagt, ich soll mich mal da und da mal melden. In einem Institut hier in Berlin. Aber da ist echt kein Reinkommen, weil die Warteliste geschlossen ist. Die öffnen die immer wieder mal, aber da musst du superschnell sein. Eine Freundin, die auch ADHS hat, hat mir aber letztens eine Adresse weitergeleitet. Da habe ich hingeschrieben. Jetzt bin ich bei denen auf der Warteliste. Aber die haben grade auch keine Kapazität. Also keine Ahnung, wie lange das noch dauern wird. Und dann hast du vielleicht die Diagnose, aber dann ist’s ja noch nicht vorbei. Dann musst du trotzdem noch nach einem Psychiater gucken, wegen der Medikation. Das wird dann auch nicht so einfach, weil das ja wieder mit Warten verbunden ist. Eine Freundin hatte das Problem auch, die war ewig lang auf einer Warteliste.“</p>
         <p class="q">Es gibt ja auch Institute und Ärzt:innen, bei denen man dafür bezahlen kann.</p>
+        <blockquote class="pull pull-side" aria-hidden="true"><p>Ob ich jetzt noch ein Jahr länger warte oder weniger, ist mir jetzt auch egal.</p></blockquote>
         <p>„Ey, ich zahl dafür nicht. Ich habe auch keine Kohle dafür. Also, selbst wenn ich die Kohle hätte, würde ich es nicht machen wollen. Weil ehrlich gesagt: Wenn das doch die Kasse übernimmt, warum soll ich das dann machen? Ob ich jetzt noch ein Jahr länger warte oder weniger, ist mir jetzt auch egal. Man gibt ja dann auch einfach auf, weißt du?</p>
         <p>Aber ich muss auch sagen, dass nach der Therapie mehr Türen offen sind, als ich eigentlich vermutet habe. Weißt du, wie ich meine? Also dass ich mich jetzt die ganze Zeit frage: Wie geht es jetzt eigentlich weiter?“</p>
         <p class="q">Haben deine Therapeutin und du das mal gemeinsam thematisiert?</p>
         <p>„Darüber wollten wir eigentlich nochmal sprechen, in einem …wie nennt man das? Abschlussgespräch? Mein vorletzter Termin war Ende November letzten Jahres, glaube ich. Und das Abschlussgespräch wäre erst im Februar, März dieses Jahres gewesen. Deswegen war das bei mir einfach nicht mehr so präsent. Weil, ich wusste ja, es ist jetzt vorbei. Dann habe ich auch nicht mehr drüber nachgedacht. Die Therapeutin hat mir nochmal eine E-Mail geschickt. Ich habe dann aber mein Handy verloren, und hatte gar keine E-Mails, kein gar nichts. Und dann ging es einfach unter.</p>
         <p>Ich schieb halt eh alles, was mit mir zu tun hat, immer vor mir her. Ich hab auch letztens darüber nachgedacht: Wie habe ich denn das eigentlich alles bisher geschafft? Wie habe ich denn meine Ausbildung geschafft? Selbstständig lernen oder so was war noch nie mein Ding. Hausaufgaben machen war noch nie mein Ding. Ich bin, Gott sei Dank, in meiner Friseurausbildung – also das letzte Jahr vor meiner Gesellenprüfung, wo man ja schon viel üben muss - extra in so ein Internat. Das klingt jetzt so blöd: Friseurinternat. Aber die helfen dir dann mit deinen Schwächen. Weil das, was mir Spaß macht, darin bin ich richtig gut. Aber alles andere, fällt mir sau schwer. Das war meine Rettung...</p>
         <p>Aber wie ich das in meiner Kindheit und Jugend gemacht habe, keine Ahnung. Da war bei mir auch viel los durch die Trennung meiner Eltern. Ich bin oft umgezogen, habe häufig die Schule gewechselt. Ich glaube, da ist es dann vielleicht auch gar nicht so aufgefallen. Weil du ja ständig irgendwas Neues hattest, immer neuen Input. So richtig klar geworden ist mir das wirklich erst während der Therapie.“</p>
-        <img class="photo" src="images/02-jenni-worktable.jpg" alt="Jenni am Arbeitstisch" loading="lazy">
+        <figure class="fig fig-xl fig-left"><img class="photo" src="images/02-jenni-worktable.jpg" alt="Jenni am Arbeitstisch" loading="lazy"></figure>
         <p class="q">Hat sich dein Blick auf dich selbst verändert, seit du dich mehr mit ADHS beschäftigst?</p>
         <p>„Ja. Also vor allem mit dem Wissen. Mit dem Wissen ist es schlimmer. Wobei ich eigentlich immer denke, es müsste jetzt besser sein. Aber vielleicht sind mir einfach viele Sachen bewusster, weil ich mich ja auch besser kenne und besser mit mir auseinandersetze.“</p>
+        <img class="photo" src="images/02-jenni-jacket.jpg" alt="Jenni in Winterjacke, kopfüber gespiegelt" loading="lazy">
         <p class="q">Du hast vorhin schon angesprochen, dass dir bestimmte Dinge im Alltag schwerfallen. Kannst du mir ein Beispiel geben?</p>
         <p>„Ich muss zum Beispiel um 18 Uhr irgendwo sein. Dann fängt es schon damit an, dass ich auch noch die Wohnung sauber machen muss. Sonst kann ich echt nicht raus, die Wohnung muss ordentlich sein. Das muss ich dann in mein Zeitmanagement einbauen. Ich bin dann aber auch faul. Dann ist es plötzlich schon 15 Uhr, und ich denk mir: ‚Oh, jetzt hab ich noch drei Stunden, jetzt muss ich langsam mal anfangen.‘ Dann dauert es aber doch länger, wie immer.</p>
         <p>Aufräumen ist bei mir ja auch chaotisch. Es ist ja nicht so, dass ich Dinge einfach aufräume, sondern ich nehme was in die Hand, dass ich in die Abstellkammer tragen will. Dann lauf ich dorthin und sehe: ‚Oh, warte mal, da ist doch Staub‘. Dann hol ich nochmal den Staubwedel, lasse den anderen Kram da liegen, mache den Staub weg, will den Rest wieder in die Kammer bringen. Auf dem Weg sehe ich dann aber, dass die Kissen auf der Couch unordentlich sind … Und so entsteht bei mir ein Riesenchaos. Dann habe ich nur noch eineinhalb Stunden Zeit. Dann denk ich: Ja, ja, das schaff ich … Schaff ich natürlich niemals. Und ich weiß eigentlich schon um 15 Uhr, dass ich das um 18 Uhr gar nicht schaffen werde. Eine Freundin muss deswegen immer lachen, weil ich echt schon um 15 Uhr schreibe: Leute, ich komme zu spät. Weil ich dann schon weiß, es geht sich nicht mehr aus.“</p>
-        <img class="photo" src="images/02-jenni-crocs.jpg" alt="Jennis Crocs mit Ansteckern" loading="lazy">
+        <img class="photo fig-m l" src="images/02-jenni-crocs.jpg" alt="Jennis Crocs mit Ansteckern" loading="lazy">
         <p class="q">Was bedeutet das für deine Verabredungen und für die Menschen um dich herum?</p>
         <p>„Ich bin wirklich immer zu spät. Aber ich würde nicht sagen, dass ich unzuverlässig bin. Also, da spreche ich ja jetzt nur aus meiner Sicht und das klingt vielleicht gemein. Aber, ich wäge für mich ab: Wie wichtig ist etwas? Wie wichtig ist es für die andere Person? Wenn’s jetzt einer Freundin richtig schlecht geht und sie sagt: Jenni, ich brauch jetzt dringend Hilfe, dann komm ich. Sofort. Dann bin ich da. Wenn es jetzt aber um eine Verabredung geht, wo ich weiß, es sind mehrere Leute da…</p>
         <p>Ich sage auch oft Verabredungen ab, weil da ja auch noch die anderen Sachen mit reinspielen. Was zieh ich an zum Beispiel. Dann grüble ich ewig darüber und dann fühle ich mich schlecht. Und dann grüble ich weiter. Ich muss ja auch noch die U-Bahn nehmen, dahinlaufen, und es ist kalt, oh nee, so viele Leute, … Dann kommt der Gedanke auf, gar nicht erst hinzugehen. Und deswegen enttäusche ich natürlich Leute. Ich seh‘ das immer so, dass die alle sauer auf mich sind, aber ich sehe eigentlich nie den schönen Aspekt daran: Dass die sich vielleicht auch gefreut haben, mich zu sehen. Ich bin kein People Pleaser, aber so persönliche Sachen fallen mir schwer. Deswegen schiebe ich sowas gerne vor mir her.</p>
         <p>Ich habe zum Beispiel dieses Jahr einen Urlaub mit zwei Freundinnen nach Valencia geplant. Am Anfang war ich Feuer und Flamme, wusste aber eigentlich schon, dass es mir dort viel zu heiß werden wird. Und dann habe ich nochmal die Bestätigung bekommen von ein paar Leuten, dass Valencia im August die dümmste Idee ist. 45, 46 Grad, du hockst den ganzen Tag nur in der Bude. Es ist mir echt schwergefallen abzusagen und habe das so lange vor mir hergeschoben, bis sie dann alle pissig waren. Weil das sind ja auch wieder Kosten für die anderen, ne? Die hätten ja umbuchen können. Aber ich hatte halt Angst vor der Reaktion. Genau vor dem, was eigentlich eingetreten ist. Anstatt einfach gleich von vornherein zu sagen: Leute, nee, kann ich nicht. Ich wäre auch sauer gewesen.“</p>
+        <img class="photo" src="images/02-jenni-glass.jpg" alt="Jenni mit einem Weinglas, kopfüber gespiegelt" loading="lazy">
         <p class="q">Du hast jetzt viele Situationen beschrieben, in denen du Dinge vor dir herschiebst oder nicht ansprichst. Was passiert in solchen Momenten in deinem Kopf?</p>
         <p>„Es ist anstrengend. Mein Mann sagt immer, schreib dir doch einfach mal die Sachen auf. Das bringt mir nichts. Ich habe es trotzdem in meinem Kopf, und ich wiederhole die Dinge auch 10.000-mal am Tag gedanklich. Ach ja, heute will ich noch die Wohnung putzen, ich will noch mein Paket wegbringen. Ich will die Wohnung noch aufräumen. Und dann ist das vielleicht ein Tag, an dem ich gar keinen Bock hab, das zu machen. Dann wiederhole ich es aber trotzdem im Kopf, weil es mich vielleicht, weiß ich nicht, beruhigt. Aber ich mache es dann doch nicht, und dann bin ich wieder enttäuscht von mir. Ich habe wieder nichts geschafft.</p>
         <p>Das Ding ist, dass ich meine Themen nicht so teile. Aufgefallen ist es wahrscheinlich schon mehreren Leuten, was los ist, weil ich ja auch ganz oft in Gesprächen springe. Wenn man mit mir redet, dann springe ich von Thema zu Thema: Apropos blau, ah ja blaue Bettwäsche, die muss ich noch besorgen. Aber so wirklich aussprechen und sagen: Leute, so und so sieht es in meinem Kopf aus, das mache ich eigentlich wenig. Auch Dinge fragen wie: ‚Kann mir jemand mal helfen, ich bräuchte da Hilfe.‘ Oder: Mir geht es nicht wirklich gut. Das mache ich nicht, das fällt mir einfach wahnsinnig schwer.</p>
+        <img class="photo l" src="images/02-jenni-foot.jpg" alt="Ein Fuß in einem Gerät, das ihn auf einem Bildschirm zeigt" loading="lazy">
         <p>Ich brauch, glaub ich, eh generell bei vielem Unterstützung. Ich versuche das ja irgendwie einfach selbst hinzukriegen. Und dann gelingt es mir halt nicht, und ich lass es wieder liegen. Aber eigentlich wünsch ich mir das. Ob es beim Sport ist oder egal, wobei. Ich bräuchte manchmal jemanden, der mich so an der Hand nimmt. Nicht bei den Sachen, die mich interessieren. Die mach ich, das krieg ich hin. Aber alles, was mit Gesundheit, Arzt und Termine machen zu tun hat. Schriftliche Sachen, Briefe, die ich bekomme. Ich lese die, und dann stehen da Sachen für mich drauf, und dann wird es wuselig im Kopf. Da kann ich mich null draufkonzentrieren.</p>
         <p>Ich versuche manchmal anderen zu erklären, was da alles in meinem Kopf vorgeht. Aber es sieht keiner, wie es wirklich ist.“</p>
         <p class="q closing">Danke Jenni, für deine Offenheit.</p>
       </div>
       </div>
-      <nav class="ep-nav" aria-label="Folgen">
-        <a href="jonah.html">← <span lang="de">Vorherige Folge: Jonah</span><span lang="en">Previous episode: Jonah</span></a>
-        <span></span>
+      <nav class="ep-nav ep-nav-prev" aria-label="Interviews">
+        <a class="teaser" href="jonah.html">
+          <img class="photo" src="images/01-jonah.jpg" alt="" width="48" height="60">
+          <span class="teaser-text">
+            <span class="teaser-label"><span lang="de">Vorheriges Interview</span><span lang="en">Previous interview</span></span>
+            <span class="scrawl" data-scrawl="jonah"><span class="vh">Jonah</span></span>
+            <span class="teaser-quote" lang="de">„Hi, mein Name ist Jonah, und ich brauche Hilfe.“</span>
+            <span class="teaser-quote" lang="en">“Hi, my name is Jonah, and I need help.”</span>
+          </span>
+        </a>
       </nav>
       </div>
     </article>
 
-    <aside class="card help" id="hilfe" aria-labelledby="help-title">
-      <h2 class="help-title" id="help-title">
-        <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
-      </h2>
-      <p lang="de">
-        Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> oder
-        <a href="tel:116123">116 123</a>.
-        Im Notfall: <a href="tel:112">112</a>.
-        Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
-        Termine für eine psychotherapeutische Sprechstunde.
-      </p>
-      <p lang="en">
-        TelefonSeelsorge is available around the clock, free and anonymous:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> or
-        <a href="tel:116123">116 123</a>.
-        In an emergency: <a href="tel:112">112</a>.
-        Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
-        can arrange a first consultation with a psychotherapist.
-      </p>
-    </aside>
   </main>
 
   <footer class="site-footer">
-    <p class="micro">© 2026 Waiting Room</p>
-    <p class="footer-mid">Waiting Room — Berlin</p>
-    <nav class="micro" aria-label="Footer">
+    <p>© 2026 Waiting Room</p>
+    <nav aria-label="Footer">
       <a href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
