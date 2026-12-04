@@ -22,9 +22,9 @@ therapy spot: interviews with people about that wait. Plain HTML/CSS, no build s
 
 ## Open items
 
-- Interview photos: put them in `images/` as `01-jonah.jpg` and `02-jenni.jpg` (portrait, 4:5 is ideal),
-  then replace the placeholders. Each spot has an HTML comment with the exact `<img>` line: two episode
-  cards in `index.html`, and the top of `jonah.html` and `jenni.html`.
+- Interview photos (`images/01-jonah.jpg`, `images/02-jenni.jpg`) are in, but they were saved from
+  Instagram, so only 1086 px on the long side (soft on retina screens). Swap in the photographer's
+  originals if available: max 1600 px, JPEG ~85, metadata stripped. CSS crops them to 4:5.
 - "Über mich" photo (`images/me.jpg`) and text, the contact email in the "Mitmachen" button,
   Impressum and Datenschutz details, and the full domain URL for `og:image` once there is one.
 - Two sentences in Jonah's interview look garbled; ask before changing them:
