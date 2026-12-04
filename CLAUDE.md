@@ -11,12 +11,20 @@ therapy spot: interviews with people about that wait. Plain HTML/CSS, no build s
   `<span lang="en">` (or `<p lang=…>`); `site.js` sets `<html lang>` and CSS hides the other language.
   Add `data-keep` to German content that has no English version so it stays visible in English mode
   (Jenni's interview is German only).
-- Look: black background, yellow `#ffd220` (taken from the logo), Archivo self-hosted in `fonts/`
-  (never load Google Fonts from Google: German GDPR rulings). Photos render black and white via CSS.
-- Logo: `images/logo.webp` on the site; full-size masters in `brand/` (see `brand/README.md`). The
-  chair is the project owner's new chair photo; the lettering was traced from the original logo.
+- Look: minimal and indie. Black background, yellow `#ffd220` (taken from the logo). All text is
+  small, lowercase-leaning, in the system monospace font (`--mono`). Archivo, self-hosted in
+  `fonts/`, is only for the big words: the split wordmark on the home page, episode names, page
+  titles (never load Google Fonts from Google: German GDPR rulings). Numbered section labels,
+  dashed rules, `[ bracket ]` links. Photos render black and white via CSS.
+- Home hero: "WAITING" pinned top left, "ROOM" bottom right, and the empty chair
+  (`images/chair.png`, a copy of `brand/chair.png`) in the middle. `images/logo.webp` is no longer
+  shown on the site; full-size masters are in `brand/` (see `brand/README.md`). The chair is the
+  project owner's new chair photo; the lettering was traced from the original logo.
+- Interview pages: a sticky left column (`.ep-head`: number, name, portrait, notice) and the text
+  in `.ep-body`. Inline photos never float inside the text (the non-breaking spaces would leave
+  holes): small blocks that swap sides, and in the right margin from 1200 px up.
 - Interviews were converted from the owner's .docx files: intro paragraphs, then questions
-  (`<p class="q">`, bold yellow) and answers. Keep the interviewees' words exactly as supplied.
+  (`<p class="q">`, yellow) and answers. Keep the interviewees' words exactly as supplied.
   The text still has non-breaking spaces from the .docx files (so a search with normal spaces can
   miss); leave them. Photos between paragraphs are `<img class="photo" … loading="lazy">`; on
   Jonah's page each one goes in both the German and the English block.
