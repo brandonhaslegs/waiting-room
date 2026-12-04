@@ -17,12 +17,15 @@ therapy spot: interviews with people about that wait. Plain HTML/CSS, no build s
   chair is the project owner's new chair photo; the lettering was traced from the original logo.
 - Interviews were converted from the owner's .docx files: intro paragraphs, then questions
   (`<p class="q">`, bold yellow) and answers. Keep the interviewees' words exactly as supplied.
+  The text still has non-breaking spaces from the .docx files (so a search with normal spaces can
+  miss); leave them. Photos between paragraphs are `<img class="photo" … loading="lazy">`; on
+  Jonah's page each one goes in both the German and the English block.
   Jonah's page has a content note (depression, suicidal thoughts, psychiatric stay, addiction).
 - Every page ends with the crisis-help box (TelefonSeelsorge, 112, 116 117). Keep it.
 
 ## Open items
 
-- Interview photos (`images/01-jonah.jpg`, `images/02-jenni.jpg`) are in, but they were saved from
+- Interview photos (`images/01-jonah*.jpg`, `images/02-jenni*.jpg`) are in, but they were saved from
   Instagram, so only 1086 px on the long side (soft on retina screens). Swap in the photographer's
   originals if available: max 1600 px, JPEG ~85, metadata stripped. CSS crops them to 4:5.
 - "Über mich" photo (`images/me.jpg`) and text, the contact email in the "Mitmachen" button,

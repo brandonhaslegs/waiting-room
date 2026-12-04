@@ -265,6 +265,9 @@ img { max-width: 100%; display: block; }
   line-height: 0.85; letter-spacing: -0.03em; text-transform: uppercase; color: var(--yellow);
 }
 .interview .photo { width: 100%; max-width: 420px; max-height: 70vh; margin: 0 0 36px; }
+/* Photos between paragraphs of the interview */
+.intro .photo, .qa .photo { margin: 32px 0; }
+.intro .photo:last-child, .qa .photo:last-child { margin-bottom: 0; }
 .notice {
   margin: 0 0 32px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px;
   font-size: 15px; color: var(--muted);
