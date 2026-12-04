@@ -111,7 +111,13 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   between digits) so the text wraps; the files keep them. All 17 photos from the owner's set are
   used (the owner asked); two of Jenni's are upside-down reflections, kept as supplied.
 - Interviews were converted from the owner's .docx files: intro paragraphs, then questions
-  (`<p class="q">`) and answers. Keep the interviewees' words exactly as supplied: layout may
+  (`<p class="q">`, bold in the .docx) and answers. Jonah's sources are `Jonah_DE.docx` and
+  `Jonah_ENG.docx` in the owner's Dropbox `Downloads` folder (26 Nov 2026). The site's English
+  first came from a different, earlier version; on 4 Dec the owner chose the Word file, so the
+  English now matches `Jonah_ENG.docx` paragraph for paragraph (its italics as `<em>`). The German
+  matches `Jonah_DE.docx` except two words the .docx hyphenates ("zusammen-gebrochen",
+  "zusammen-gezogen"), joined on the site. Jenni's source file is not on this computer. The
+  interview photos come from 17 Photos exports in `~/Downloads` (9 Jonah, 8 Jenni), all used. Keep the interviewees' words exactly as supplied: layout may
   move photos and add pull quotes around the paragraphs, never change a paragraph. The one
   exception is typography: quotes and apostrophes are curly (the owner asked).
   The text still has non-breaking spaces from the .docx files (so a search with normal spaces can
@@ -145,7 +151,7 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
 - The owner asked whether the Datenschutz page is needed. It stays for now: even with no cookies
   or tracking, the web host logs visitors' IP addresses, and German sites are expected to say so.
   It is already short and says there are no cookies and no tracking.
-- Two sentences in Jonah's interview look garbled; ask before changing them:
-  German "Freunde sind morgens zu mir in die Wohnung gekommen sind, … vorbeigebracht haben";
-  English "I kept going through 116 117, the or therapy referrals".
+- One sentence in Jonah's German text looks garbled (it is like that in `Jonah_DE.docx` too); ask
+  before changing it: "Freunde sind morgens zu mir in die Wohnung gekommen sind, …
+  vorbeigebracht haben".
 - Jenni is numbered 02 on the site; not yet confirmed.
