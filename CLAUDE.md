@@ -116,7 +116,9 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   first came from a different, earlier version; on 4 Dec the owner chose the Word file, so the
   English now matches `Jonah_ENG.docx` paragraph for paragraph (its italics as `<em>`). The German
   matches `Jonah_DE.docx` except two words the .docx hyphenates ("zusammen-gebrochen",
-  "zusammen-gezogen"), joined on the site. Jenni's source file is not on this computer. The
+  "zusammen-gezogen"), joined on the site. Jenni's source is `Interview Jenni_gekürzt.docx` (the
+  shortened version, sent by WhatsApp on 4 Dec); her page matches it word for word (checked 4
+  Dec), apart from one apostrophe turned the right way ("seh’"). The
   interview photos come from 17 Photos exports in `~/Downloads` (9 Jonah, 8 Jenni), all used. Keep the interviewees' words exactly as supplied: layout may
   move photos and add pull quotes around the paragraphs, never change a paragraph. The one
   exception is typography: quotes and apostrophes are curly (the owner asked).
