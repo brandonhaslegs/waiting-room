@@ -179,12 +179,8 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
 }
 .teaser .photo { width: 48px; }
 /* written partly over the text: the letters cross the label and the j's tail dips into the quote
-   (the owner asked). Difference blending, like the name on the portrait (the owner asked): yellow
-   over the dark page, and where it crosses the text the overlap turns to the inverse. */
-.teaser .scrawl {
-  width: 128px; left: calc(136px + var(--tx, 0.5) * 24px); top: calc(-52px + var(--ty, 0.5) * 10px);
-  color: #ffdd2b; mix-blend-mode: difference;
-}
+   (the owner asked). */
+.teaser .scrawl { width: 128px; left: calc(136px + var(--tx, 0.5) * 24px); top: calc(-52px + var(--ty, 0.5) * 10px); }
 html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 .teaser-text { display: grid; gap: 4px; }
 .teaser-quote { color: var(--text); }
@@ -223,16 +219,16 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 
 /* ---------- Photos ---------- */
 
-/* Until a photo has loaded, its box shows as a very subtle grey (the skeleton; the owner asked for
-   a plain box, no shimmer). The black and white filter darkens the background too: #1e1e1e
-   lands on about #141414, a step above the page. */
+/* Photos are never cropped (the owner asked): each one shows whole, in its own shape. The width
+   and height on every <img> give the box its shape before the photo arrives. Until then the box
+   is a very subtle grey (the skeleton; the owner asked for a plain box, no shimmer). The black
+   and white filter darkens the background too: #1e1e1e lands on about #141414, a step above the
+   page. */
 .photo {
-  aspect-ratio: 4 / 5; width: 100%;
+  width: 100%; height: auto;
   background: #1e1e1e;
   filter: grayscale(1) contrast(1.1);
-  object-fit: cover;
 }
-.photo.square { aspect-ratio: 1; }
 /* Empty slots are hatched, like a sketch of a picture. */
 .placeholder { background: repeating-linear-gradient(-45deg, #1b1b1a 0 1px, transparent 1px 7px); outline: 1px solid var(--line); outline-offset: -1px; }
 
@@ -251,22 +247,30 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 .ep-bottom { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
 .ep-bottom .photo { width: 56px; }
 .ep-quote { color: var(--muted); }
-.episode:hover .ep-quote, .episode:focus-visible .ep-quote { color: var(--text); }
+.episode:focus-visible .ep-quote { color: var(--text); }
+@media (hover: hover) { .episode:hover .ep-quote { color: var(--text); } }
 
 /* ---------- Handwriting (drawn by scrawl.js: one plain 2px line that keeps moving) ---------- */
 
 /* The names take up no room: each is scrawled over the layout, crooked and a little off, as if
    someone wrote across the page. scrawl.js seeds where from the name (--tx and --ty from 0 to 1,
-   --rot an angle), so it lands the same way on every visit. Clicks go through to what is under it. */
+   --rot an angle), so it lands the same way on every visit. Clicks go through to what is under it.
+   Every name is drawn in difference blending (the owner asked), so it shows on any background:
+   over the dark page it stays yellow (the stroke is a touch lighter, #ffdd2b, so that the page
+   colour minus it lands on the logo yellow), and where it crosses text or the light parts of a
+   photo the overlap turns to the inverse. */
 body { overflow-x: clip; }
 .scrawl {
   position: absolute; z-index: 2; display: block; pointer-events: none;
-  color: var(--yellow); rotate: var(--rot, 0deg);
+  color: #ffdd2b; mix-blend-mode: difference; rotate: var(--rot, 0deg);
 }
 .scrawl svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* On screens that can hover, an episode's name shows only while you point at it (or tab to it);
-   scrawl.js writes it again each time. It fades when you move away. Touch screens keep it. */
+   scrawl.js writes it again each time. It fades when you move away. Touch screens cannot point,
+   so the list shows no names there (the owner asked); the name stays in the page for screen
+   readers. */
+@media not all and (hover: hover) { .js .episode .scrawl svg { display: none; } }
 @media (hover: hover) {
   .js .episode .scrawl { opacity: 0; transition: opacity .35s; }
   .js .episode:hover .scrawl, .js .episode:focus-visible .scrawl { opacity: 1; transition: none; }
@@ -291,16 +295,12 @@ body { overflow-x: clip; }
 
 /* On an interview page the name is written big across the top edge of the portrait, half above
    it, so it is off the photo's middle. The portrait starts 72px down and is at most 260px wide.
-   Difference blending keeps it visible on any background: over the dark page it stays yellow
-   (the stroke is a touch lighter, #ffdd2b, so that black minus it lands on the logo yellow),
-   over the light parts of the photo it turns to the inverse, a blue. */
+   (Like every name it is in difference blending: over the light parts of the photo, a blue.) */
 .ep-title.scrawl {
   width: min(100%, 340px);
   left: calc(-8px + var(--tx, 0.5) * 12px);
   top: calc(72px + var(--ty, 0.5) * 16px);
   translate: 0 -50%;
-  color: #ffdd2b;
-  mix-blend-mode: difference;
 }
 /* wide screens: as big as fits beside the text, so it never runs into the first lines */
 @media (min-width: 900px) { .ep-title.scrawl { width: 360px; left: calc(-20px + var(--tx, 0.5) * 8px); } }
@@ -470,9 +470,11 @@ html:not(.js) .scrawl > .vh {
 .ep-body .fig .photo { float: none; width: 100%; margin: 0; }
 .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
 .ep-body .fig-pair .photo + .photo { margin-top: 22%; }
+/* The extra large photos are upright (2:3): at the full width they would be taller than the
+   screen, so they get no wider than a whole photo fits on screen. Scaled down, never cropped. */
+.ep-body .fig-xl .photo { max-width: calc((100svh - 2 * var(--gutter)) * 2 / 3); }
 .fig-xl { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
 @media (min-width: 640px) {
-  .ep-body .fig-xl .photo { aspect-ratio: 4 / 3; object-position: 50% 42%; }
   .qa .photo.fig-m { width: min(64%, 340px); }
 }
 @media (min-width: 900px) {

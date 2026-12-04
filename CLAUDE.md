@@ -38,8 +38,10 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   page) at one size, 14px (`--fs`; the owner asked for a single size), the only exception being
   the big pull quotes (the owner chose to keep them big). Archivo (self-hosted in `fonts/`; never
   load fonts from Google: German GDPR rulings) only sets the split WAITING ROOM wordmark on the home page and the legal page
-  titles. No yellow on hover (the owner hates it). Photos render black and white via CSS, and so
-  does the chair, which also gets fine grain (an SVG noise layer masked to the chair's outline).
+  titles. No yellow on hover (the owner hates it). Photos are never cropped, anywhere, thumbnails
+  included (the owner asked): each shows whole in its own shape, and every `<img class="photo">`
+  carries the photo's real `width` and `height` so its box has the right shape before it loads
+  (add them for every new photo). Photos render black and white via CSS, and so does the chair, which also gets fine grain (an SVG noise layer masked to the chair's outline).
   Paragraphs use `text-wrap: pretty` (no lone word on a last line), short blocks `balance`.
   The footer always sits at the bottom of the screen (body is a flex column, `main` grows).
 - Handwriting: `scrawl.js` draws `<span class="scrawl" data-scrawl="jonah">` as SVG from pen strokes
@@ -54,10 +56,14 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   the page, crooked and a little off, as if written across it (the owner asked for this). Where
   it lands is seeded from the name (`--tx`, `--ty`, `--rot`, set by scrawl.js; the CSS turns them
   into an offset and an angle per context), so it is the same on every visit. Clicks go through.
+  Every name is drawn in `mix-blend-mode: difference` (the owner asked; set on `.scrawl`), so it
+  shows on any background: yellow over the dark page (the stroke is #ffdd2b so the result lands
+  on the logo yellow), the inverse where it crosses text or the light parts of a photo.
   On the Interviews page a name shows only while you point at its row (or tab to it), and writes
   itself again each time, starting from where the pointer came into the row (kept on screen; the
-  owner asked for both); clicking a row you already point at does not start it over. On touch
-  screens, which cannot hover, the names show and write themselves when they come into view.
+  owner asked for both); clicking a row you already point at does not start it over. Touch
+  screens, which cannot hover, show no names on the list at all (the owner asked); the name stays
+  in the row as hidden text for screen readers.
   Following a link right after its name was written (a row, or the home callout) opens the
   interview with that name already written (sessionStorage `scrawl-written`), not written twice
   (the owner asked). Reduced motion gets the finished name at once.
@@ -72,9 +78,8 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   `index.html` when a new interview goes up). The callout is the `.teaser` (photo, label, name, a
   quote), which also ends every interview page as a preview of the next or previous interview
   (the owner asked). Its name is written partly over the text: the letters cross the label and
-  the j's tail dips into the quote (the owner asked), in the same difference blending as the name
-  on the portrait (the owner asked), so where it crosses the text the overlap inverts. No "Lesen / Read" call to action in teasers or the list: the owner found it
-  weird. The home callout's label reads "Neuestes Interview / Latest interview", not "Neues /
+  the j's tail dips into the quote (the owner asked); where it crosses the text the overlap
+  inverts. No "Lesen / Read" call to action in teasers or the list: the owner found it weird. The home callout's label reads "Neuestes Interview / Latest interview", not "Neues /
   New" (the owner asked). The tagline ends "in berlin", not "| berlin" (the owner asked), and
   "in berlin" stays together (a lone "berlin" on a line read as a widow). Nav and footer links
   are separated by a faint bullet "•" (the owner did not like the earlier circles "◦"); on
@@ -86,9 +91,7 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
 - Interview pages: on wide screens a column on the left (back link, number, portrait, content
   note) that scrolls away with the page like an intro: the owner did not want it pinned. The name
   is written big across the top edge of the portrait, half above it (not over the photo's middle),
-  in `mix-blend-mode: difference` so it shows on any background: yellow over the dark page (the
-  stroke is #ffdd2b so the result lands on the logo yellow), the inverse over light parts of the
-  photo. On wide screens it stays clear of the text column. Every photo opens full size on click
+  blue where it crosses the light parts of the photo. On wide screens it stays clear of the text column. Every photo opens full size on click
   (`lightbox.js`, a `<dialog>`; arrow keys step through, Esc closes), always whole inside the
   screen (the owner asked). Until a photo loads, its box is a very subtle grey (a plain skeleton:
   the owner asked for one without a shimmer; `.photo` background in styles.css, which the black
@@ -99,7 +102,8 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   it and never at the end, where it echoes the closing words: the owner found that weird, so
   Jenni's last line is not a pull quote); photos in mixed sizes: small in the right
   margin, `fig-m` larger, `fig-pair` two together staggered, `fig-xl` extra large (full-bleed on
-  phones, cropped 4:3 and reaching into the margin on wide screens). From 900 px some photos go
+  phones; on wide screens it reaches into the margin, and since its photos are upright 2:3 it is
+  capped so the whole photo fits the screen height). From 900 px some photos go
   into the left column instead, so it is not empty for the whole interview (the owner asked):
   class `l` (small ones sit against the text, `fig-m l` fills the column) and `fig-xl fig-left`
   (reaches left across it). Only once the portrait and the note have scrolled past, or they
