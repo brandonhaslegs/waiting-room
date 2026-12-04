@@ -72,7 +72,8 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   `index.html` when a new interview goes up). The callout is the `.teaser` (photo, label, name, a
   quote), which also ends every interview page as a preview of the next or previous interview
   (the owner asked). Its name is written partly over the text: the letters cross the label and
-  the j's tail dips into the quote (the owner asked). No "Lesen / Read" call to action in teasers or the list: the owner found it
+  the j's tail dips into the quote (the owner asked), in the same difference blending as the name
+  on the portrait (the owner asked), so where it crosses the text the overlap inverts. No "Lesen / Read" call to action in teasers or the list: the owner found it
   weird. The home callout's label reads "Neuestes Interview / Latest interview", not "Neues /
   New" (the owner asked). The tagline ends "in berlin", not "| berlin" (the owner asked), and
   "in berlin" stays together (a lone "berlin" on a line read as a widow). Nav and footer links
