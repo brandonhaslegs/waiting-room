@@ -179,8 +179,12 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
 }
 .teaser .photo { width: 48px; }
 /* written partly over the text: the letters cross the label and the j's tail dips into the quote
-   (the owner asked) */
-.teaser .scrawl { width: 128px; left: calc(136px + var(--tx, 0.5) * 24px); top: calc(-52px + var(--ty, 0.5) * 10px); }
+   (the owner asked). Difference blending, like the name on the portrait (the owner asked): yellow
+   over the dark page, and where it crosses the text the overlap turns to the inverse. */
+.teaser .scrawl {
+  width: 128px; left: calc(136px + var(--tx, 0.5) * 24px); top: calc(-52px + var(--ty, 0.5) * 10px);
+  color: #ffdd2b; mix-blend-mode: difference;
+}
 html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 .teaser-text { display: grid; gap: 4px; }
 .teaser-quote { color: var(--text); }
