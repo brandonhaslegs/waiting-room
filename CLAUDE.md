@@ -5,7 +5,10 @@ therapy spot: interviews with people about that wait. Plain HTML/CSS, no build s
 `python3 -m http.server` in this folder.
 
 The repo is public on Radicle as `waiting-room` (`rad:z2n2NWXRqs44WmgrkDJ2p4Yc3nxUp`, remote `rad`);
-`git push` publishes commits there. Commit and push only when the owner asks. `.claude/` stays
+`git push` publishes commits there. It is also on GitHub (`brandonhaslegs/waiting-room`, remote
+`origin`), served by GitHub Pages from `main` at https://brandonhaslegs.github.io/waiting-room/
+(`.nojekyll` makes Pages serve the files as they are); pushing `main` to `origin` updates the live
+site. Commit and push only when the owner asks. `.claude/` stays
 out of git. The README's pictures are in `screenshots/`: retake them when the look changes.
 
 ## How it's built

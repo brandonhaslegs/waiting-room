@@ -3,6 +3,8 @@
 Website for [Waiting Room](https://www.instagram.com/waitingroom_project/), a Berlin project about
 waiting for a therapy spot. People talk about that wait in long interviews, with photos.
 
+Live preview: https://brandonhaslegs.github.io/waiting-room/
+
 ![The home page: the WAITING ROOM wordmark split around a white plastic chair, with the latest interview in the corner](screenshots/home.jpg)
 
 ## What it looks like
