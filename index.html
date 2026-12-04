@@ -15,17 +15,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>
-    // Pick the language before the page paints: saved choice → browser language → German.
-    (function () {
-      var lang = null;
-      try { lang = localStorage.getItem('lang'); } catch (e) {}
-      if (lang !== 'de' && lang !== 'en') {
-        lang = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
-      }
-      document.documentElement.lang = lang;
-    })();
-  </script>
+  <script src="site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
@@ -47,7 +37,7 @@
   <main id="main">
     <section class="hero" id="top">
       <h1 class="hero-logo">
-        <img src="images/logo.jpg" alt="Waiting Room" width="454" height="312">
+        <img src="images/logo.webp" alt="Waiting Room" width="1200" height="826">
       </h1>
       <p class="hero-tag">
         <span lang="de">über das warten auf einen therapieplatz</span>
@@ -79,19 +69,25 @@
       <h2 class="label"><span lang="de">Folgen</span><span lang="en">Episodes</span></h2>
       <div class="episodes">
         <article class="episode">
-          <!-- Replace the placeholder with: <img src="images/01-jonah.jpg" alt="Portrait of Jonah"> -->
-          <div class="photo placeholder" role="img" aria-label="Foto / Photo"></div>
-          <p class="ep-num">Waiting Room 01</p>
-          <h3 class="ep-name">Jonah</h3>
-          <!-- TODO: link straight to the episode post -->
-          <a class="more" href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">
-            <span lang="de">Auf Instagram ansehen</span><span lang="en">Watch on Instagram</span> →
+          <a class="ep-link" href="jonah.html">
+            <!-- Replace the placeholder with: <img class="photo" src="images/01-jonah.jpg" alt=""> -->
+            <div class="photo placeholder" aria-hidden="true"></div>
+            <p class="ep-num">Waiting Room 01</p>
+            <h3 class="ep-name">Jonah</h3>
           </a>
+          <p class="ep-quote" lang="de">„Hi, mein Name ist Jonah, und ich brauche Hilfe.“</p>
+          <p class="ep-quote" lang="en">“Hi, my name is Jonah, and I need help.”</p>
+          <a class="more" href="jonah.html"><span lang="de">Interview lesen</span><span lang="en">Read the interview</span> →</a>
         </article>
-        <article class="episode upcoming">
-          <div class="photo placeholder" aria-hidden="true"></div>
-          <p class="ep-num">Waiting Room 02</p>
-          <h3 class="ep-name"><span lang="de">Bald</span><span lang="en">Soon</span></h3>
+        <article class="episode">
+          <a class="ep-link" href="jenni.html">
+            <!-- Replace the placeholder with: <img class="photo" src="images/02-jenni.jpg" alt=""> -->
+            <div class="photo placeholder" aria-hidden="true"></div>
+            <p class="ep-num">Waiting Room 02</p>
+            <h3 class="ep-name">Jenni</h3>
+          </a>
+          <p class="ep-quote" lang="de" data-keep>„Aber es sieht keiner, wie es wirklich ist.“</p>
+          <a class="more" href="jenni.html"><span lang="de">Interview lesen</span><span lang="en">Read the interview (in German)</span> →</a>
         </article>
         <article class="episode upcoming">
           <div class="photo placeholder" aria-hidden="true"></div>
@@ -134,7 +130,7 @@
       </div>
     </section>
 
-    <aside class="help" aria-labelledby="help-title">
+    <aside class="help" id="hilfe" aria-labelledby="help-title">
       <h2 class="help-title" id="help-title">
         <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
       </h2>
@@ -168,22 +164,5 @@
     </nav>
   </footer>
 
-  <script>
-    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var lang = btn.getAttribute('data-set-lang');
-        document.documentElement.lang = lang;
-        try { localStorage.setItem('lang', lang); } catch (e) {}
-        sync();
-      });
-    });
-    function sync() {
-      var lang = document.documentElement.lang;
-      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
-      });
-    }
-    sync();
-  </script>
 </body>
 </html>
