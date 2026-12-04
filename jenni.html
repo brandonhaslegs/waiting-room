@@ -18,29 +18,33 @@
 <body>
   <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
 
-  <header class="site-header">
-    <a class="wordmark" href="index.html">Waiting Room</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="index.html#projekt"><span lang="de">Projekt</span><span lang="en">Project</span></a>
-      <a href="index.html#folgen"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
-      <a href="index.html#about"><span lang="de">Über mich</span><span lang="en">About me</span></a>
-      <a href="index.html#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
-    </nav>
+  <nav class="dock" aria-label="Navigation">
+    <a class="dock-mark" href="index.html">Waiting Room</a>
+    <a class="dock-wide" href="index.html#projekt"><span lang="de">Projekt</span><span lang="en">Project</span></a>
+    <a href="index.html#folgen"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
+    <a class="dock-wide" href="index.html#about"><span lang="de">Über mich</span><span lang="en">About me</span></a>
+    <a href="index.html#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
+    <span class="dock-clock" data-clock aria-hidden="true">00:00:00</span>
     <div class="lang-toggle" role="group" aria-label="Sprache / Language">
       <button type="button" data-set-lang="de">DE</button>
       <button type="button" data-set-lang="en">EN</button>
     </div>
-  </header>
+  </nav>
 
-  <main id="main">
-    <article class="interview">
-      <header class="ep-head">
-      <a class="back" href="index.html#folgen">← <span lang="de">Alle Folgen</span><span lang="en">All episodes</span></a>
-      <p class="ep-num">Waiting Room 02</p>
+  <main id="main" class="split">
+    <header class="side ep-side">
+      <div class="ep-top">
+        <a class="back" href="index.html#folgen">← <span lang="de">Alle Folgen</span><span lang="en">All episodes</span></a>
+        <p class="ep-num">Waiting Room 02</p>
+      </div>
       <h1 class="ep-title">Jenni</h1>
-      <img class="photo" src="images/02-jenni.jpg" alt="Portrait von Jenni">
+      <figure class="ep-frame">
+        <img class="photo is-portrait is-on" src="images/02-jenni.jpg" alt="Portrait von Jenni">
+      </figure>
+      <p class="ep-cap" aria-hidden="true"></p>
+    </header>
+    <article class="main-col interview">
       <p class="notice" lang="en">This interview is currently only available in German.</p>
-      </header>
       <div class="ep-body">
       <div lang="de" data-keep>
       <div class="intro">
@@ -87,31 +91,31 @@
       </nav>
       </div>
     </article>
-
-    <aside class="help" id="hilfe" aria-labelledby="help-title">
-      <h2 class="help-title" id="help-title">
-        <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
-      </h2>
-      <p lang="de">
-        Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> oder
-        <a href="tel:116123">116 123</a>.
-        Im Notfall: <a href="tel:112">112</a>.
-        Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
-        Termine für eine psychotherapeutische Sprechstunde.
-      </p>
-      <p lang="en">
-        TelefonSeelsorge is available around the clock, free and anonymous:
-        <a href="tel:08001110111">0800 111 0 111</a>,
-        <a href="tel:08001110222">0800 111 0 222</a> or
-        <a href="tel:116123">116 123</a>.
-        In an emergency: <a href="tel:112">112</a>.
-        Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
-        can arrange a first consultation with a psychotherapist.
-      </p>
-    </aside>
   </main>
+
+  <aside class="help" id="hilfe" aria-labelledby="help-title">
+    <h2 class="help-title" id="help-title">
+      <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
+    </h2>
+    <p lang="de">
+      Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
+      <a href="tel:08001110111">0800 111 0 111</a>,
+      <a href="tel:08001110222">0800 111 0 222</a> oder
+      <a href="tel:116123">116 123</a>.
+      Im Notfall: <a href="tel:112">112</a>.
+      Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
+      Termine für eine psychotherapeutische Sprechstunde.
+    </p>
+    <p lang="en">
+      TelefonSeelsorge is available around the clock, free and anonymous:
+      <a href="tel:08001110111">0800 111 0 111</a>,
+      <a href="tel:08001110222">0800 111 0 222</a> or
+      <a href="tel:116123">116 123</a>.
+      In an emergency: <a href="tel:112">112</a>.
+      Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
+      can arrange a first consultation with a psychotherapist.
+    </p>
+  </aside>
 
   <footer class="site-footer">
     <p>© 2026 Waiting Room</p>
