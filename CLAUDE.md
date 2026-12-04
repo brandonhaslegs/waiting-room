@@ -8,7 +8,9 @@ The repo is public on Radicle as `waiting-room` (`rad:z2n2NWXRqs44WmgrkDJ2p4Yc3n
 `git push` publishes commits there. It is also on GitHub (`brandonhaslegs/waiting-room`, remote
 `origin`), served by GitHub Pages from `main` at https://brandonhaslegs.github.io/waiting-room/
 (`.nojekyll` makes Pages serve the files as they are); pushing `main` to `origin` updates the live
-site. Commit and push only when the owner asks. `.claude/` stays
+site. Until the Impressum and Datenschutz are filled in, every page carries
+`<meta name="robots" content="noindex">` so search engines leave the live site alone (the owner
+asked); remove it at launch. Commit and push only when the owner asks. `.claude/` stays
 out of git. The README's pictures are in `screenshots/`: retake them when the look changes.
 
 ## How it's built
@@ -121,7 +123,8 @@ out of git. The README's pictures are in `screenshots/`: retake them when the lo
   Instagram, so only 1086 px on the long side (soft on retina screens). Swap in the photographer's
   originals if available: max 1600 px, JPEG ~85, metadata stripped.
 - The contact email in the "Schreib mir" button on the Projekt page,
-  Impressum and Datenschutz details, and the full domain URL for `og:image` once there is one.
+  Impressum and Datenschutz details (the host is GitHub Pages for now, so the Datenschutz hosting
+  section should name GitHub), and the full domain URL for `og:image` once there is one.
 - The owner asked whether the Datenschutz page is needed. It stays for now: even with no cookies
   or tracking, the web host logs visitors' IP addresses, and German sites are expected to say so.
   It is already short and says there are no cookies and no tracking.

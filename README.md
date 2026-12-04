@@ -3,7 +3,7 @@
 Website for [Waiting Room](https://www.instagram.com/waitingroom_project/), a Berlin project about
 waiting for a therapy spot. People talk about that wait in long interviews, with photos.
 
-Live preview: https://brandonhaslegs.github.io/waiting-room/
+Live preview: https://brandonhaslegs.github.io/waiting-room/ (kept out of search engines until launch)
 
 ![The home page: the WAITING ROOM wordmark split around a white plastic chair, with the latest interview in the corner](screenshots/home.jpg)
 
@@ -63,5 +63,6 @@ Search for `TODO`, `DRAFT` and `[` placeholders in the HTML files:
 
 - real email address in the "Schreib mir" button on the Projekt page
 - the photographer's full-size interview photos (the current ones were saved from Instagram)
-- Impressum and Datenschutz details
+- Impressum and Datenschutz details (the site is hosted on GitHub Pages for now)
+- then remove the `noindex` tag from every page, so search engines can list the site
 - once there's a domain: full URL for the share image (`og:image`)
