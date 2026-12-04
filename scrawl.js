@@ -8,8 +8,8 @@
 //   <span data-scribble="ring">Monate</span>      (ring | box | under)
 //
 // Names on the Interviews page (inside a.episode) write themselves each time you point at the link
-// or tab to it, on screens that can hover; the CSS hides them the rest of the time. Everywhere else,
-// and on touch screens, a name writes itself when it comes into view. People who ask their system
+// or tab to it, on screens that can hover; the CSS hides them the rest of the time, and always on
+// touch screens (the owner asked). Everywhere else a name writes itself when it comes into view. People who ask their system
 // for reduced motion get the finished name straight away.
 //
 // BOIL: when on, a written name keeps "boiling" like hand-drawn animation: 12 times a second each
@@ -324,6 +324,8 @@
       var link = s.el.closest('a');
       if (!link) return;
       if (canHover && link.classList.contains('episode')) { s.onHover = true; s.path.setAttribute('d', ''); }
+      // touch screens: the CSS hides the list's names, so following the link has seen no name written
+      if (!canHover && link.classList.contains('episode')) s.unseen = true;
       // Pointer and keyboard focus are tracked apart, so the name is written only when the link
       // first becomes active: clicking a row you already point at (which also focuses it) does
       // not start it over.
@@ -344,7 +346,7 @@
       // Following the link after seeing the name written: the page it opens shows that name
       // already written instead of writing it a second time.
       link.addEventListener('click', function () {
-        if (s.onHover ? s.on : s.visible) {
+        if (!s.unseen && (s.onHover ? s.on : s.visible)) {
           try { sessionStorage.setItem('scrawl-written', s.el.getAttribute('data-scrawl')); } catch (e) {}
         }
       });
