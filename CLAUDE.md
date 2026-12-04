@@ -23,14 +23,11 @@ therapy spot: interviews with people about that wait. Plain HTML/CSS, no build s
   on it. Dark page `#0b0b0b`, text `#e8e6e1`, muted `#8e8c87`, thin rules, logo yellow `#ffd220`
   for the names, the wordmark, the page labels and active states. The interview text is white and
   grey only, no yellow (the owner asked): the interviewer's voice (intro and questions) is grey,
-  the interviewee's words are white. All text is in the system's monospace font at one size,
-  14px (`--fs`; the owner asked for a single size), the only exception being the big pull quotes
-  (the owner chose to keep them big).
-  `fontswitch.js` is a temporary "Aa" menu in the bottom-left corner of every page for trying
-  other monospace fonts (self-hosted in `fonts/try/`, see its README; the choice is kept in
-  localStorage); once the owner picks one, put it in `--mono` and delete the switcher, its script
-  tags and `fonts/try/`. Archivo (self-hosted in `fonts/`; never load Google Fonts from Google: German
-  GDPR rulings) only sets the split WAITING ROOM wordmark on the home page and the legal page
+  the interviewee's words are white. All text is in Server Mono (the owner picked it from a
+  font tester; regular weight only, self-hosted in `fonts/` with its license, preloaded on every
+  page) at one size, 14px (`--fs`; the owner asked for a single size), the only exception being
+  the big pull quotes (the owner chose to keep them big). Archivo (self-hosted in `fonts/`; never
+  load fonts from Google: German GDPR rulings) only sets the split WAITING ROOM wordmark on the home page and the legal page
   titles. No yellow on hover (the owner hates it). Photos render black and white via CSS, and so
   does the chair, which also gets fine grain (an SVG noise layer masked to the chair's outline).
   Paragraphs use `text-wrap: pretty` (no lone word on a last line), short blocks `balance`.

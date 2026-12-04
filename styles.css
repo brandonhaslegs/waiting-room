@@ -1,5 +1,5 @@
 /* Waiting Room — styles
-   All text is set in the system's small monospace font. Archivo (wide, from the logo) is only
+   All text is set in Server Mono (self-hosted). Archivo (wide, from the logo) is only
    used for the split wordmark on the home page and the titles of the legal pages. The
    interviewees' names are handwritten in logo yellow by scrawl.js. */
 
@@ -9,6 +9,15 @@
        url("fonts/archivo-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+/* The text font: Server Mono, self-hosted (SIL Open Font License, fonts/ServerMono-OFL.md).
+   The owner picked it. Regular only; the few italics are slanted by the browser. */
+@font-face {
+  font-family: "Server Mono";
+  src: url("fonts/ServerMono-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -22,8 +31,8 @@
   --muted: #8e8c87;
   --yellow: #ffd220;   /* from the logo */
 
-  /* No web font for text: SF Mono on Apple devices, Consolas on Windows, and so on. */
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  /* Server Mono for all text; the system monospace font while it loads or if it fails. */
+  --mono: "Server Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
 
   --fs: 14px;   /* the one size for all text in the monospace font (the owner asked for one) */
@@ -491,7 +500,9 @@ html:not(.js) .scrawl > .vh {
   margin-top: 48px; padding-top: 4px; border-top: 1px dashed var(--line);
 }
 .ep-nav-next { justify-content: flex-end; }
-.ep-nav .teaser { margin-top: 100px; }
+.ep-nav .teaser { margin-top: 112px; }
+/* "Vorheriges Interview" is a longer label: the name sits a little higher there */
+.ep-nav .teaser .scrawl { top: calc(-100px + var(--ty, 0.5) * 10px); }
 
 /* ---------- Separate pages: every nav item is its own page (no jump links) ---------- */
 
