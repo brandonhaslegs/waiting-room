@@ -10,8 +10,9 @@ The repo is public on Radicle as `waiting-room` (`rad:z2n2NWXRqs44WmgrkDJ2p4Yc3n
 (`.nojekyll` makes Pages serve the files as they are); pushing `main` to `origin` updates the live
 site. Until the Impressum and Datenschutz are filled in, every page carries
 `<meta name="robots" content="noindex">` so search engines leave the live site alone (the owner
-asked); remove it at launch. Commit and push only when the owner asks. `.claude/` stays
-out of git. The README's pictures are in `screenshots/`: retake them when the look changes.
+asked); remove it at launch. Commit every finished change and push it to both remotes, every
+time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git push origin main`
+(GitHub, which updates the live site). The owner asked for this. `.claude/` stays out of git. The README's pictures are in `screenshots/`: retake them when the look changes.
 
 ## How it's built
 
@@ -71,8 +72,11 @@ out of git. The README's pictures are in `screenshots/`: retake them when the lo
   `index.html` when a new interview goes up). The callout is the `.teaser` (photo, label, name, a
   quote), which also ends every interview page as a preview of the next or previous interview
   (the owner asked). No "Lesen / Read" call to action in teasers or the list: the owner found it
-  weird. The tagline keeps "| berlin"
-  on its line (on a line of its own it read as a widow). Interviews: a tidy list (number, reading
+  weird. The home callout's label reads "Neuestes Interview / Latest interview", not "Neues /
+  New" (the owner asked). The tagline ends "in berlin", not "| berlin" (the owner asked), and
+  "in berlin" stays together (a lone "berlin" on a line read as a widow). Nav and footer links
+  are separated by a faint bullet "•" (the owner did not like the earlier circles "◦"); on
+  phones the header nav uses plain spacing instead. Interviews: a tidy list (number, reading
   time, thumbnail, quote) with each name scrawled over its row, every second one on
   the right so they do not pile up. Only published interviews are listed: no "coming soon"
   teasers (the owner asked). The other pages: a label on the left (no page numbers: the owner
@@ -83,7 +87,10 @@ out of git. The README's pictures are in `screenshots/`: retake them when the lo
   in `mix-blend-mode: difference` so it shows on any background: yellow over the dark page (the
   stroke is #ffdd2b so the result lands on the logo yellow), the inverse over light parts of the
   photo. On wide screens it stays clear of the text column. Every photo opens full size on click
-  (`lightbox.js`, a `<dialog>`; arrow keys step through, Esc closes). The text on the right is
+  (`lightbox.js`, a `<dialog>`; arrow keys step through, Esc closes), always whole inside the
+  screen (the owner asked). Until a photo loads, its box is a very subtle grey (a plain skeleton:
+  the owner asked for one without a shimmer; `.photo` background in styles.css, which the black
+  and white filter darkens, hence the lighter value). The text on the right is
   laid out like a magazine: pull quotes (`<blockquote class="pull">`, big, or `pull-side`
   in the right margin; each is an exact line from the answers, in both languages on Jonah's page,
   and `aria-hidden` because the line is in the text; it goes ahead of its line, never right after

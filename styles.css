@@ -104,7 +104,7 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
 .nav { display: flex; flex-wrap: wrap; order: 3; width: 100%; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--text); }
-.nav a + a::before { content: "◦"; margin: 0 0.8ch; color: var(--faint); }
+.nav a + a::before { content: "•"; margin: 0 0.8ch; color: var(--faint); }
 /* phones: plain spacing instead of the dots, so a wrapped line never starts with one */
 @media (max-width: 639px) {
   .nav { gap: 0 1.6ch; }
@@ -164,9 +164,8 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
   max-width: 30ch; margin-top: 14px;
   text-align: center; color: var(--muted);
 }
-/* "| berlin" stays on the line with the rest (on its own line it read as a widow); the balanced
+/* "in berlin" stays together (a lone "berlin" on the last line read as a widow); the balanced
    wrap evens out the two lines */
-.hero-tag .sep { color: var(--faint); }
 .hero-tag .nowrap { white-space: nowrap; }
 
 /* A teaser for an interview: photo, label, the name handwritten over it, a line from it, "Lesen".
@@ -219,9 +218,12 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 
 /* ---------- Photos ---------- */
 
+/* Until a photo has loaded, its box shows as a very subtle grey (the skeleton; the owner asked for
+   a plain box, no shimmer). The black and white filter darkens the background too: #1e1e1e
+   lands on about #141414, a step above the page. */
 .photo {
   aspect-ratio: 4 / 5; width: 100%;
-  background: #151515;
+  background: #1e1e1e;
   filter: grayscale(1) contrast(1.1);
   object-fit: cover;
 }
@@ -343,8 +345,13 @@ html:not(.js) .scrawl > .vh {
 }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox::backdrop { background: transparent; }
+/* The photo always fits the screen. Its limits are in screen units: a percentage height would
+   refer to the grid row, which has no set height, so browsers ignore it and tall photos overflow. */
 .lightbox img {
-  width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+  width: auto; height: auto; object-fit: contain;
+  max-width: calc(100vw - 2 * var(--gutter));
+  max-height: calc(100vh - 2 * var(--gutter));
+  max-height: calc(100dvh - 2 * var(--gutter));   /* phones: the visible height, without the browser bars */
   filter: grayscale(1) contrast(1.1);   /* black and white, like everywhere on the site */
 }
 .lightbox-close {
@@ -364,7 +371,7 @@ html:not(.js) .scrawl > .vh {
 .site-footer p { margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; }
 .site-footer nav a { text-decoration: none; }
-.site-footer nav a + a::before { content: "◦"; margin: 0 0.8ch; color: var(--faint); }
+.site-footer nav a + a::before { content: "•"; margin: 0 0.8ch; color: var(--faint); }
 
 /* ---------- Legal pages ---------- */
 
