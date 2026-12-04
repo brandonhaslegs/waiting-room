@@ -12,9 +12,14 @@ python3 -m http.server
 ## Files
 
 - `index.html`: home page (German and English, switched with the DE/EN toggle)
+- `projekt.html` (with Mitmachen / Take part), `interviews.html`, `hilfe.html`: one page per menu item
 - `jonah.html`, `jenni.html`: the interviews (Jenni is German only for now)
 - `styles.css`: all styles
 - `site.js`: the language switch
+- `scrawl.js`: writes the interviewees' names as handwriting
+- `lightbox.js`: opens the interview photos full size
+- `fontswitch.js`, `fonts/try/`: a temporary menu for trying other text fonts (remove once one is picked)
+- `concepts/`, `concepts.js`: earlier design concepts, kept for reference (not linked from the site)
 - `impressum.html`, `datenschutz.html`: legal pages (drafts, fill in before going live)
 - `images/`: images used on the site (see `images/README.md`)
 - `brand/`: full-size logo files (see `brand/README.md`)
@@ -24,8 +29,7 @@ python3 -m http.server
 
 Search for `TODO`, `DRAFT` and `[` placeholders in the HTML files:
 
-- real email address in the "Mitmachen" button
-- portraits for Jonah and Jenni, and a photo for "Über mich"
-- "Über mich" text
+- real email address in the "Schreib mir" button on the Projekt page
+- the photographer's full-size interview photos (the current ones were saved from Instagram)
 - Impressum and Datenschutz details
 - once there's a domain: full URL for the share image (`og:image`)

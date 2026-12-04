@@ -1,0 +1,371 @@
+/* Waiting Room — styles (version 2)
+   IDEA    The site is the waiting room. A ticket counts how long you have been here, episodes
+           are ticket numbers, and on interview pages the photo panel waits while the text moves.
+   COLOUR  A black panel, logo yellow (#ffd220) for tickets, questions and the help band, paper
+           for reading. Photos are black and white.
+   TYPE    Times for everything you read. Archivo, narrowed to 62–85 %, for the big words and
+           small labels (self-hosted: never load Google Fonts from Google).
+   LAYOUT  From 900 px a split screen: a sticky black half and a scrolling half. One column on
+           phones. Navigation is a pill docked at the bottom of the screen. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../../fonts/archivo-variable.woff2") format("woff2-variations"),
+       url("../../fonts/archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #0b0b0b;
+  --paper: #f3f1ea;
+  --yellow: #ffd220;
+  --muted: #64625c;
+  --muted-dark: #a3a19b;
+  --serif: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  --cond: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(18px, 3.2vw, 48px);
+  --dock-space: 76px;
+}
+
+/* Language switch: site.js sets <html lang>; the other language is hidden. */
+html[lang="de"] [lang="en"],
+html[lang="en"] [lang="de"]:not([data-keep]) { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 19px/1.4 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font: inherit; }
+p { margin: 0 0 0.8em; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+::selection { background: var(--ink); color: var(--yellow); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.vh {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: absolute; z-index: 40; left: 8px; top: -80px;
+  padding: 10px 14px; background: var(--yellow); color: var(--ink);
+  font: 700 16px/1 var(--cond); font-stretch: 80%;
+}
+.skip:focus { top: 8px; }
+
+.photo { background: #1d1d1d; filter: grayscale(1) contrast(1.05); }
+
+/* Big narrow words */
+.side-mark, .ep-name, .ep-title, .help-title, .legal h1, .ep-nav, .ticket-time {
+  font-family: var(--cond);
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.82;
+}
+
+/* ---------- Dock: the navigation pill at the bottom ---------- */
+
+.dock {
+  position: fixed; z-index: 30;
+  left: 50%; bottom: 12px; translate: -50% 0;
+  display: flex; align-items: center; gap: 2px;
+  max-width: calc(100vw - 16px);
+  overflow-x: auto; scrollbar-width: none;
+  padding: 4px;
+  border: 1px solid #3d3d3b; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font: 600 16px/1 var(--cond); font-stretch: 80%;
+  white-space: nowrap;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+}
+.dock::-webkit-scrollbar { display: none; }
+.dock a, .lang-toggle button {
+  display: inline-flex; align-items: center; flex: none;
+  min-height: 38px; padding: 0 12px; border-radius: 999px;
+  color: inherit; text-decoration: none;
+}
+.dock a:hover { background: #2a2a28; }
+.dock-mark { background: var(--yellow); color: var(--ink) !important; font-weight: 800; text-transform: uppercase; }
+.dock-mark:hover { background: var(--paper) !important; }
+.dock-clock { flex: none; padding: 0 10px; color: var(--yellow); font-variant-numeric: tabular-nums; }
+.lang-toggle { display: flex; flex: none; }
+.lang-toggle button {
+  font: inherit; background: none; border: 0; cursor: pointer;
+  padding: 0 9px; color: #8d8b86;
+}
+.lang-toggle button:hover { color: var(--paper); }
+.lang-toggle button[aria-pressed="true"] { color: var(--paper); text-decoration: underline; text-underline-offset: 0.25em; }
+@media (max-width: 600px) {
+  .dock { bottom: 8px; gap: 0; font-size: 15px; }
+  .dock-clock { display: none !important; }
+  .dock a, .lang-toggle button { padding: 0 8px; }
+}
+
+/* ---------- Split screen ---------- */
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr); }
+.side {
+  display: flex; flex-direction: column; gap: 28px;
+  min-height: 100svh;
+  padding: var(--pad) var(--pad) calc(var(--pad) + 60px); /* room for the dock */
+  background: var(--ink); color: var(--paper);
+}
+.main-col { min-width: 0; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .side { position: sticky; top: 0; height: 100svh; overflow: auto; scrollbar-width: none; }
+}
+
+/* ---------- Home: the black half ---------- */
+
+.side-mark { font-size: 27vw; color: var(--paper); }
+@media (min-width: 900px) { .side-mark { font-size: min(8vw, 17svh); white-space: nowrap; } }
+
+.side-text { margin-top: auto; max-width: 22em; }
+.side-text p { font-size: clamp(24px, 2.3vw, 36px); line-height: 1.12; }
+.side-text .side-sub { color: var(--muted-dark); margin-bottom: 0; }
+
+.side-foot { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 28px); }
+.side-chair { width: auto; height: clamp(104px, 17svh, 176px); flex: none; }
+
+.ticket {
+  flex: 0 1 330px;
+  padding: 12px 18px 14px;
+  background: var(--yellow); color: var(--ink);
+  font-family: var(--cond); font-stretch: 80%;
+  /* the round notches of a paper ticket, level with the perforation */
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 36px, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 36px, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 36px, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 36px, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.ticket p { margin: 0; }
+.ticket-head {
+  display: flex; justify-content: space-between; gap: 12px;
+  height: 36px; margin: -12px 0 10px !important; padding-top: 12px;
+  border-bottom: 2px dashed rgb(0 0 0 / 0.45);
+  font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.ticket-label { font-weight: 600; font-size: 15px; }
+.ticket-time { margin: 6px 0 8px !important; font-size: clamp(56px, 5.4vw, 84px); font-variant-numeric: tabular-nums; }
+.ticket-foot { font-weight: 500; font-size: 13px; }
+
+/* ---------- Home: the scrolling half ---------- */
+
+.block { padding: clamp(36px, 5.5vw, 80px) var(--pad) clamp(44px, 6vw, 88px); border-top: 2px solid var(--ink); }
+.block:first-child { border-top: 0; }
+.block-title {
+  margin-bottom: 22px;
+  font: 700 17px/1.2 var(--cond); font-stretch: 80%;
+}
+
+.episodes { background: var(--yellow); }
+@media (min-width: 900px) { .episodes { min-height: 100svh; } }
+
+.ep-list { border-top: 2px solid var(--ink); }
+.ep { position: relative; border-bottom: 2px solid var(--ink); }
+.ep-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: clamp(10px, 1.6vw, 20px); align-items: start;
+  padding: 14px 0 18px;
+  color: inherit; text-decoration: none;
+}
+.ep-no { grid-row: 1 / span 3; padding-top: 0.15em; font-size: 20px; font-variant-numeric: tabular-nums; }
+.ep-name { grid-column: 2; font-size: clamp(76px, 9.6vw, 156px); letter-spacing: -0.005em; }
+.ep-quote { grid-column: 2; display: block; max-width: 24em; margin-top: 12px; font-size: 20px; font-style: italic; line-height: 1.25; }
+.ep-more { grid-column: 2; margin-top: 6px; font: 700 16px/1.2 var(--cond); font-stretch: 80%; }
+.ep-img { grid-column: 3; grid-row: 1 / span 3; width: 76px; aspect-ratio: 4 / 5; object-fit: cover; }
+.ep-row:hover .ep-name, .ep-row:focus-visible .ep-name { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.ep-row:hover .ep-more { text-decoration: underline; }
+.upcoming .ep-name { opacity: 0.28; }
+
+/* Wide screens with a mouse: the portrait appears beside the cursor. */
+@media (hover: hover) and (min-width: 900px) {
+  .ep-img {
+    position: absolute; z-index: 5; right: 0; top: 50%; translate: 0 -50%;
+    width: 190px; opacity: 0; pointer-events: none;
+    transition: opacity 0.18s;
+  }
+  .ep-row:hover .ep-img, .ep-row:focus-visible .ep-img { opacity: 1; }
+  .js .ep-img {
+    position: fixed; left: 0; top: 0; right: auto; translate: none;
+    transform: translate(var(--x, -999px), var(--y, -999px)) rotate(-2.5deg);
+  }
+}
+
+.about { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: start; }
+.about-photo { aspect-ratio: 1; }
+.placeholder {
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgb(0 0 0 / 0.14) 6px 7px);
+  border: 1.5px solid var(--ink);
+}
+.todo { padding: 10px 14px; border: 1.5px dashed var(--ink); color: var(--muted); }
+.prose { max-width: 34em; }
+.prose p:last-child { margin-bottom: 0; }
+.big { font-size: clamp(24px, 2.3vw, 34px); line-height: 1.15; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.button {
+  display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px;
+  border-radius: 999px; background: var(--ink); color: var(--paper);
+  font: 700 19px/1 var(--cond); font-stretch: 80%; text-decoration: none;
+}
+.button:hover { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.button.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.button.ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- Help band and footer (every page) ---------- */
+
+.help {
+  padding: clamp(36px, 5vw, 72px) var(--pad);
+  border-top: 2px solid var(--ink);
+  background: var(--yellow); color: var(--ink);
+}
+.help-title { margin-bottom: 16px; font-size: clamp(48px, 6.4vw, 104px); }
+.help p { max-width: 34em; margin: 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.38; }
+.help a { font-weight: bold; white-space: nowrap; }
+
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  padding: 18px var(--pad) calc(var(--dock-space) + 8px);
+  background: var(--ink); color: var(--muted-dark);
+  font: 500 15px/1.3 var(--cond); font-stretch: 80%;
+}
+.site-footer p { margin: 0; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.site-footer a { color: var(--paper); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* ---------- Interview pages ---------- */
+
+.ep-side { gap: 18px; }
+@media (max-width: 899px) { .ep-side { min-height: 0; padding-bottom: var(--pad); } }
+.ep-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font: 600 16px/1.2 var(--cond); font-stretch: 80%;
+}
+.ep-top p { margin: 0; }
+.ep-top .back { color: var(--muted-dark); text-decoration: none; }
+.ep-top .back:hover { color: var(--paper); }
+.ep-title { font-size: 28vw; color: var(--paper); }
+.ep-frame { position: relative; }
+.ep-frame img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.ep-frame img:not(.is-portrait) { display: none; }
+.ep-cap { display: none; }
+
+@media (min-width: 900px) {
+  .ep-top { order: 1; }
+  .ep-frame { order: 2; flex: 1 1 auto; min-height: 0; }
+  .ep-cap { order: 3; }
+  .ep-title { order: 4; font-size: min(11vw, 21svh); }
+  .ep-frame img {
+    position: absolute; inset: 0; height: 100%; aspect-ratio: auto;
+    display: block !important; opacity: 0; transition: opacity 0.6s ease;
+  }
+  .ep-frame img.is-on { opacity: 1; }
+  .ep-cap {
+    display: block; min-height: 1.25em; margin: -6px 0 0;
+    font: 500 14px/1.25 var(--cond); font-stretch: 80%; color: var(--muted-dark);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ep-frame img { transition: none; } }
+
+.interview { padding: clamp(28px, 5vw, 72px) var(--pad) clamp(48px, 6vw, 96px); }
+.notice {
+  max-width: 34em; margin: 0 0 clamp(28px, 4vw, 52px); padding: 12px 16px;
+  border: 2px solid var(--ink);
+  font: 500 17px/1.35 var(--cond); font-stretch: 85%;
+}
+.notice a { font-weight: 700; }
+
+.ep-body { max-width: 32em; font-size: 20px; line-height: 1.42; overflow-wrap: break-word; }
+.intro {
+  margin-bottom: 1.2em; padding-bottom: 1.1em; border-bottom: 2px solid var(--ink);
+  font-size: clamp(22px, 1.9vw, 27px); line-height: 1.24;
+}
+.intro p:last-of-type { margin-bottom: 0; }
+.intro .photo:last-child { margin-bottom: 0; }
+.qa .q {
+  width: fit-content; max-width: 100%;
+  margin: 1.9em 0 0.8em; padding: 0.3em 0.55em 0.34em;
+  background: var(--yellow);
+  font: 700 21px/1.22 var(--cond); font-stretch: 80%;
+}
+.qa .closing { margin-top: 2.4em; }
+
+/* Photos inside the text: edge to edge on phones. From 900 px site.js moves them into the
+   black panel and leaves a small "← Abb. 2" line in their place. */
+.ep-body .photo {
+  width: calc(100% + 2 * var(--pad)); max-width: none;
+  margin: 1.5em calc(-1 * var(--pad));
+}
+.fig-ref { display: none; }
+@media (min-width: 900px) {
+  .ep-body .photo { width: 70%; margin: 1.5em 0; }
+  .js .ep-body .photo { display: none; }
+  .fig-ref {
+    display: block; margin: 1.3em 0; color: var(--muted);
+    font: 600 15px/1.25 var(--cond); font-stretch: 80%;
+    transition: color 0.3s;
+  }
+  .fig-ref.is-on { color: var(--ink); }
+}
+
+.ep-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--ink);
+  font-size: clamp(30px, 2.8vw, 42px); line-height: 0.95;
+}
+.ep-nav a { text-decoration: none; }
+.ep-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* ---------- Impressum, Datenschutz ---------- */
+
+.legal { max-width: 40em; padding: clamp(28px, 5vw, 64px) var(--pad) 80px; }
+.legal .back {
+  display: inline-block; margin-bottom: 28px; color: var(--muted); text-decoration: none;
+  font: 600 16px/1.2 var(--cond); font-stretch: 80%;
+}
+.legal .back:hover { color: var(--ink); }
+.legal h1 { margin-bottom: 32px; font-size: clamp(64px, 12vw, 150px); }
+.legal h2 { margin: 28px 0 6px; font: 700 19px/1.2 var(--cond); font-stretch: 80%; }
+
+/* ---------- Separate pages: every nav item is its own page (no jump links) ---------- */
+
+.dock a[aria-current="page"]:not(.dock-mark) { background: var(--paper); color: var(--ink); }
+.page .side-foot { margin-top: auto; }
+@media (min-width: 900px) {
+  .page .main-col > :first-child { min-height: 100svh; }
+}
+@media (max-width: 899px) {
+  /* phones: the black half shrinks to a band so the page starts with its content */
+  .page .side { min-height: 0; padding-bottom: var(--pad); }
+  .page .side-mark { font-size: 15vw; }
+  .page .side-foot { display: none; }
+}
+@media (max-width: 600px) {
+  /* the home link and "Folgen" go to the same page, so phones keep only the yellow one;
+     the language switch shows just the other language, so every page fits in the dock */
+  .dock a[href="index.html"]:not(.dock-mark) { display: none; }
+  .dock a, .lang-toggle button { padding: 0 6px; }
+  .lang-toggle button[aria-pressed="true"] { display: none; }
+}
+
+/* the concept switcher (concepts.js) sits above the dock when the dock spans the screen */
+@media (max-width: 900px) { :root { --cx-bottom: 68px; } }

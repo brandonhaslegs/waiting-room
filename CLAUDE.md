@@ -6,49 +6,122 @@ therapy spot: interviews with people about that wait. Plain HTML/CSS, no build s
 
 ## How it's built
 
-- Pages: `index.html` (home), `jonah.html`, `jenni.html` (interviews), `impressum.html`, `datenschutz.html`.
+- Pages: `index.html` (home: the cover), `projekt.html` (the project, then "Mitmachen / Take
+  part" below it: the owner moved it there and dropped it from the nav), `interviews.html` (the
+  list), `hilfe.html`, `jonah.html`, `jenni.html` (the interviews),
+  `impressum.html`, `datenschutz.html`. There is no "Über mich" page any more: the Projekt page
+  says it is a project by Pia Legewie (the owner asked). Call them interviews in both languages, never episodes or
+  Folgen (the owner asked). The nav reads Interviews, Projekt, Hilfe, in that order (the owner
+  asked). Every nav item is its own page. Never build a long page whose nav
+  links scroll you down to a section (`#anchor` jump links): the owner hates it. Skip links for
+  screen readers are fine.
 - Bilingual: German first, English second. Every piece of text exists twice, as `<span lang="de">` and
   `<span lang="en">` (or `<p lang=…>`); `site.js` sets `<html lang>` and CSS hides the other language.
   Add `data-keep` to German content that has no English version so it stays visible in English mode
-  (Jenni's interview is German only).
-- Look (version 3; earlier designs are the git tags `version-1` and `version-2`): a stack of loud
-  rounded cards on a red-orange ground (`#d8432b`): pink hero, white episodes, cyan "Über mich",
-  dark green with yellow "Mitmachen", yellow help box. One font, Archivo, self-hosted in `fonts/`
-  (never load Google Fonts from Google: German GDPR rulings), in three widths: 125 % for the
-  wordmark and help title, 100 % for text, 62 % for interview names. Photos render black and white
-  via CSS.
-- Layout: one column of cards (`main.stack`); two cards side by side from 900 px (`.duo`). Every
-  page has the same top bar (chair logo, section links, DE/EN, black "Mitmachen" pill).
-- Home: the wordmark is an annotated poster: thin boxes round some letters, with labels from the
-  interviews' waiting words (Warteliste, Erstgespräch, 116 117, Ablehnung, Monate) and the chair
-  (`images/chair.png`, a copy of `brand/chair.png`) standing in front of ROOM. The episodes are a
-  giant word with a photo card and a track list (number, name, quote, reading time); "Mitmachen"
-  has a hand-drawn yellow circle round the email button. `images/logo.webp` is not shown on the
-  site; full-size masters are in `brand/` (see `brand/README.md`). The chair is the project
-  owner's new chair photo.
-- Interview pages: each has its own colours, set by the body class (`ep-jonah` blue and red,
-  `ep-jenni` green and yellow). The top card is the giant name over the portrait, printed as a dot
-  screen with a CSS mask, then a strip with the content note (Jenni: her quote, or in English the
-  German-only note). The text card has a sticky label on the left from 900 px; questions are in the
-  page colour; photos alternate widths, and `site.js` adds a small caption from each alt text.
-  `site.js` also shows the files' non-breaking spaces as normal spaces on screen (except between
-  digits) so the text wraps; the files keep them.
+  (Jenni's interview is German only). Never label it "in German" (the owner asked).
+- Look: the owner picked concept 1 ("Minimal") and asked for the handwritten names from concept 4
+  on it. Dark page `#0b0b0b`, text `#e8e6e1`, muted `#8e8c87`, thin rules, logo yellow `#ffd220`
+  for the names, the wordmark, the page labels and active states. The interview text is white and
+  grey only, no yellow (the owner asked): the interviewer's voice (intro and questions) is grey,
+  the interviewee's words are white. All text is in the system's monospace font at one size,
+  14px (`--fs`; the owner asked for a single size), the only exception being the big pull quotes
+  (the owner chose to keep them big).
+  `fontswitch.js` is a temporary "Aa" menu in the bottom-left corner of every page for trying
+  other monospace fonts (self-hosted in `fonts/try/`, see its README; the choice is kept in
+  localStorage); once the owner picks one, put it in `--mono` and delete the switcher, its script
+  tags and `fonts/try/`. Archivo (self-hosted in `fonts/`; never load Google Fonts from Google: German
+  GDPR rulings) only sets the split WAITING ROOM wordmark on the home page and the legal page
+  titles. No yellow on hover (the owner hates it). Photos render black and white via CSS, and so
+  does the chair, which also gets fine grain (an SVG noise layer masked to the chair's outline).
+  Paragraphs use `text-wrap: pretty` (no lone word on a last line), short blocks `balance`.
+  The footer always sits at the bottom of the screen (body is a flex column, `main` grows).
+- Handwriting: `scrawl.js` draws `<span class="scrawl" data-scrawl="jonah">` as SVG from pen strokes
+  defined in the file (lowercase j o n a h e i and "?"; add a letter there before using it in a new
+  name). The owner's rules: lowercase, one line per stroke (never doubled), and a plain 2px line
+  on screen at any size, with no wiggle and no thick-to-thin. The letters still look scrawled:
+  different sizes, tilts and leans, off a shared baseline (the word drifts and bows), all seeded
+  from the word so a name looks the same on every visit. It writes each name stroke by stroke when
+  it comes into view, then holds still. The "boil" (12 times a second each stroke and letter jumps
+  a little) is switched off for now at the owner's request: `BOIL = false` in scrawl.js.
+  The names take up no room in the layout: each one is absolutely positioned and scrawled over
+  the page, crooked and a little off, as if written across it (the owner asked for this). Where
+  it lands is seeded from the name (`--tx`, `--ty`, `--rot`, set by scrawl.js; the CSS turns them
+  into an offset and an angle per context), so it is the same on every visit. Clicks go through.
+  On the Interviews page a name shows only while you point at its row (or tab to it), and writes
+  itself again each time, starting from where the pointer came into the row (kept on screen; the
+  owner asked for both); clicking a row you already point at does not start it over. On touch
+  screens, which cannot hover, the names show and write themselves when they come into view.
+  Following a link right after its name was written (a row, or the home callout) opens the
+  interview with that name already written (sessionStorage `scrawl-written`), not written twice
+  (the owner asked). Reduced motion gets the finished name at once.
+  `data-scribble="ring|box|under"` puts a scribble round a word (not used on the site at the
+  moment). The "stillhalten / hold still" header button went with the boil; bring both back
+  together. Without JavaScript the names are set in type.
+- Layout: one quiet header line (a small chair, `images/chair-mark.png`, as the home link, then
+  the pages and de/en; the home page hides the chair link because it shows the big chair). Home:
+  header, wordmark and footer fit on one screen with no scrolling (the owner asked): the wordmark
+  split across the screen around the chair, and a small callout for the latest interview with its
+  name handwritten over it (bottom left on wide screens, under the chair on phones; update it in
+  `index.html` when a new interview goes up). The callout is the `.teaser` (photo, label, name, a
+  quote), which also ends every interview page as a preview of the next or previous interview
+  (the owner asked). No "Lesen / Read" call to action in teasers or the list: the owner found it
+  weird. The tagline keeps "| berlin"
+  on its line (on a line of its own it read as a widow). Interviews: a tidy list (number, reading
+  time, thumbnail, quote) with each name scrawled over its row, every second one on
+  the right so they do not pile up. Only published interviews are listed: no "coming soon"
+  teasers (the owner asked). The other pages: a label on the left (no page numbers: the owner
+  removed them), the text on the right from 900 px.
+- Interview pages: on wide screens a column on the left (back link, number, portrait, content
+  note) that scrolls away with the page like an intro: the owner did not want it pinned. The name
+  is written big across the top edge of the portrait, half above it (not over the photo's middle),
+  in `mix-blend-mode: difference` so it shows on any background: yellow over the dark page (the
+  stroke is #ffdd2b so the result lands on the logo yellow), the inverse over light parts of the
+  photo. On wide screens it stays clear of the text column. Every photo opens full size on click
+  (`lightbox.js`, a `<dialog>`; arrow keys step through, Esc closes). The text on the right is
+  laid out like a magazine: pull quotes (`<blockquote class="pull">`, big, or `pull-side`
+  in the right margin; each is an exact line from the answers, in both languages on Jonah's page,
+  and `aria-hidden` because the line is in the text; it goes ahead of its line, never right after
+  it and never at the end, where it echoes the closing words: the owner found that weird, so
+  Jenni's last line is not a pull quote); photos in mixed sizes: small in the right
+  margin, `fig-m` larger, `fig-pair` two together staggered, `fig-xl` extra large (full-bleed on
+  phones, cropped 4:3 and reaching into the margin on wide screens). From 900 px some photos go
+  into the left column instead, so it is not empty for the whole interview (the owner asked):
+  class `l` (small ones sit against the text, `fig-m l` fills the column) and `fig-xl fig-left`
+  (reaches left across it). Only once the portrait and the note have scrolled past, or they
+  would overlap. Vary the layout and alternate sides from section to section. `site.js` shows the files' non-breaking spaces as normal spaces on screen (except
+  between digits) so the text wraps; the files keep them. All 17 photos from the owner's set are
+  used (the owner asked); two of Jenni's are upside-down reflections, kept as supplied.
 - Interviews were converted from the owner's .docx files: intro paragraphs, then questions
-  (`<p class="q">`) and answers. Keep the interviewees' words exactly as supplied.
+  (`<p class="q">`) and answers. Keep the interviewees' words exactly as supplied: layout may
+  move photos and add pull quotes around the paragraphs, never change a paragraph.
   The text still has non-breaking spaces from the .docx files (so a search with normal spaces can
   miss); leave them. Photos between paragraphs are `<img class="photo" … loading="lazy">`; on
   Jonah's page each one goes in both the German and the English block.
-  Jonah's page has a content note (depression, suicidal thoughts, psychiatric stay, addiction).
-- Every page ends with the crisis-help box (TelefonSeelsorge, 112, 116 117). Keep it.
+  Jonah's page has a content note (depression, suicidal thoughts, psychiatric stay, addiction),
+  without a "Content note" label (the owner asked). Interviews are numbered just 01, 02, 03 on the
+  site, not "Waiting Room 01" (the owner asked); the share titles in the page head keep the name.
+- Crisis help (TelefonSeelsorge, 112, 116 117) lives on `hilfe.html`, linked from the nav and from
+  the content notes. The owner asked for the help box at the end of every page to go; keep the
+  Hilfe page and those links.
+- Copy marked `DRAFT COPY` is placeholder text for the owner to rewrite. Write draft copy without
+  dashes (the owner asked about one).
+- Design archive: `concepts/1/` to `concepts/4/` are the earlier design concepts as multi-page
+  sites (the git tags `version-1` to `version-3` are the one-page originals of 1 to 3). They share
+  `images/`, `fonts/` and `favicon.svg` via `../../`, and `concepts.js` gives them a menu in the
+  bottom-left corner to switch between them. The site does not link to them. Delete the folder
+  and `concepts.js` once they are no longer needed.
 
 ## Open items
 
 - Interview photos (`images/01-jonah*.jpg`, `images/02-jenni*.jpg`) are in, but they were saved from
   Instagram, so only 1086 px on the long side (soft on retina screens). Swap in the photographer's
   originals if available: max 1600 px, JPEG ~85, metadata stripped.
-- "Über mich" photo (`images/me.jpg`) and text, the contact email in the "Mitmachen" button,
+- The contact email in the "Schreib mir" button on the Projekt page,
   Impressum and Datenschutz details, and the full domain URL for `og:image` once there is one.
+- The owner asked whether the Datenschutz page is needed. It stays for now: even with no cookies
+  or tracking, the web host logs visitors' IP addresses, and German sites are expected to say so.
+  It is already short and says there are no cookies and no tracking.
 - Two sentences in Jonah's interview look garbled; ask before changing them:
   German "Freunde sind morgens zu mir in die Wohnung gekommen sind, … vorbeigebracht haben";
   English "I kept going through 116 117, the or therapy referrals".
-- Jenni is numbered Waiting Room 02 on the site; not yet confirmed.
+- Jenni is numbered 02 on the site; not yet confirmed.
