@@ -4,6 +4,10 @@ Website for Waiting Room (instagram.com/waitingroom_project), a Berlin project a
 therapy spot: interviews with people about that wait. Plain HTML/CSS, no build step. Preview with
 `python3 -m http.server` in this folder.
 
+The repo is public on Radicle as `waiting-room` (`rad:z2n2NWXRqs44WmgrkDJ2p4Yc3nxUp`, remote `rad`);
+`git push` publishes commits there. Commit and push only when the owner asks. `.claude/` stays
+out of git. The README's pictures are in `screenshots/`: retake them when the look changes.
+
 ## How it's built
 
 - Pages: `index.html` (home: the cover), `projekt.html` (the project, then "Mitmachen / Take
