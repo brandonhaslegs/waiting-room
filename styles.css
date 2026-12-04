@@ -1,4 +1,6 @@
-/* Waiting Room — styles */
+/* Waiting Room — styles
+   All text is set in the system's small monospace font. Archivo (wide, from the logo) is only
+   used for the big words: the split wordmark on the home page and the episode names. */
 
 @font-face {
   font-family: "Archivo";
@@ -13,15 +15,20 @@
 :root {
   color-scheme: dark;
   --bg: #0b0b0b;
-  --surface: #161616;
-  --line: #2a2a2a;
-  --text: #f1f1ef;
-  --muted: #9a9a96;
+  --line: #2c2c2a;
+  --faint: #4a4946;
+  --text: #e8e6e1;
+  --muted: #8e8c87;
   --yellow: #ffd220;   /* from the logo */
 
-  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --gutter: clamp(16px, 4vw, 48px);
-  --max: 1200px;
+  /* No web font for text: SF Mono on Apple devices, Consolas on Windows, and so on. */
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --fs: 13px;        /* most text */
+  --fs-read: 14px;   /* interview text */
+  --fs-tiny: 11px;   /* labels */
+  --gutter: clamp(16px, 3vw, 32px);
 }
 
 /* Show only the active language. German is the default when JS is off. */
@@ -37,252 +44,279 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font);
-  font-size: 18px;
-  line-height: 1.55;
+  font-family: var(--mono);
+  font-size: var(--fs);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
-a { color: inherit; }
+h1, h2, h3 { font: inherit; margin: 0; }
+p { margin: 0 0 1em; }
 img { max-width: 100%; display: block; }
+figure { margin: 0; }
 
-:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+a {
+  color: inherit;
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; text-decoration-color: var(--muted);
+}
+a:hover { color: var(--yellow); text-decoration-color: currentColor; }
+
+::selection { background: var(--yellow); color: #000; }
+:focus-visible { outline: 1px solid var(--yellow); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: -9999px; top: 0;
-  background: var(--yellow); color: #000; padding: 8px 12px; z-index: 10;
+  background: var(--yellow); color: #000; padding: 6px 10px; z-index: 10;
 }
 .skip:focus { left: 8px; top: 8px; }
 
-/* ---------- Header ---------- */
+/* ---------- Header: one quiet line ---------- */
 
 .site-header {
-  position: sticky; top: 0; z-index: 5;
-  display: flex; align-items: center; gap: 24px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 3ch;
   padding: 14px var(--gutter);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-
-.wordmark {
-  font-weight: 850; font-stretch: 125%;
-  text-transform: uppercase; text-decoration: none;
-  letter-spacing: -0.01em; color: var(--yellow);
-}
-
-.nav { display: none; gap: 22px; margin-left: auto; }
-.nav a {
-  text-decoration: none; font-size: 15px; color: var(--muted);
   text-transform: lowercase;
 }
-.nav a:hover { color: var(--text); }
+.wordmark { color: var(--yellow); text-decoration: none; }
+.home .wordmark { display: none; }   /* the home page spells it out big instead */
 
-.lang-toggle { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
-.nav + .lang-toggle { margin-left: 0; }
+/* Phones: wordmark and language on the first line, the sections on the second. */
+.nav { display: flex; flex-wrap: wrap; order: 3; width: 100%; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--yellow); }
+.nav a + a::before { content: "◦"; margin: 0 0.8ch; color: var(--faint); }
+
+.lang-toggle { display: flex; margin-left: auto; }
+@media (min-width: 640px) {
+  .nav { order: 0; width: auto; margin-left: auto; }
+  .lang-toggle { margin-left: 0; }
+}
 .lang-toggle button {
-  font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
-  color: var(--muted); background: none; border: 0; border-radius: 999px;
-  padding: 4px 10px; cursor: pointer;
+  font: inherit; text-transform: lowercase;
+  color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer;
 }
-.lang-toggle button[aria-pressed="true"] { background: var(--yellow); color: #000; }
+.lang-toggle button:hover { color: var(--text); }
+.lang-toggle button[aria-pressed="true"] { color: var(--yellow); }
+.lang-toggle button + button::before { content: "/"; margin: 0 0.6ch; color: var(--faint); }
 
-@media (min-width: 820px) {
-  .nav { display: flex; }
-}
+/* ---------- Home: the logo, taken apart ---------- */
 
-/* ---------- Hero ---------- */
-
+/* The first screen is exactly one screen: the header takes two lines on phones, one above 640px. */
 .hero {
-  padding: clamp(48px, 10vw, 120px) var(--gutter) clamp(56px, 9vw, 110px);
-  max-width: var(--max); margin: 0 auto;
+  position: relative;
+  display: grid; place-items: center;
+  min-height: calc(100svh - 76px);
+  padding: var(--gutter);
 }
+@media (min-width: 640px) { .hero { min-height: calc(100svh - 50px); } }
+.mark {
+  position: absolute; inset: 0; pointer-events: none;
+  font-family: var(--display); font-weight: 900; font-stretch: 125%;
+  font-size: min(15vw, 17svh);
+  line-height: 0.78; letter-spacing: -0.02em;
+  text-transform: uppercase; color: var(--yellow);
+}
+@media (min-width: 900px) { .mark { font-size: min(11vw, 17svh); } }
+.mark-a { position: absolute; left: var(--gutter); top: 0; }
+.mark-b { position: absolute; right: var(--gutter); bottom: var(--gutter); }
 
-.hero-logo { margin: 0; line-height: 0; }
-.hero-logo img { width: min(100%, 600px); height: auto; }
-
+.hero-object { display: flex; flex-direction: column; align-items: center; }
+.hero-chair { width: clamp(140px, min(17vw, 30svh), 250px); height: auto; }
 .hero-tag {
-  margin: clamp(28px, 4vw, 44px) 0 0;
-  font-size: clamp(18px, 2.4vw, 24px);
-  color: var(--text);
+  max-width: 30ch; margin-top: 14px;
+  text-align: center; font-size: var(--fs-tiny); color: var(--muted);
 }
-.hero-tag .sep { color: var(--muted); margin: 0 0.2em; }
-.nowrap { white-space: nowrap; }
-/* On phones, "berlin" gets its own line instead of a dangling separator. */
-@media (max-width: 559px) {
-  .hero-tag .nowrap { display: block; }
-  .hero-tag .sep { display: none; }
-}
+.hero-tag .sep { display: none; }
+.hero-tag .nowrap { display: block; }
 
-/* ---------- Sections ---------- */
+/* ---------- Home sections: a numbered index ---------- */
+
+main { counter-reset: section; }
 
 .section {
-  max-width: var(--max); margin: 0 auto;
-  padding: clamp(48px, 8vw, 96px) var(--gutter);
-  border-top: 1px solid var(--line);
-  display: grid; gap: 24px;
+  display: grid; gap: 10px 24px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding: clamp(36px, 6vw, 72px) var(--gutter);
 }
-@media (min-width: 820px) {
-  .section { grid-template-columns: 220px 1fr; gap: 48px; }
-}
-
+.section > * { grid-column: 1 / -1; }
 .label {
-  margin: 0;
-  font-size: 14px; font-weight: 700; font-stretch: 112%;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--yellow);
+  counter-increment: section;
+  color: var(--yellow); text-transform: lowercase;
+}
+.label::before { content: "(" counter(section, decimal-leading-zero) ")"; margin-right: 1.2ch; color: var(--muted); }
+@media (min-width: 900px) {
+  .section > .label { grid-column: 1 / span 3; }
+  .section > :not(.label) { grid-column: 5 / span 6; }
+  .section > .episodes { grid-column: 5 / -1; }
 }
 
-.prose { max-width: 40rem; }
-.prose p { margin: 0 0 1em; }
+.prose { max-width: 60ch; }
 .prose p:last-child { margin-bottom: 0; }
-.lead {
-  font-size: clamp(22px, 3vw, 32px);
-  line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;
-}
+.lead { font-size: 15px; line-height: 1.55; }
+.prose p:not(.lead):not(.todo) { color: var(--muted); }
 
-.todo {
-  color: var(--muted);
-  border: 1px dashed var(--line); border-radius: 8px; padding: 14px 16px;
-}
+.todo { color: var(--muted); border: 1px dashed var(--line); padding: 10px 12px; }
 
 /* ---------- Photos ---------- */
 
 .photo {
   aspect-ratio: 4 / 5; width: 100%;
-  background: var(--surface);
-  filter: grayscale(1) contrast(1.05);
+  background: #151515;
+  filter: grayscale(1) contrast(1.1);
   object-fit: cover;
 }
 .photo.square { aspect-ratio: 1; }
-.placeholder {
-  background:
-    radial-gradient(120% 80% at 30% 20%, #3a3a3a 0%, transparent 60%),
-    linear-gradient(160deg, #262626, #111);
-}
+/* Empty slots are hatched, like a sketch of a picture. */
+.placeholder { background: repeating-linear-gradient(-45deg, #1b1b1a 0 1px, transparent 1px 7px); outline: 1px solid var(--line); outline-offset: -1px; }
 
-/* ---------- Episodes ---------- */
+/* ---------- Episodes: rows in an index ---------- */
 
-.episodes {
-  display: grid; gap: 28px;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+.episodes { border-top: 1px solid var(--line); }
+.episode {
+  display: grid; gap: 6px 24px; align-items: start;
+  grid-template-columns: 1fr;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
 }
-.episode { display: flex; flex-direction: column; }
-.episode .photo { margin-bottom: 14px; }
+.ep-link {
+  display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: start;
+  text-decoration: none;
+}
+.ep-link .photo, .episode.upcoming .photo { width: 56px; grid-row: 1 / span 2; }
 .ep-num {
-  margin: 0; font-size: 13px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  margin: 0; font-size: var(--fs-tiny); color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em;
 }
 .ep-name {
-  margin: 2px 0 10px;
-  font-size: 44px; font-weight: 900; font-stretch: 125%;
-  line-height: 1; text-transform: uppercase; letter-spacing: -0.02em;
-  color: var(--yellow);
+  font-family: var(--display); font-weight: 900; font-stretch: 125%;
+  font-size: 26px; line-height: 1; letter-spacing: -0.01em;
+  text-transform: uppercase; color: var(--yellow); margin-top: 4px;
 }
+.ep-link:hover .ep-name { color: var(--text); }
+.ep-quote, .episode .more { margin: 0 0 0 72px; }
+.ep-quote { color: var(--muted); }
+.more { text-decoration: none; color: var(--text); white-space: nowrap; }
+.more:hover { color: var(--yellow); }
+
+.episode.upcoming { grid-template-columns: 56px 1fr; column-gap: 16px; }
+.episode.upcoming .photo { aspect-ratio: 4 / 5; }
 .episode.upcoming .ep-name { color: var(--line); }
-.episode.upcoming .photo { opacity: 0.35; }
-/* On phones, upcoming episodes show just their number and title. */
-@media (max-width: 559px) {
-  .episode.upcoming .photo { display: none; }
-  .episode.upcoming .ep-name { margin-bottom: 0; }
+
+@media (min-width: 640px) {
+  .episode { grid-template-columns: minmax(200px, 1fr) minmax(0, 1.6fr) auto; }
+  .ep-quote, .episode .more { margin: 0; padding-top: 2px; }
 }
-.ep-link { text-decoration: none; display: block; }
-.ep-link:hover .ep-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.ep-quote { margin: 0 0 12px; color: var(--muted); font-size: 16px; line-height: 1.45; }
-.more { font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--line); align-self: flex-start; }
-.more:hover { border-color: var(--yellow); }
 
 /* ---------- About ---------- */
 
-.about { display: grid; gap: 28px; align-items: start; }
-.about .photo { max-width: 320px; }
-@media (min-width: 820px) {
-  .about { grid-template-columns: 280px 1fr; }
-}
+.about { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; }
+.about .photo { width: 96px; }
 
-/* ---------- Take part ---------- */
+/* ---------- Take part: links in brackets ---------- */
 
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.button {
-  display: inline-block; text-decoration: none;
-  font-weight: 700; font-stretch: 112%; font-size: 16px;
-  letter-spacing: 0.04em; text-transform: uppercase;
-  padding: 14px 22px; border-radius: 999px;
-  background: var(--yellow); color: #000; border: 1px solid var(--yellow);
-}
-.button.ghost { background: none; color: var(--text); border-color: var(--line); }
-.button:hover { filter: brightness(1.08); }
-.button.ghost:hover { border-color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px 3ch; margin-top: 18px; }
+.button { text-decoration: none; color: var(--yellow); text-transform: lowercase; }
+.button::before { content: "["; margin-right: 0.6ch; color: var(--muted); }
+.button::after { content: "]"; margin-left: 0.6ch; color: var(--muted); }
+.button:hover { background: var(--yellow); color: #000; }
+.button:hover::before, .button:hover::after { color: #000; }
+.button.ghost { color: var(--text); }
 
-/* ---------- Help ---------- */
+/* ---------- Help: always there, always plain ---------- */
 
 .help {
-  max-width: calc(var(--max) - 2 * var(--gutter));
-  margin: 0 var(--gutter) clamp(48px, 8vw, 96px);
-  padding: 24px clamp(20px, 3vw, 32px);
-  background: var(--surface); border-radius: 12px;
-  font-size: 16px; color: var(--muted);
+  max-width: 64ch;
+  margin: 0 var(--gutter) clamp(40px, 7vw, 80px);
+  padding: 2px 0 2px 16px; border-left: 2px solid var(--yellow);
+  color: var(--muted);
 }
-@media (min-width: 1200px) { .help { margin-left: auto; margin-right: auto; } }
-.help-title { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--text); }
+.help-title { margin-bottom: 6px; color: var(--text); }
 .help p { margin: 0; }
 .help a { color: var(--text); white-space: nowrap; }
 
 /* ---------- Footer ---------- */
 
 .site-footer {
-  display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between;
-  padding: 28px var(--gutter);
-  border-top: 1px solid var(--line);
-  font-size: 14px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between;
+  padding: 16px var(--gutter) 20px;
+  font-size: var(--fs-tiny); color: var(--muted); text-transform: lowercase;
 }
 .site-footer p { margin: 0; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
-.site-footer a { text-decoration: none; }
-.site-footer a:hover { color: var(--text); }
+.site-footer nav { display: flex; flex-wrap: wrap; }
+.site-footer nav a { text-decoration: none; }
+.site-footer nav a + a::before { content: "◦"; margin: 0 0.8ch; color: var(--faint); }
 
 /* ---------- Legal pages ---------- */
 
-.legal { max-width: 46rem; margin: 0 auto; padding: clamp(40px, 7vw, 80px) var(--gutter); }
+.legal { max-width: 64ch; padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(40px, 7vw, 80px); }
+.legal .back { display: inline-block; margin-bottom: 28px; color: var(--muted); text-decoration: none; }
 .legal h1 {
-  margin: 0 0 32px; font-size: clamp(36px, 7vw, 56px);
-  font-weight: 900; font-stretch: 125%; line-height: 1;
+  margin: 0 0 28px;
+  font-family: var(--display); font-weight: 900; font-stretch: 125%;
+  font-size: clamp(32px, 6vw, 56px); line-height: 0.85;
   text-transform: uppercase; color: var(--yellow);
 }
-.legal h2 { margin: 32px 0 8px; font-size: 18px; }
-.legal p { margin: 0 0 1em; color: var(--muted); }
-.legal .back { display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--muted); text-decoration: none; }
+.legal h2 { margin: 28px 0 6px; color: var(--text); }
+.legal p { color: var(--muted); }
 
-/* ---------- Interview pages ---------- */
+/* ---------- Interview pages: a pinned label on the left, the text on the right ---------- */
 
-.interview { max-width: 46rem; margin: 0 auto; padding: clamp(32px, 6vw, 64px) var(--gutter) clamp(48px, 8vw, 96px); }
-.interview .back { display: inline-block; margin-bottom: clamp(32px, 6vw, 56px); font-size: 15px; color: var(--muted); text-decoration: none; }
-.interview .back:hover { color: var(--text); }
+.interview { padding: clamp(20px, 4vw, 48px) var(--gutter) clamp(40px, 7vw, 80px); }
+.interview .back { display: inline-block; margin-bottom: 28px; color: var(--muted); text-decoration: none; }
+.interview .back:hover { color: var(--yellow); }
 .ep-title {
-  margin: 4px 0 28px;
-  font-size: clamp(64px, 16vw, 140px); font-weight: 900; font-stretch: 125%;
-  line-height: 0.85; letter-spacing: -0.03em; text-transform: uppercase; color: var(--yellow);
+  margin: 6px 0 20px;
+  font-family: var(--display); font-weight: 900; font-stretch: 125%;
+  font-size: clamp(44px, 5vw, 64px); line-height: 0.82; letter-spacing: -0.02em;
+  text-transform: uppercase; color: var(--yellow);
 }
-.interview .photo { width: 100%; max-width: 420px; max-height: 70vh; margin: 0 0 36px; }
-/* Photos between paragraphs of the interview */
-.intro .photo, .qa .photo { margin: 32px 0; }
-.intro .photo:last-child, .qa .photo:last-child { margin-bottom: 0; }
+.ep-head .photo { width: 100%; max-width: 260px; margin-bottom: 16px; }
 .notice {
-  margin: 0 0 32px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px;
-  font-size: 15px; color: var(--muted);
+  max-width: 40ch; margin: 0 0 28px; padding: 10px 12px;
+  border: 1px dashed var(--line); font-size: 12px; color: var(--muted);
 }
 .notice a { color: var(--text); }
-.intro { padding-bottom: 32px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
-.intro p { margin: 0 0 1em; font-size: clamp(19px, 2.2vw, 21px); line-height: 1.6; }
-.intro p:last-child { margin-bottom: 0; }
-.qa p { margin: 0 0 1em; font-size: 18px; line-height: 1.7; }
-.qa .q { margin: 2.2em 0 0.9em; font-weight: 700; line-height: 1.45; color: var(--yellow); }
-.qa .closing { margin-top: 2.6em; }
-.ep-nav {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
-  margin-top: clamp(40px, 6vw, 64px); padding-top: 24px; border-top: 1px solid var(--line);
+
+@media (min-width: 900px) {
+  .interview {
+    display: grid; align-items: start;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 64ch);
+    column-gap: clamp(40px, 7vw, 112px);
+  }
+  .ep-head { position: sticky; top: 24px; }
+  .ep-head .notice { margin-bottom: 0; }
 }
-.ep-nav a { text-decoration: none; font-weight: 700; font-stretch: 112%; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; }
-.ep-nav a:hover { color: var(--yellow); }
-.interview + .help { margin-top: 0; }
+
+.ep-body { max-width: 64ch; font-size: var(--fs-read); line-height: 1.7; }
+.intro {
+  padding-bottom: 24px; margin-bottom: 8px; border-bottom: 1px dashed var(--line);
+  color: var(--muted);
+}
+.intro p:last-child { margin-bottom: 0; }
+.qa .q { margin: 2em 0 0.8em; padding-left: 2ch; text-indent: -2ch; color: var(--yellow); }
+.qa .q::before { content: "— "; }
+.qa .closing { margin-top: 2.4em; }
+
+/* Photos inside the text. The text keeps its full width and never wraps around a photo (the
+   interviews contain non-breaking spaces, so wrapping beside a photo leaves holes). Phone and
+   tablet: small blocks that swap sides. Wide screens: they hang in the empty right margin. */
+.intro .photo, .qa .photo { width: 62%; margin: 1.6em 0; }
+.qa .photo:nth-of-type(even) { margin-left: auto; }
+@media (min-width: 640px) {
+  .intro .photo, .qa .photo { width: min(46%, 240px); margin: 2.2em 0 2.2em 10%; }
+  .qa .photo:nth-of-type(even) { margin: 2.2em 0 2.2em auto; }
+}
+@media (min-width: 1200px) {
+  .intro .photo, .qa .photo { float: right; clear: right; width: 220px; margin: 0.3em -252px 1em 0; }
+  .intro .photo, .qa .photo:nth-of-type(even) { width: 160px; margin-top: 2.5em; }
+}
+
+.ep-nav {
+  clear: both;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  margin-top: 40px; padding-top: 14px; border-top: 1px dashed var(--line);
+  font-size: var(--fs); text-transform: lowercase;
+}
+.ep-nav a { color: var(--yellow); text-decoration: none; }
+.ep-nav a:hover { color: var(--text); }
