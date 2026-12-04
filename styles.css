@@ -168,18 +168,19 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
    wrap evens out the two lines */
 .hero-tag .nowrap { white-space: nowrap; }
 
-/* A teaser for an interview: photo, label, the name handwritten over it, a line from it, "Lesen".
+/* A teaser for an interview: photo, label, the name handwritten over it, a line from it.
    The latest interview on the home page, and the next or previous one at the end of an interview. */
 .teaser {
   position: relative;
   display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start;
-  width: min(100%, 300px); margin-top: 88px;   /* room for the name above it */
+  width: min(100%, 300px); margin-top: 56px;   /* room for the name above it */
   line-height: 1.5; color: var(--muted); text-decoration: none;
   text-transform: none;
 }
 .teaser .photo { width: 48px; }
-/* above the label, so the j's tail stops short of it */
-.teaser .scrawl { width: 128px; left: calc(136px + var(--tx, 0.5) * 24px); top: calc(-84px + var(--ty, 0.5) * 10px); }
+/* written partly over the text: the letters cross the label and the j's tail dips into the quote
+   (the owner asked) */
+.teaser .scrawl { width: 128px; left: calc(136px + var(--tx, 0.5) * 24px); top: calc(-52px + var(--ty, 0.5) * 10px); }
 html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 .teaser-text { display: grid; gap: 4px; }
 .teaser-quote { color: var(--text); }
@@ -507,9 +508,9 @@ html:not(.js) .scrawl > .vh {
   margin-top: 48px; padding-top: 4px; border-top: 1px dashed var(--line);
 }
 .ep-nav-next { justify-content: flex-end; }
-.ep-nav .teaser { margin-top: 112px; }
+.ep-nav .teaser { margin-top: 80px; }
 /* "Vorheriges Interview" is a longer label: the name sits a little higher there */
-.ep-nav .teaser .scrawl { top: calc(-100px + var(--ty, 0.5) * 10px); }
+.ep-nav .teaser .scrawl { top: calc(-68px + var(--ty, 0.5) * 10px); }
 
 /* ---------- Separate pages: every nav item is its own page (no jump links) ---------- */
 

@@ -71,7 +71,8 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   name handwritten over it (bottom left on wide screens, under the chair on phones; update it in
   `index.html` when a new interview goes up). The callout is the `.teaser` (photo, label, name, a
   quote), which also ends every interview page as a preview of the next or previous interview
-  (the owner asked). No "Lesen / Read" call to action in teasers or the list: the owner found it
+  (the owner asked). Its name is written partly over the text: the letters cross the label and
+  the j's tail dips into the quote (the owner asked). No "Lesen / Read" call to action in teasers or the list: the owner found it
   weird. The home callout's label reads "Neuestes Interview / Latest interview", not "Neues /
   New" (the owner asked). The tagline ends "in berlin", not "| berlin" (the owner asked), and
   "in berlin" stays together (a lone "berlin" on a line read as a widow). Nav and footer links
@@ -106,7 +107,8 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   used (the owner asked); two of Jenni's are upside-down reflections, kept as supplied.
 - Interviews were converted from the owner's .docx files: intro paragraphs, then questions
   (`<p class="q">`) and answers. Keep the interviewees' words exactly as supplied: layout may
-  move photos and add pull quotes around the paragraphs, never change a paragraph.
+  move photos and add pull quotes around the paragraphs, never change a paragraph. The one
+  exception is typography: quotes and apostrophes are curly (the owner asked).
   The text still has non-breaking spaces from the .docx files (so a search with normal spaces can
   miss); leave them. Photos between paragraphs are `<img class="photo" … loading="lazy">`; on
   Jonah's page each one goes in both the German and the English block.
@@ -118,6 +120,9 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   Hilfe page and those links.
 - Copy marked `DRAFT COPY` is placeholder text for the owner to rewrite. Write draft copy without
   dashes (the owner asked about one).
+- Quotes and apostrophes are always curly in the site text and the README, never straight (the
+  owner asked): the apostrophe is ’ in both languages; German quotes „…“ and ‚…‘, English “…”
+  and ‘…’. HTML attributes, code and comments keep straight quotes.
 - Design archive: `concepts/1/` to `concepts/4/` are the earlier design concepts as multi-page
   sites (the git tags `version-1` to `version-3` are the one-page originals of 1 to 3). They share
   `images/`, `fonts/` and `favicon.svg` via `../../`, and `concepts.js` gives them a menu in the
