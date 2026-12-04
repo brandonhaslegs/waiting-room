@@ -11,27 +11,30 @@ therapy spot: interviews with people about that wait. Plain HTML/CSS, no build s
   `<span lang="en">` (or `<p lang=…>`); `site.js` sets `<html lang>` and CSS hides the other language.
   Add `data-keep` to German content that has no English version so it stays visible in English mode
   (Jenni's interview is German only).
-- Look (version 2; version 1 is the git tag `version-1`): the site is the waiting room. Black,
-  logo yellow `#ffd220` and paper `#f3f1ea`. Times for all reading text; Archivo, self-hosted in
-  `fonts/` and narrowed to 62–85 %, for the big words and small labels (never load Google Fonts
-  from Google: German GDPR rulings). Photos render black and white via CSS.
-- Layout: from 900 px a split screen (`.split`): a sticky black half (`.side`) and a scrolling half
-  (`.main-col`); one column on phones. Navigation is a pill docked at the bottom (`.dock`), with
-  the language switch and a small clock.
-- Home: the black half has the wordmark, the project text, the empty chair (`images/chair.png`, a
-  copy of `brand/chair.png`) and a yellow ticket whose clock counts how long you've been on the
-  site (`data-clock`, kept in sessionStorage across pages). The yellow half lists the episodes as
-  ticket numbers; on wide screens with a mouse the portrait follows the cursor.
-  `images/logo.webp` is not shown on the site; full-size masters are in `brand/` (see
-  `brand/README.md`). The chair is the project owner's new chair photo.
-- Interview pages: the black half (`.ep-side`) has the number, name and portrait (`.ep-frame`).
-  From 900 px `site.js` copies the inline photos into that panel, hides them in the text and
-  leaves a "← Abb. 2 · alt text" line in their place; the panel shows the photo whose line you
-  last scrolled past. On phones the photos run edge to edge in the text. Questions are yellow
-  labels. `site.js` also shows the files' non-breaking spaces as normal spaces on screen (except
-  between digits) so the text wraps; the files keep them.
+- Look (version 3; earlier designs are the git tags `version-1` and `version-2`): a stack of loud
+  rounded cards on a red-orange ground (`#d8432b`): pink hero, white episodes, cyan "Über mich",
+  dark green with yellow "Mitmachen", yellow help box. One font, Archivo, self-hosted in `fonts/`
+  (never load Google Fonts from Google: German GDPR rulings), in three widths: 125 % for the
+  wordmark and help title, 100 % for text, 62 % for interview names. Photos render black and white
+  via CSS.
+- Layout: one column of cards (`main.stack`); two cards side by side from 900 px (`.duo`). Every
+  page has the same top bar (chair logo, section links, DE/EN, black "Mitmachen" pill).
+- Home: the wordmark is an annotated poster: thin boxes round some letters, with labels from the
+  interviews' waiting words (Warteliste, Erstgespräch, 116 117, Ablehnung, Monate) and the chair
+  (`images/chair.png`, a copy of `brand/chair.png`) standing in front of ROOM. The episodes are a
+  giant word with a photo card and a track list (number, name, quote, reading time); "Mitmachen"
+  has a hand-drawn yellow circle round the email button. `images/logo.webp` is not shown on the
+  site; full-size masters are in `brand/` (see `brand/README.md`). The chair is the project
+  owner's new chair photo.
+- Interview pages: each has its own colours, set by the body class (`ep-jonah` blue and red,
+  `ep-jenni` green and yellow). The top card is the giant name over the portrait, printed as a dot
+  screen with a CSS mask, then a strip with the content note (Jenni: her quote, or in English the
+  German-only note). The text card has a sticky label on the left from 900 px; questions are in the
+  page colour; photos alternate widths, and `site.js` adds a small caption from each alt text.
+  `site.js` also shows the files' non-breaking spaces as normal spaces on screen (except between
+  digits) so the text wraps; the files keep them.
 - Interviews were converted from the owner's .docx files: intro paragraphs, then questions
-  (`<p class="q">`, yellow) and answers. Keep the interviewees' words exactly as supplied.
+  (`<p class="q">`) and answers. Keep the interviewees' words exactly as supplied.
   The text still has non-breaking spaces from the .docx files (so a search with normal spaces can
   miss); leave them. Photos between paragraphs are `<img class="photo" … loading="lazy">`; on
   Jonah's page each one goes in both the German and the English block.
