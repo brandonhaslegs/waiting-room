@@ -9,10 +9,10 @@ Live preview: https://brandonhaslegs.github.io/waiting-room/ (kept out of search
 
 ## What it looks like
 
-Each interview opens with a portrait and the person's name written over it by hand. The text
+Each interview opens with a portrait and the person’s name written over it by hand. The text
 is set like a magazine, with pull quotes and photos in mixed sizes that hang into both margins.
 
-![The start of Jonah's interview: portrait with "jonah" handwritten across its top edge, the intro on the right](screenshots/interview.jpg)
+![The start of Jonah’s interview: portrait with “jonah” handwritten across its top edge, the intro on the right](screenshots/interview.jpg)
 
 ![A pull quote across the text column, and a second one in the right margin](screenshots/pull-quote.jpg)
 
@@ -21,9 +21,9 @@ is set like a magazine, with pull quotes and photos in mixed sizes that hang int
 On phones the layout stacks: the home page, the start of an interview, and the end of one with a
 preview of the next interview.
 
-![Three phone screens: the home page, the start of Jonah's interview, and the end of Jenni's](screenshots/phone.jpg)
+![Three phone screens: the home page, the start of Jonah’s interview, and the end of Jenni’s](screenshots/phone.jpg)
 
-## How it's built
+## How it’s built
 
 Plain HTML, CSS and a little JavaScript, with no build step and nothing loaded from other
 servers. To view it, serve the folder and open http://localhost:8000:
@@ -33,8 +33,8 @@ python3 -m http.server
 ```
 
 - **Bilingual:** German first, English second. Every text exists in both languages, and the
-  DE/EN toggle switches between them. Jenni's interview is German only for now.
-- **Handwritten names:** `scrawl.js` draws each interviewee's name from pen strokes, so it looks
+  DE/EN toggle switches between them. Jenni’s interview is German only for now.
+- **Handwritten names:** `scrawl.js` draws each interviewee’s name from pen strokes, so it looks
   written by hand and the same on every visit.
 - **Photos:** black and white via CSS; every interview photo opens full size on click.
 - **Fonts:** the text is set in [Server Mono](https://github.com/internet-development/www-server-mono),
@@ -47,7 +47,7 @@ python3 -m http.server
 - `jonah.html`, `jenni.html`: the interviews
 - `styles.css`: all styles
 - `site.js`: the language switch
-- `scrawl.js`: writes the interviewees' names as handwriting
+- `scrawl.js`: writes the interviewees’ names as handwriting
 - `lightbox.js`: opens the interview photos full size
 - `concepts/`, `concepts.js`: earlier design concepts, kept for reference (not linked from the site)
 - `impressum.html`, `datenschutz.html`: legal pages (drafts, fill in before going live)
@@ -61,8 +61,8 @@ python3 -m http.server
 
 Search for `TODO`, `DRAFT` and `[` placeholders in the HTML files:
 
-- real email address in the "Schreib mir" button on the Projekt page
-- the photographer's full-size interview photos (the current ones were saved from Instagram)
+- real email address in the “Schreib mir” button on the Projekt page
+- the photographer’s full-size interview photos (the current ones were saved from Instagram)
 - Impressum and Datenschutz details (the site is hosted on GitHub Pages for now)
 - then remove the `noindex` tag from every page, so search engines can list the site
-- once there's a domain: full URL for the share image (`og:image`)
+- once there’s a domain: full URL for the share image (`og:image`)
