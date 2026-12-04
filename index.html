@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waiting Room — über das Warten auf einen Therapieplatz</title>
+  <meta name="description" content="Waiting Room: ein Projekt über das Warten auf einen Therapieplatz in Berlin.">
+  <meta property="og:title" content="Waiting Room">
+  <meta property="og:description" content="über das warten auf einen therapieplatz | berlin">
+  <!-- TODO: add a share image (1200×630) at images/og.jpg, then uncomment:
+  <meta property="og:image" content="images/og.jpg"> -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Pick the language before the page paints: saved choice → browser language → German.
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      if (lang !== 'de' && lang !== 'en') {
+        lang = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">Waiting Room</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projekt"><span lang="de">Projekt</span><span lang="en">Project</span></a>
+      <a href="#folgen"><span lang="de">Folgen</span><span lang="en">Episodes</span></a>
+      <a href="#about"><span lang="de">Über mich</span><span lang="en">About me</span></a>
+      <a href="#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <!-- Wordmark set like the Instagram logo. To use the real logo file instead,
+           replace this <h1> with: <h1><img src="images/logo.png" alt="Waiting Room"></h1> -->
+      <h1 class="hero-title" aria-label="Waiting Room">
+        <span aria-hidden="true">Wait</span>
+        <span aria-hidden="true">ing R</span>
+        <span aria-hidden="true">oom</span>
+      </h1>
+      <p class="hero-tag">
+        <span lang="de">über das warten auf einen therapieplatz</span>
+        <span lang="en">on waiting for a therapy spot</span>
+        <span class="nowrap"><span class="sep">|</span> berlin</span>
+      </p>
+    </section>
+
+    <section class="section" id="projekt">
+      <h2 class="label"><span lang="de">Projekt</span><span lang="en">Project</span></h2>
+      <div class="prose">
+        <!-- DRAFT COPY — rewrite in your own words. -->
+        <p class="lead" lang="de">
+          Waiting Room ist ein Projekt über das Warten auf einen Therapieplatz in Berlin.
+          Zwischen dem ersten Anruf und der ersten Sitzung vergehen oft Monate –
+          eine Zeit, über die kaum jemand spricht.
+        </p>
+        <p class="lead" lang="en">
+          Waiting Room is a project about waiting for a therapy spot in Berlin.
+          Months often pass between the first call and the first session –
+          a stretch of time hardly anyone talks about.
+        </p>
+        <p lang="de">Hier erzählen Menschen, wie sich dieses Warten anfühlt.</p>
+        <p lang="en">Here, people talk about what that waiting feels like.</p>
+      </div>
+    </section>
+
+    <section class="section" id="folgen">
+      <h2 class="label"><span lang="de">Folgen</span><span lang="en">Episodes</span></h2>
+      <div class="episodes">
+        <article class="episode">
+          <!-- Replace the placeholder with: <img src="images/01-jonah.jpg" alt="Portrait of Jonah"> -->
+          <div class="photo placeholder" role="img" aria-label="Foto / Photo"></div>
+          <p class="ep-num">Waiting Room 01</p>
+          <h3 class="ep-name">Jonah</h3>
+          <!-- TODO: link straight to the episode post -->
+          <a class="more" href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">
+            <span lang="de">Auf Instagram ansehen</span><span lang="en">Watch on Instagram</span> →
+          </a>
+        </article>
+        <article class="episode upcoming">
+          <div class="photo placeholder" aria-hidden="true"></div>
+          <p class="ep-num">Waiting Room 02</p>
+          <h3 class="ep-name"><span lang="de">Bald</span><span lang="en">Soon</span></h3>
+        </article>
+        <article class="episode upcoming">
+          <div class="photo placeholder" aria-hidden="true"></div>
+          <p class="ep-num">Waiting Room 03</p>
+          <h3 class="ep-name"><span lang="de">Bald</span><span lang="en">Soon</span></h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2 class="label"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
+      <div class="about">
+        <!-- Replace with: <img src="images/me.jpg" alt="…"> -->
+        <div class="photo placeholder square" role="img" aria-label="Foto / Photo"></div>
+        <div class="prose">
+          <p class="todo" lang="de">[Ein paar Sätze über dich: wer du bist und warum du dieses Projekt machst.]</p>
+          <p class="todo" lang="en">[A few lines about you: who you are and why you're making this project.]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section take-part" id="mitmachen">
+      <h2 class="label"><span lang="de">Mitmachen</span><span lang="en">Take part</span></h2>
+      <div class="prose">
+        <p class="lead" lang="de">
+          Wartest du gerade auf einen Therapieplatz – oder hast du lange gewartet?
+          Ich freue mich, von dir zu hören.
+        </p>
+        <p class="lead" lang="en">
+          Are you waiting for a therapy spot right now – or did you wait a long time?
+          I'd love to hear from you.
+        </p>
+        <div class="actions">
+          <!-- TODO: put the project's real email address here -->
+          <a class="button" href="mailto:hallo@example.com">
+            <span lang="de">Schreib mir</span><span lang="en">Write to me</span>
+          </a>
+          <a class="button ghost" href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="help" aria-labelledby="help-title">
+      <h2 class="help-title" id="help-title">
+        <span lang="de">Du brauchst jetzt Hilfe?</span><span lang="en">Need help right now?</span>
+      </h2>
+      <p lang="de">
+        Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:
+        <a href="tel:08001110111">0800 111 0 111</a>,
+        <a href="tel:08001110222">0800 111 0 222</a> oder
+        <a href="tel:116123">116 123</a>.
+        Im Notfall: <a href="tel:112">112</a>.
+        Über die <a href="tel:116117">116 117</a> vermittelt die Terminservicestelle
+        Termine für eine psychotherapeutische Sprechstunde.
+      </p>
+      <p lang="en">
+        TelefonSeelsorge is available around the clock, free and anonymous:
+        <a href="tel:08001110111">0800 111 0 111</a>,
+        <a href="tel:08001110222">0800 111 0 222</a> or
+        <a href="tel:116123">116 123</a>.
+        In an emergency: <a href="tel:112">112</a>.
+        Through <a href="tel:116117">116 117</a>, the appointment service (Terminservicestelle)
+        can arrange a first consultation with a psychotherapist.
+      </p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Waiting Room</p>
+    <nav aria-label="Footer">
+      <a href="https://www.instagram.com/waitingroom_project/" target="_blank" rel="noopener">Instagram</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
+    </nav>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var lang = btn.getAttribute('data-set-lang');
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        sync();
+      });
+    });
+    function sync() {
+      var lang = document.documentElement.lang;
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+    }
+    sync();
+  </script>
+</body>
+</html>
