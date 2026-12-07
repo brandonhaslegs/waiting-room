@@ -48,16 +48,50 @@
     hero.style.paddingTop = hero.style.paddingBottom = '';
     if (img) img.style.width = '';
     mark.style.fontSize = '100px';
-    // Letter-spacing as tight as it goes without letters touching: the closest pair (A and I) has
-    // 0.040em of air at 62% wide, growing to 0.083em at 100% and up (measured from the outlines);
-    // each word keeps 0.006em of it. The same amount pads the end, where letter-spacing would
-    // otherwise pull the last letter past the edge.
+    // Spacing set pair by pair, so the word looks evenly spaced (the owner asked: W and A, O and M
+    // were loose, A and I tight). AIR is how close each pair's outlines come with no spacing, in
+    // thousandths of an em, at the widths in AT (measured from the font's outlines). Each pair then
+    // gets a share of one base gap that suits its shapes: straight beside straight the most,
+    // round or slanted shapes less, W beside A least, since the eye judges the area between letters
+    // rather than the closest point. The base grows a little as the letters get wider.
+    var AT = [62, 70, 80, 90, 100, 110, 125];
+    var AIR = {
+      WA: [79, 89, 101, 114, 126, 134, 145], AI: [40, 49, 61, 72, 83, 83, 82],
+      IT: [55, 64, 75, 86, 97, 97, 97], TI: [55, 65, 77, 89, 101, 99, 97],
+      IN: [80, 94, 112, 130, 148, 148, 148], NG: [70, 80, 93, 106, 119, 119, 119],
+      RO: [58, 66, 76, 86, 95, 96, 96], OO: [60, 66, 74, 82, 90, 90, 90],
+      OM: [70, 80, 93, 106, 119, 119, 119]
+    };
+    var SHARE = { WA: 0.35, AI: 0.6, IT: 0.55, TI: 0.55, IN: 1, NG: 0.7, RO: 0.6, OO: 0.55, OM: 0.6 };
+    function airAt(pair, s) {
+      var t = AIR[pair];
+      for (var i = 1; i < AT.length; i++) {
+        if (s <= AT[i]) return (t[i - 1] + (t[i] - t[i - 1]) * (s - AT[i - 1]) / (AT[i] - AT[i - 1])) / 1000;
+      }
+      return t[t.length - 1] / 1000;
+    }
+    // each letter in its own span (once), so each pair can get its own gap
+    [a, b].forEach(function (el) {
+      if (el.querySelector('.ch')) return;
+      var word = el.textContent;
+      el.textContent = '';
+      for (var i = 0; i < word.length; i++) {
+        var c = document.createElement('span');
+        c.className = 'ch'; c.textContent = word[i];
+        el.appendChild(c);
+      }
+    });
     function setStretch(el, s) {
-      var air = s >= 100 ? 0.083 : 0.040 + (s - 62) * (0.043 / 38);
-      var ls = -(air - 0.006);
+      var base = 0.042 + (s - MIN) / (MAX - MIN) * 0.025;
       el.style.fontStretch = s + '%';
-      el.style.letterSpacing = ls + 'em';
-      el.style.paddingRight = -ls + 'em';
+      el.style.letterSpacing = '0';
+      el.style.paddingRight = '';
+      var chars = el.querySelectorAll('.ch');
+      for (var i = 0; i < chars.length - 1; i++) {
+        var pair = (chars[i].textContent + chars[i + 1].textContent).toUpperCase();
+        var gap = AIR[pair] ? base * SHARE[pair] - airAt(pair, s) : -0.02;
+        chars[i].style.marginRight = gap.toFixed(4) + 'em';
+      }
     }
     function width(el, s) { setStretch(el, s); return el.getBoundingClientRect().width / 100; }
     var aLo = width(a, MIN), aHi = width(a, MAX), bLo = width(b, MIN), bHi = width(b, MAX);
