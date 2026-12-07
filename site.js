@@ -29,25 +29,21 @@
     }
   }
   // Home: the wordmark as big as the screen allows, scaling smoothly with it (the owner asked).
-  // The words get all the height the chair, its line and the "latest interview" callout leave
-  // free (the chair shrinks, within limits, so WAITING can reach across), then Archivo's width
-  // axis (62% to 125%) makes WAITING run edge to edge. The callout
-  // sits under the chair, or in the bottom left corner beside ROOM, whichever leaves the words
-  // bigger; where the two swap they give the same size, so nothing jumps. The CSS sizes are the
-  // fallback without JavaScript.
+  // The words take most of the height, leaving a gap between them about a quarter of the screen
+  // high, then Archivo's width axis (62% to 125%) makes WAITING run edge to edge. The chair
+  // stands in the gap, big enough to reach over both words (the owner asked, 7 Dec). The tagline
+  // sits in the gap beside the chair on wide screens, and under ROOM on narrow ones. The CSS sizes
+  // are the fallback without JavaScript.
   function fitMark() {
     var mark = document.querySelector('.mark');
     if (!mark) return;
     var hero = mark.parentElement, a = mark.querySelector('.mark-a'), b = mark.querySelector('.mark-b');
-    var object = hero.querySelector('.hero-object'), latest = hero.querySelector('.latest');
+    var object = hero.querySelector('.hero-object'), tag = hero.querySelector('.hero-tag');
     var img = hero.querySelector('.hero-chair');
-    var LH = 0.78, GAP = 20, MIN = 62, MAX = 125, CHAIR_MIN = 100;
+    var LH = 0.78, GAP = 20, MIN = 62, MAX = 125, CHAIR_MIN = 100, ASPECT = 703 / 474;
 
-    // measure with the callout under the chair and the chair at its CSS size
-    hero.classList.remove('corner');
-    hero.style.paddingTop = hero.style.paddingBottom = '';
-    if (img) img.style.width = '';
     mark.style.fontSize = '100px';
+    b.style.bottom = '';
     // Spacing set pair by pair, so the word looks evenly spaced (the owner asked: W and A, O and M
     // were loose, A and I tight). AIR is how close each pair's outlines come with no spacing, in
     // thousandths of an em, at the widths in AT (measured from the font's outlines). Each pair then
@@ -115,84 +111,59 @@
     var screenH = probe.getBoundingClientRect().height || window.innerHeight;
     probe.remove();
     var H = screenH - (header ? header.offsetHeight : 0);
-    var imgBox = img ? img.getBoundingClientRect() : { width: 0, height: 0 };
-    var aspect = imgBox.width ? imgBox.height / imgBox.width : 1;
-    var chairH = imgBox.height;
-    var tagH = outer(object) - chairH;   // the line under the chair
-    // under the chair the callout keeps room above it for the name; in the corner it does not
-    var stackH = latest ? outer(latest) : 0, teaserH = latest ? latest.getBoundingClientRect().height : 0, teaserW = latest ? latest.getBoundingClientRect().width : 0;
-    // font size that fills the height, given what sits between the words; with the callout in the
-    // corner, the chair and its line must also clear the callout where it is taller than ROOM
-    function byHeight(between, corner) {
-      var fs = (H - g - between - 2 * GAP) / (2 * LH);
-      if (corner && LH * fs < teaserH) fs = Math.min(teaserH / LH, (H - g - between - 2 * GAP - teaserH) / LH);
-      return fs;
-    }
 
-    // The words as big as the room allows. Where that leaves WAITING short of the full width, the
-    // chair gives way (down to CHAIR_MIN wide) until WAITING fills it at the widest setting.
-    var fill = W / aHi;
-    function solve(extra, corner, cap) {
-      var fs = byHeight(extra + chairH, corner), ch = chairH;
-      if (fs < fill) {
-        var fs2 = Math.min(fill, byHeight(extra + CHAIR_MIN * aspect, corner));
-        if (fs2 > fs) {
-          fs = fs2;
-          ch = H - g - 2 * GAP - extra - LH * fs - (corner ? Math.max(LH * fs, teaserH) : LH * fs);
-        }
-      }
-      return { fs: Math.min(fs, cap), chair: Math.min(chairH, ch) };
-    }
+    // The tagline: beside the chair, in the gap between the words, where the screen is wide
+    // enough; under ROOM, in the bottom left corner, where it is not.
+    var side = W >= 700;
+    hero.classList.add('fitted');
+    tag.classList.toggle('side', side);
+    var tagW = tag ? tag.getBoundingClientRect().width : 0, tagH = tag ? tag.getBoundingClientRect().height : 0;
+    var room = side ? H : H - tagH - GAP;   // the height the words and the gap share
+    var minMid = side ? tagH + 2 * GAP : GAP, mid = Math.max(minMid, 0.26 * room);
 
-    // callout under the chair, or in the corner beside ROOM: whichever leaves the words bigger.
-    // Both change smoothly with the screen, so the bigger of the two does too.
-    var best = solve(tagH + stackH, false, W / aLo), corner = false;
-    var room = W - teaserW - GAP;
-    if (latest && room > 0) {
-      var c = solve(tagH, true, Math.min(W / aLo, room / bLo));
-      if (c.fs >= best.fs) { best = c; corner = true; }
-    }
-    var fs = Math.max(Math.floor(best.fs), 48);
-    // Phones: WAITING fills the width at the narrowest setting and there is height to spare. The
-    // chair gives some of it up (down to CHAIR_MIN) and the letters stretch upright into the rest,
-    // up to 2.2 times their height (the owner asked: a poster look). Smooth: no spare, no stretch.
-    var k = 1, chair = best.chair;
-    if (!corner && fs >= W / aLo - 1) {
-      var spare = H - g - (tagH + stackH) - chair - 2 * GAP - 2 * LH * fs;
-      if (spare > 0) {
-        var give = Math.max(0, Math.min(spare, chair - CHAIR_MIN * aspect));
-        chair -= give;
-        k = Math.min(2.2, 1 + (spare + give) / (2 * LH * fs));
-      }
-    }
-    if (img && chair < chairH) img.style.width = (chair / aspect) + 'px';
+    // Font size: the words fill the height the gap leaves. Too short a screen for that to fill
+    // the width even at the widest setting: they fill the width at 125% and the gap shrinks.
+    // Narrow screens (phones), where WAITING is as narrow as Archivo goes: it fills the width and
+    // the letters stretch upright (scaleY, up to 2.2 times) into the spare height, the poster look
+    // the owner chose.
+    var byH = (room - g - mid) / (2 * LH), fs, k = 1;
+    if (byH <= W / aHi) fs = Math.min(W / aHi, (room - g - minMid) / (2 * LH));
+    else if (byH <= W / aLo) fs = byH;
+    else { fs = W / aLo; k = Math.min(2.2, byH / fs); }
+    fs = Math.max(Math.floor(fs), 48);
     a.style.transform = b.style.transform = k > 1 ? 'scaleY(' + k + ')' : '';
     a.style.transformOrigin = 'left top';
     b.style.transformOrigin = 'right bottom';
-
-    var sA = stretchFor(aLo, aHi, W / fs), sB = sA;
-    if (corner && at(bLo, bHi, sB) * fs > room) sB = stretchFor(bLo, bHi, room / fs);
-    hero.classList.toggle('corner', corner);
     mark.style.fontSize = fs + 'px';
-    setStretch(a, sA);
-    setStretch(b, sB);
+    setStretch(a, stretchFor(aLo, aHi, W / fs));
+    setStretch(b, stretchFor(aLo, aHi, W / fs));
     // the width axis is not quite linear: measure, and narrow the words to fit exactly
-    [[a, W], [b, corner ? room : W]].forEach(function (p) {
+    [[a, aLo, aHi], [b, bLo, bHi]].forEach(function (p) {
       for (var i = 0; i < 3; i++) {
-        var over = p[0].getBoundingClientRect().width - p[1];
+        var over = p[0].getBoundingClientRect().width - W;
         if (over <= 0.5) break;
         var s = parseFloat(p[0].style.fontStretch);
         if (s <= MIN) break;
-        var slope = (aHi - aLo) * fs / (MAX - MIN);
-        if (p[0] === b) slope = (bHi - bLo) * fs / (MAX - MIN);
-        setStretch(p[0], Math.max(MIN, s - over / slope - 0.1));
+        setStretch(p[0], Math.max(MIN, s - over / ((p[2] - p[1]) * fs / (MAX - MIN)) - 0.1));
       }
     });
-    // the chair (and the callout, when it is under it) centred in the room between the words
+
+    // The chair: as tall as the gap and most of each word's height, so it stands over both;
+    // narrower where the tagline needs the room beside it.
+    var band = LH * fs * k, gapH = room - g - 2 * band;
+    if (!side) b.style.bottom = (g + tagH + GAP) + 'px';
+    var cap = side ? Math.min(0.4 * W, W - 2 * (tagW + 2 * GAP)) : 0.85 * W;
+    var cw = Math.max(CHAIR_MIN, Math.min(cap, (gapH + 0.9 * band) / ASPECT)), chH = cw * ASPECT;
+    if (img) img.style.width = cw + 'px';
+    var centre = band + gapH / 2;
+    object.style.left = (hero.clientWidth - cw) / 2 + 'px';
+    object.style.top = (centre - chH / 2) + 'px';
+    if (tag) {
+      tag.style.left = g + 'px';
+      tag.style.top = side ? (centre - tagH / 2) + 'px' : (H - g - tagH) + 'px';
+    }
     hero.style.minHeight = H + 'px';
-    var band = LH * fs * k;
-    hero.style.paddingTop = (band + GAP) + 'px';
-    hero.style.paddingBottom = ((corner ? Math.max(band, teaserH) : band) + GAP + g) + 'px';
+    hero.style.paddingTop = hero.style.paddingBottom = '0px';
   }
 
   // The header on one line where it fits, tightened if need be; the pages drop to a line of their

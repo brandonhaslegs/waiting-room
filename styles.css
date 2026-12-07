@@ -176,6 +176,11 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
   max-width: 30ch; margin-top: 14px;
   text-align: center; color: var(--muted);
 }
+/* With JavaScript, site.js (fitMark) places the chair over the words and the tagline beside it,
+   in the gap between the words, or under ROOM on narrow screens */
+.hero.fitted .hero-object, .hero.fitted .hero-tag { position: absolute; margin: 0; }
+.hero.fitted .hero-tag { max-width: 22ch; text-align: left; }
+.hero.fitted .hero-tag.side { max-width: 20ch; }
 /* "in berlin" stays together (a lone "berlin" on the last line read as a widow); the balanced
    wrap evens out the two lines */
 .hero-tag .nowrap { white-space: nowrap; }

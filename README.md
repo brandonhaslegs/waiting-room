@@ -5,7 +5,7 @@ waiting for a therapy spot. People talk about that wait in long interviews, with
 
 Live preview: https://brandonhaslegs.github.io/waiting-room/ (kept out of search engines until launch)
 
-![The home page: the WAITING ROOM wordmark, as big as the screen allows, split around a white plastic chair](screenshots/home.jpg)
+![The home page: the WAITING ROOM wordmark, as big as the screen allows, with a white plastic chair standing over both words](screenshots/home.jpg)
 
 ## What it looks like
 
