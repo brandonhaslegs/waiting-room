@@ -30,7 +30,7 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   Add `data-keep` to German content that has no English version so it stays visible in English mode
   (Jenni's interview is German only). Never label it "in German" (the owner asked).
 - Look: the owner picked concept 1 ("Minimal") and asked for the handwritten names from concept 4
-  on it. Dark page `#0b0b0b`, text `#e8e6e1`, muted `#8e8c87`, thin rules, logo yellow `#ffd220`
+  on it. Dark page `#0b0b0b`, text `#e8e6e1`, muted `#8e8c87`, thin solid rules (never dashed: the owner asked), logo yellow `#ffd220`
   for the names, the wordmark, the page labels and active states. The interview text is white and
   grey only, no yellow (the owner asked): the interviewer's voice (intro and questions) is grey,
   the interviewee's words are white. All text is in Server Mono (the owner picked it from a
@@ -88,33 +88,44 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
   the right so they do not pile up. Only published interviews are listed: no "coming soon"
   teasers (the owner asked). The other pages: a label on the left (no page numbers: the owner
   removed them), the text on the right from 900 px.
-- Interview pages: on wide screens a column on the left (back link, number, portrait, content
-  note) that scrolls away with the page like an intro: the owner did not want it pinned. The name
+- Interview pages: the photos are large and very present (the owner asked, 5 Dec). Each opens
+  with the portrait big across the page (back link and number above it; on wide screens as large
+  as the screen allows, the content note beside it at the bottom), then the text in its column
+  with a column on the left. Nothing is pinned: the owner did not want that. The name
   is written big across the top edge of the portrait, half above it (not over the photo's middle),
-  blue where it crosses the light parts of the photo. On wide screens it stays clear of the text column. Every photo opens full size on click
+  blue where it crosses the light parts of the photo. Every photo opens full size on click
   (`lightbox.js`, a `<dialog>`; arrow keys step through, Esc closes), always whole inside the
   screen (the owner asked). Until a photo loads, its box is a very subtle grey (a plain skeleton:
   the owner asked for one without a shimmer; `.photo` background in styles.css, which the black
   and white filter darkens, hence the lighter value). The text on the right is
-  laid out like a magazine: pull quotes (`<blockquote class="pull">`, big, or `pull-side`
-  in the right margin; each is an exact line from the answers, in both languages on Jonah's page,
+  laid out like a magazine: pull quotes (`<blockquote class="pull">`, big, across the text;
+  each is an exact line from the answers, in both languages on Jonah's page,
   and `aria-hidden` because the line is in the text; it goes ahead of its line, never right after
   it and never at the end, where it echoes the closing words: the owner found that weird, so
-  Jenni's last line is not a pull quote); photos in mixed sizes: small in the right
-  margin, `fig-m` larger, `fig-pair` two together staggered, `fig-xl` extra large (full-bleed on
+  Jenni's last line is not a pull quote; the small quotes in the side margin are gone too: the
+  owner found them weird); photos, all of them large (the owner asked twice). Most stand on
+  their own line, as big as fits the screen whole (`--ar` is 2:3, 3:2 for the landscape ones):
+  plain ones start where the text starts and reach out into the right margin from 1200 px
+  (`--rm`; pushed to the far right they looked lost on a big screen), class `l` on the left,
+  reaching across the left column from 900 px, so it is not empty for the whole interview. On
+  big screens the photos grow with the screen (the owner asked): they set `max-width: none`
+  against the global `img` rule, which would hold them to the text column. At most 300px of a
+  wrapped photo sits in the text. Only a few, class `wrap` (two per interview), break into the text with the text
+  running round them like in a newspaper: the owner asked for it, then said doing it on every
+  photo was overdone (5 Dec). From 640 px they float, about three fifths inside the text and
+  the rest out in the margin or the left column; phones get no wrap. `fig-pair` (two together
+  on one bottom line, the first larger: the owner asked; on Jenni's page the pair comes after
+  her first answer, as she did not want the portrait and the pair right after one another) and `fig-xl` (extra large) break the text fully (`fig-xl` is full-bleed on
   phones; on wide screens it reaches into the margin, and since its photos are upright 2:3 it is
-  capped so the whole photo fits the screen height). From 900 px some photos go
-  into the left column instead, so it is not empty for the whole interview (the owner asked):
-  class `l` (small ones sit against the text, `fig-m l` fills the column) and `fig-xl fig-left`
-  (reaches left across it). Only once the portrait and the note have scrolled past, or they
-  would overlap. Vary the layout and alternate sides from section to section. `site.js` shows the files' non-breaking spaces as normal spaces on screen (except
+  capped so the whole photo fits the screen height; `fig-xl fig-left` reaches left across the
+  left column). Vary the layout and alternate sides from section to section. `site.js` shows the files' non-breaking spaces as normal spaces on screen (except
   between digits) so the text wraps; the files keep them. All 17 photos from the owner's set are
   used (the owner asked); two of Jenni's are upside-down reflections, kept as supplied.
 - Interviews were converted from the owner's .docx files: intro paragraphs, then questions
   (`<p class="q">`, bold in the .docx) and answers. Jonah's sources are `Jonah_DE.docx` and
   `Jonah_ENG.docx` in the owner's Dropbox `Downloads` folder (26 Nov 2026). The site's English
   first came from a different, earlier version; on 4 Dec the owner chose the Word file, so the
-  English now matches `Jonah_ENG.docx` paragraph for paragraph (its italics as `<em>`). The German
+  English now matches `Jonah_ENG.docx` paragraph for paragraph (its italics as `<em>`), except three lines where its literal "therapy place(s)" read badly: “I’d lost my therapist” (twice, the pull quote too) and “applying to therapists” (Brandon chose these on 5 Dec, after “therapy spot” and “place in therapy” both sounded odd). The German
   matches `Jonah_DE.docx` except two words the .docx hyphenates ("zusammen-gebrochen",
   "zusammen-gezogen"), joined on the site. Jenni's source is `Interview Jenni_gekürzt.docx` (the
   shortened version, sent by WhatsApp on 4 Dec); her page matches it word for word (checked 4
@@ -147,12 +158,16 @@ time: `git push rad main` (Radicle; `rad` lives in `~/.radicle/bin`) and `git pu
 - Interview photos (`images/01-jonah*.jpg`, `images/02-jenni*.jpg`) are in, but they were saved from
   Instagram, so only 1086 px on the long side (soft on retina screens). Swap in the photographer's
   originals if available: max 1600 px, JPEG ~85, metadata stripped.
-- The contact email in the "Schreib mir" button on the Projekt page,
-  Impressum and Datenschutz details (the host is GitHub Pages for now, so the Datenschutz hosting
-  section should name GitHub), and the full domain URL for `og:image` once there is one.
-- The owner asked whether the Datenschutz page is needed. It stays for now: even with no cookies
-  or tracking, the web host logs visitors' IP addresses, and German sites are expected to say so.
-  It is already short and says there are no cookies and no tracking.
+- The contact email in the "Schreib mir" button on the Projekt page, Pia's address and email in
+  the Impressum and Datenschutz (marked `todo-inline` there), and the full domain URL for
+  `og:image` once there is one. The Datenschutz page is otherwise filled in (5 Dec) for GitHub
+  Pages; update its hosting section if the host changes. Its "Interviews" section says every
+  interviewee gave explicit consent: confirm with Pia.
+- Both legal pages are needed (looked into on 5 Dec): the site is public, not purely private, and
+  publishes interviews, so § 18 MStV asks for a name and a postal address where she can be
+  reached, and GitHub logs visitors' IP addresses, so the GDPR asks for the Datenschutz page.
+  To keep her home address off the site (asked 5 Dec), a c/o address from an Impressum service (not a
+  P.O. box) is the usual way round it, and a project email instead of her own.
 - One sentence in Jonah's German text looks garbled (it is like that in `Jonah_DE.docx` too); ask
   before changing it: "Freunde sind morgens zu mir in die Wohnung gekommen sind, …
   vorbeigebracht haben".
