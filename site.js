@@ -62,7 +62,8 @@
       RO: [58, 66, 76, 86, 95, 96, 96], OO: [60, 66, 74, 82, 90, 90, 90],
       OM: [70, 80, 93, 106, 119, 119, 119]
     };
-    var SHARE = { WA: 0.35, AI: 0.6, IT: 0.55, TI: 0.55, IN: 1, NG: 0.7, RO: 0.6, OO: 0.55, OM: 0.6 };
+    // tuned by eye against I-T-I, which the owner found right
+    var SHARE = { WA: 0.2, AI: 0.6, IT: 0.55, TI: 0.55, IN: 0.6, NG: 0.55, RO: 0.6, OO: 0.55, OM: 0.6 };
     function airAt(pair, s) {
       var t = AIR[pair];
       for (var i = 1; i < AT.length; i++) {
