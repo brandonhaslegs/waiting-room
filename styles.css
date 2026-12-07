@@ -283,6 +283,9 @@ html:not(.js) .collage .photo { position: static; height: 240px; width: auto; }
 .prose p:last-child { margin-bottom: 0; }
 .prose p:not(.lead):not(.todo) { color: var(--muted); }
 
+/* About me: Pia’s photo, as wide as the text column, above her text */
+.about-photo { display: block; width: 100%; height: auto; margin: 0 0 24px; }
+
 .todo { color: var(--muted); border: 1px solid var(--line); padding: 10px 12px; }
 .todo-inline { color: var(--muted); border: 1px solid var(--line); padding: 0 4px; }
 
