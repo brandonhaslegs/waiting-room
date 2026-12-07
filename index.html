@@ -47,15 +47,70 @@
           <span class="nowrap">in berlin</span>
         </figcaption>
       </figure>
-      <!-- The latest interview: update this when a new one goes up. -->
-      <a class="teaser latest" href="jenni.html">
-        <img class="photo" src="images/02-jenni.jpg" alt="" width="724" height="1086">
-        <span class="teaser-text">
-          <span class="teaser-label"><span lang="de">Neuestes Interview</span><span lang="en">Latest interview</span></span>
-          <span class="scrawl" data-scrawl="jenni"><span class="vh">Jenni</span></span>
-          <span class="teaser-quote" lang="de" data-keep>„Aber es sieht keiner, wie es wirklich ist.“</span>
-        </span>
-      </a>
+    </section>
+
+    <!-- One slide per interview, newest first: three of its photos as a collage, the name written
+         over it, a quote; it opens the interview. Add a new interview at the start when it goes up. -->
+    <section class="home-slides" aria-label="Interviews">
+      <div class="slides-head">
+        <h2 class="label">Interviews</h2>
+        <div class="slides-nav" hidden>
+          <button type="button" class="slides-prev" aria-label="Zurück / Back">←</button>
+          <button type="button" class="slides-next" aria-label="Weiter / Next">→</button>
+        </div>
+      </div>
+      <div class="slides">
+        <a class="slide" href="jenni.html">
+          <span class="collage" data-seed="jenni">
+            <img class="photo" src="images/02-jenni.jpg" alt="" loading="lazy" width="724" height="1086">
+            <img class="photo" src="images/02-jenni-worktable.jpg" alt="" loading="lazy" width="724" height="1086">
+            <img class="photo" src="images/02-jenni-mirror.jpg" alt="" loading="lazy" width="724" height="1086">
+            <span class="scrawl" data-scrawl="jenni"><span class="vh">Jenni</span></span>
+          </span>
+          <span class="slide-text">
+            <span class="slide-num">02</span>
+          </span>
+        </a>
+        <a class="slide" href="jonah.html">
+          <span class="collage" data-seed="jonah">
+            <img class="photo" src="images/01-jonah.jpg" alt="" loading="lazy" width="1086" height="724">
+            <img class="photo" src="images/01-jonah-hands.jpg" alt="" loading="lazy" width="724" height="1086">
+            <img class="photo" src="images/01-jonah-studio.jpg" alt="" loading="lazy" width="724" height="1086">
+            <span class="scrawl" data-scrawl="jonah"><span class="vh">Jonah</span></span>
+          </span>
+          <span class="slide-text">
+            <span class="slide-num">01</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="label"><span lang="de">Projekt</span><span lang="en">Project</span></h2>
+      <div class="prose">
+        <p class="lead" lang="de">In Deutschland einen Therapieplatz zu finden ist jetzt schon eine wahnsinnige Herausforderung. Menschen verbringen Monate oder sogar Jahre damit, erleben eine Absage nach der anderen und bleiben mit der Frage zurück, wann, oder ob sie überhaupt die Hilfe bekommen werden.</p>
+        <p class="lead" lang="en">Finding a therapy spot in Germany is already an enormous challenge. People spend months or even years on it, face one rejection after another, and are left wondering when, or whether, they will get help at all.</p>
+        <p lang="de">WAITING ROOM ist ein dokumentarisches Fotoprojekt über die Menschen hinter diesen Wartelisten.</p>
+        <p lang="en">WAITING ROOM is a documentary photo project about the people behind these waiting lists.</p>
+        <div class="actions">
+          <a class="button ghost" href="projekt.html"><span lang="de">Mehr zum Projekt</span><span lang="en">More about the project</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section take-part">
+      <h2 class="label"><span lang="de">Mitmachen</span><span lang="en">Take part</span></h2>
+      <div class="prose">
+        <p class="lead" lang="de">Wartest du aktuell auf einen Therapieplatz in Berlin oder Umgebung? Oder hast du selbst Erfahrungen mit der Suche nach einem Therapieplatz gemacht?</p>
+        <p class="lead" lang="en">Are you currently waiting for a therapy spot in Berlin or nearby? Or have you been through the search for a therapy spot yourself?</p>
+        <p lang="de">Für WAITING ROOM suche ich Menschen, die bereit sind, ihre Erfahrungen zu teilen.</p>
+        <p lang="en">For WAITING ROOM, I’m looking for people who are willing to share their experiences.</p>
+        <div class="actions">
+          <!-- TODO: put the project's real email address here (also on projekt.html) -->
+          <a class="button" href="mailto:hallo@example.com"><span lang="de">Schreib mir</span><span lang="en">Write to me</span></a>
+          <a class="button ghost" href="projekt.html"><span lang="de">Mehr dazu</span><span lang="en">More</span></a>
+        </div>
+      </div>
     </section>
 
   </main>

@@ -65,10 +65,10 @@ main { flex: 1 0 auto; }
 h1, h2, h3 { font: inherit; margin: 0; }
 p { margin: 0 0 1em; }
 /* Nicer line breaks: text-wrap pretty keeps a lone word off the last line of a paragraph
-   (no orphans), balance evens out short blocks like headings, questions and pull quotes.
+   (no orphans), balance evens out short blocks like headings and questions.
    Both are inherited; browsers without them just wrap as before. */
 body { text-wrap: pretty; }
-h1, h2, h3, .q, .pull p, .hero-tag, .ep-quote { text-wrap: balance; }
+h1, h2, h3, .q, .hero-tag, .ep-quote { text-wrap: balance; }
 img { max-width: 100%; display: block; }
 figure { margin: 0; }
 
@@ -100,21 +100,21 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
 .wordmark img { width: auto; height: 28px; filter: grayscale(1) contrast(1.1); }
 .home .wordmark { display: none; }   /* the home page spells it out big instead */
 
-/* Phones: wordmark and language on the first line, the sections on the second. */
-.nav { display: flex; flex-wrap: wrap; order: 3; width: 100%; }
+/* One line: the chair, the pages, the language. Only where that does not fit (site.js checks, and
+   adds class stacked) do the pages drop to a second line of their own: the owner asked for the
+   break only when it must. Without JavaScript, phones get the two lines. */
+.nav { display: flex; flex-wrap: wrap; margin-left: auto; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--text); }
 .nav a + a::before { content: "•"; margin: 0 0.8ch; color: var(--faint); }
-/* phones: plain spacing instead of the dots, so a wrapped line never starts with one */
+.lang-toggle { display: flex; }
+.site-header.stacked .nav { order: 3; width: 100%; margin-left: 0; gap: 0 1.6ch; }
+.site-header.stacked .nav a + a::before { content: none; }   /* no wrapped line starts with a dot */
+.site-header.stacked .lang-toggle { margin-left: auto; }
 @media (max-width: 639px) {
-  .nav { gap: 0 1.6ch; }
-  .nav a + a::before { content: none; }
-}
-
-.lang-toggle { display: flex; margin-left: auto; }
-@media (min-width: 640px) {
-  .nav { order: 0; width: auto; margin-left: auto; }
-  .lang-toggle { margin-left: 0; }
+  html:not(.js) .nav { order: 3; width: 100%; margin-left: 0; gap: 0 1.6ch; }
+  html:not(.js) .nav a + a::before { content: none; }
+  html:not(.js) .lang-toggle { margin-left: auto; }
 }
 .lang-toggle button {
   font: inherit; text-transform: lowercase;
@@ -136,12 +136,19 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
 }
 .mark {
   position: absolute; inset: 0; pointer-events: none;
-  font-family: var(--display); font-weight: 900; font-stretch: 125%;
-  font-size: min(15vw, 17svh);
+  font-family: var(--display); font-weight: 900;
+  font-size: min(28.5vw, 12.5svh);
   line-height: 0.78; letter-spacing: -0.02em;
   text-transform: uppercase; color: var(--yellow);
 }
-@media (min-width: 900px) { .mark { font-size: min(11vw, 17svh); } }
+/* Archivo's width follows the screen, so the wordmark can be as big as possible: condensed
+   on phones (the owner wanted it bigger there), in between on tablets, wide from 900 px.
+   The sizes fill the width: WAITING is 3.15em wide at 62%, 4.2em at 87.5%, 5.66em at 125%. */
+.mark { font-stretch: 62%; }
+/* short phones (iPhone SE): smaller, so ROOM clears the interview callout */
+@media (max-width: 639px) and (max-height: 700px) { .mark { font-size: min(28.5vw, 9.4svh); } }
+@media (min-width: 640px) { .mark { font-stretch: 87.5%; font-size: min(21vw, 17svh); } }
+@media (min-width: 900px) { .mark { font-stretch: 125%; font-size: min(11vw, 17svh); } }
 .mark-a { position: absolute; left: var(--gutter); top: 0; }
 .mark-b { position: absolute; right: var(--gutter); bottom: var(--gutter); }
 
@@ -192,9 +199,63 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
   /* chair, line and note stacked in the middle, clear of the big words at the top and bottom */
   .hero { align-content: center; padding-block: calc(min(15vw, 17svh) * 0.8 + 20px); }
 }
+/* site.js puts it in the corner (class corner) wherever that leaves the big words bigger */
+.hero.corner .latest { position: absolute; left: var(--gutter); bottom: var(--gutter); margin: 0; }
 @media (min-width: 900px) {
-  .latest { position: absolute; left: var(--gutter); bottom: var(--gutter); margin: 0; }
+  html:not(.js) .latest { position: absolute; left: var(--gutter); bottom: var(--gutter); margin: 0; }
 }
+
+/* Below the cover: photos from the interviews in a row you swipe or scroll sideways (Pia asked
+   for this in place of the "latest interview" callout). Each photo shows whole, all at one
+   height, and opens its interview. Arrows on screens with a mouse; no autoplay. */
+.home .hero { min-height: calc(100svh - 50px); }   /* site.js sets the exact height */
+.home-slides { padding: clamp(28px, 5vw, 56px) 0 0; }
+.slides-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 var(--gutter) 14px;
+}
+.slides-head .label { margin: 0; }
+.slides-nav { display: flex; gap: 2ch; }
+.slides-nav[hidden] { display: none; }
+.slides-nav button {
+  font: inherit; color: var(--muted); background: none; border: 0; padding: 0 2px; cursor: pointer;
+}
+.slides-nav button:hover { color: var(--text); }
+.slides-nav button:disabled { color: var(--faint); cursor: default; }
+.slides {
+  display: flex; gap: clamp(24px, 4vw, 56px);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter);
+  padding: 0 var(--gutter) 6px;
+  scrollbar-width: none;
+}
+.slides::-webkit-scrollbar { display: none; }
+.slides::after { content: ""; flex: 0 0 calc(var(--gutter) - 10px); }   /* room after the last one */
+.slide {
+  flex: none; scroll-snap-align: start;
+  width: min-content;   /* as wide as its collage; the quote wraps under it */
+  display: grid; gap: 12px; align-content: start;
+  color: var(--muted); text-decoration: none;
+}
+/* The collage: three photos scattered and overlapping, never tilted (the owner asked for it
+   random and overlappy, but not rotated; the one place photos may cover each other). site.js places them,
+   seeded from the name so a collage looks the same on every visit, in percent of this box, so
+   the collage scales as a whole. Without JavaScript they sit in a row. */
+.collage {
+  position: relative; display: block;
+  width: min(calc(78vw - var(--gutter)), calc(min(62svh, 560px) * 1.15));   /* the next one peeks in well */
+  aspect-ratio: 1.15;
+}
+.collage .photo { position: absolute; max-width: none; }
+html:not(.js) .collage { display: flex; gap: 8px; aspect-ratio: auto; }
+html:not(.js) .collage .photo { position: static; height: 240px; width: auto; }
+/* the name written over the photos, crooked, near the top (in difference, like everywhere) */
+.slide .scrawl {
+  z-index: 5; width: min(72%, 360px);   /* the size of the names on the Interviews list */
+  left: calc(6% + var(--tx, 0.5) * 14%); top: calc(4% + var(--ty, 0.5) * 8%);
+}
+.slide-text { display: grid; gap: 4px; max-width: 40ch; line-height: 1.5; }
+.slide-num { color: var(--muted); letter-spacing: 0.06em; }
 
 /* ---------- Pages: a label on the left, the text on the right ---------- */
 
@@ -205,13 +266,20 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 }
 .section > * { grid-column: 1 / -1; }
 .label { color: var(--yellow); text-transform: lowercase; }
+/* One column for text on every page (the owner asked: it should not shift from page to page).
+   From 900px: a left column (--lc) for labels and photos that reach out, a gap, and the text,
+   64 characters wide. The interview pages, the legal pages and these sections all use it. */
 @media (min-width: 900px) {
-  .section > .label { grid-column: 1 / span 3; }
-  .section > :not(.label) { grid-column: 5 / span 6; }
-  .section > .episodes { grid-column: 5 / -1; }
+  :root {
+    --lc: clamp(280px, 26vw, 720px);   /* the left column */
+    --gap: clamp(40px, 7vw, 112px);    /* between it and the text */
+  }
+  .section { grid-template-columns: var(--lc) minmax(0, 64ch); column-gap: var(--gap); }
+  .section > .label { grid-column: 1; }
+  .section > :not(.label) { grid-column: 2; }
 }
 
-.prose { max-width: 60ch; }
+.prose { max-width: 64ch; }
 .prose p:last-child { margin-bottom: 0; }
 .prose p:not(.lead):not(.todo) { color: var(--muted); }
 
@@ -235,7 +303,7 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 
 /* ---------- Episodes: a tidy list, with the names scrawled over it ---------- */
 
-.episodes { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.episodes { max-width: 64ch; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .episode {
   position: relative; display: block; padding: 22px 0 30px; border-bottom: 1px solid var(--line);
   color: inherit; text-decoration: none;
@@ -245,8 +313,9 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
   margin: 0; color: var(--muted);
   text-transform: uppercase; letter-spacing: 0.06em;
 }
-.ep-bottom { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
-.ep-bottom .photo { width: 56px; }
+/* each row shows the interview's collage (as on the home page), the quote under it */
+.ep-bottom { display: grid; gap: 14px; align-items: end; }
+.ep-bottom .collage { width: min(100%, 460px); }
 .ep-quote { color: var(--muted); }
 .episode:focus-visible .ep-quote { color: var(--text); }
 @media (hover: hover) { .episode:hover .ep-quote { color: var(--text); } }
@@ -267,18 +336,22 @@ body { overflow-x: clip; }
 }
 .scrawl svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-/* On screens that can hover, an episode's name shows only while you point at it (or tab to it);
+/* On screens that can hover, an episode's (or a home collage's) name shows only while you point
+   at it (or tab to it);
    scrawl.js writes it again each time. It fades when you move away. Touch screens cannot point,
    so the list shows no names there (the owner asked); the name stays in the page for screen
    readers. */
+/* touch screens: no names on the list; the home collages write theirs as they come into view */
 @media not all and (hover: hover) { .js .episode .scrawl svg { display: none; } }
 @media (hover: hover) {
-  .js .episode .scrawl { opacity: 0; transition: opacity .35s; }
-  .js .episode:hover .scrawl, .js .episode:focus-visible .scrawl { opacity: 1; transition: none; }
+  .js :is(.episode, .slide) .scrawl { opacity: 0; transition: opacity .35s; }
+  .js :is(.episode, .slide):is(:hover, :focus-visible) .scrawl { opacity: 1; transition: none; }
   /* written from where the pointer came in (scrawl.js sets --px and --py) */
-  .js .episodes .episode .scrawl.at-pointer { left: var(--px); right: auto; top: var(--py); }
+  .js .episodes .episode .scrawl.at-pointer,
+  .js .slide .scrawl.at-pointer { left: var(--px); right: auto; top: var(--py); }
 }
 .episode .scrawl {
+  z-index: 5;   /* over the collage's photos, which stack 1 to 3 */
   width: min(72%, 360px);
   left: calc(var(--tx, 0.5) * 26%);
   top: calc(var(--ty, 0.5) * 70px - 50px);
@@ -330,12 +403,7 @@ html:not(.js) .scrawl > .vh {
 
 /* ---------- Help page ---------- */
 
-.help {
-  max-width: 64ch;
-  margin: 0 var(--gutter) clamp(40px, 7vw, 80px);
-  padding: 2px 0;
-  color: var(--muted);
-}
+.help { max-width: 64ch; color: var(--muted); }
 .help-title { margin-bottom: 6px; color: var(--text); }
 .help p { margin: 0; }
 .help a { color: var(--text); white-space: nowrap; }
@@ -381,7 +449,13 @@ html:not(.js) .scrawl > .vh {
 
 /* ---------- Legal pages ---------- */
 
-.legal { max-width: 64ch; padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(40px, 7vw, 80px); }
+.legal { max-width: calc(64ch + 2 * var(--gutter)); padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(40px, 7vw, 80px); }
+@media (min-width: 900px) {
+  /* in the shared text column, like every other page */
+  .legal { max-width: none; display: grid; grid-template-columns: var(--lc) minmax(0, 64ch); column-gap: var(--gap); }
+  .legal > * { grid-column: 2; }
+  .legal > .back { justify-self: start; }
+}
 .legal .back { display: inline-block; margin-bottom: 28px; color: var(--muted); text-decoration: none; }
 .legal h1 {
   margin: 0 0 28px;
@@ -416,9 +490,7 @@ html:not(.js) .scrawl > .vh {
 
 @media (min-width: 900px) {
   .interview {
-    --lc: clamp(220px, 21vw, 280px);    /* the left column */
-    --gap: clamp(40px, 7vw, 112px);     /* between it and the text */
-    display: grid; align-items: start;
+    display: grid; align-items: start;   /* the shared column: --lc and --gap from :root */
     grid-template-columns: var(--lc) minmax(0, 64ch);
     column-gap: var(--gap);
     /* the empty margin right of the text, where photos hang (64ch of the text font) */
@@ -438,9 +510,8 @@ html:not(.js) .scrawl > .vh {
   }
   .ep-head .notice { grid-column: 2; grid-row: 3; align-self: end; margin-bottom: 0; }
   .ep-body { grid-column: 2; }
-  /* An upright portrait would push the text below the screen: it fills a wider left column
+  /* An upright portrait would push the text below the screen: it fills the left column
      instead, and the text starts beside it at the top (the owner asked). */
-  .interview:has(.ep-head.upright) { --lc: clamp(280px, 26vw, 720px); }
   .ep-head.upright { grid-column: 1; grid-row: 1; display: block; width: auto; margin-bottom: 0; }
   .ep-head.upright .photo { width: 100%; max-width: none; max-height: none; }
   .ep-head.upright ~ .ep-body { grid-row: 1; }
@@ -513,18 +584,6 @@ html:not(.js) .scrawl > .vh {
 
 /* ---------- Interview pages: the editorial parts ---------- */
 
-/* Pull quotes: lines from the answers, set large (the one exception to the single text size).
-   Screen readers skip them (the line is in the text). */
-.pull { clear: both; margin: 2.4em 0; padding-top: 16px; border-top: 1px solid var(--line); }
-.pull p {
-  margin: 0; padding-left: 1ch; text-indent: -1ch;
-  font-size: clamp(20px, 2.2vw, 28px); line-height: 1.32; color: var(--text);
-}
-.pull p:lang(de)::before { content: "„"; color: var(--muted); }
-.pull p:lang(de)::after { content: "“"; color: var(--muted); }
-.pull p:lang(en)::before { content: "“"; color: var(--muted); }
-.pull p:lang(en)::after { content: "”"; color: var(--muted); }
-
 /* Photos together: a pair, and now and then one extra large. */
 .fig { clear: both; margin: 2.4em 0; }
 .ep-body .fig .photo { float: none; width: 100%; margin: 0; }
@@ -542,7 +601,6 @@ html:not(.js) .scrawl > .vh {
 }
 @media (min-width: 1200px) {
   /* wide screens: the big things reach out into the empty right-hand margin */
-  .pull { width: calc(100% + 220px); }
   .fig-xl { clear: both; width: calc(100% + var(--rm) - 40px); }
   /* the pair as wide as the text and the margin, the larger photo (1.3 of 2.3) still whole on screen */
   .fig-pair {
@@ -572,5 +630,4 @@ html:not(.js) .scrawl > .vh {
 .nav a[aria-current="page"] { color: var(--text); }
 .page main { min-height: calc(100svh - 200px); }
 .page h1.label { font-size: inherit; font-weight: inherit; margin: 0; }
-.help-page { padding-top: clamp(36px, 6vw, 72px); }
-.help-page h1.help-title { margin-top: 0; }
+.help .help-title { margin-top: 0; }

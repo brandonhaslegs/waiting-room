@@ -7,7 +7,7 @@
 //   <span class="scrawl" data-scrawl="jonah"><span class="vh">Jonah</span></span>
 //   <span data-scribble="ring">Monate</span>      (ring | box | under)
 //
-// Names on the Interviews page (inside a.episode) write themselves each time you point at the link
+// Names on the Interviews page and the home collages (inside a.episode, a.slide) write themselves each time you point at the link
 // or tab to it, on screens that can hover; the CSS hides them the rest of the time, and always on
 // touch screens (the owner asked). Everywhere else a name writes itself when it comes into view. People who ask their system
 // for reduced motion get the finished name straight away.
@@ -305,7 +305,8 @@
       all.forEach(function (s) { s.visible = true; });
     }
 
-    // A name inside a link (on the Interviews page) waits for the pointer, on screens that can hover:
+    // A name inside a link (a row on the Interviews page, a collage on the home page) waits for the
+    // pointer, on screens that can hover:
     // pointing at the link, or tabbing to it, writes the name again. (With BOIL on, it also shakes
     // harder while pointed at.)
     // The name is written from the point where the pointer came into the link (kept on screen);
@@ -316,6 +317,13 @@
       var vw = document.documentElement.clientWidth;
       var x = e.clientX - r.left - w * 0.06, y = e.clientY - r.top - h * 0.45;
       x = Math.max(8 - r.left, Math.min(x, vw - r.left - w - 8));
+      // a home collage sits beside the next one, in a row that clips what sticks out: keep its
+      // name inside its own collage
+      if (link.classList.contains('slide')) {
+        var box = s.el.parentNode.getBoundingClientRect();
+        x = Math.max(8, Math.min(x, box.width - w - 8));    // 8px for its slight tilt
+        y = Math.max(8, Math.min(y, box.height - h - 8));
+      }
       s.el.style.setProperty('--px', x.toFixed(0) + 'px');
       s.el.style.setProperty('--py', y.toFixed(0) + 'px');
       s.el.classList.add('at-pointer');
@@ -323,8 +331,9 @@
     all.forEach(function (s) {
       var link = s.el.closest('a');
       if (!link) return;
-      if (canHover && link.classList.contains('episode')) { s.onHover = true; s.path.setAttribute('d', ''); }
-      // touch screens: the CSS hides the list's names, so following the link has seen no name written
+      if (canHover && link.matches('.episode, .slide')) { s.onHover = true; s.path.setAttribute('d', ''); }
+      // touch screens: the CSS hides the list's names, so following the link has seen no name
+      // written (the home collages show theirs, written as they come into view)
       if (!canHover && link.classList.contains('episode')) s.unseen = true;
       // Pointer and keyboard focus are tracked apart, so the name is written only when the link
       // first becomes active: clicking a row you already point at (which also focuses it) does

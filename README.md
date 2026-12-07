@@ -5,18 +5,21 @@ waiting for a therapy spot. People talk about that wait in long interviews, with
 
 Live preview: https://brandonhaslegs.github.io/waiting-room/ (kept out of search engines until launch)
 
-![The home page: the WAITING ROOM wordmark split around a white plastic chair, with the latest interview in the corner](screenshots/home.jpg)
+![The home page: the WAITING ROOM wordmark, as big as the screen allows, split around a white plastic chair](screenshots/home.jpg)
 
 ## What it looks like
 
-Each interview opens with a portrait and the person’s name written over it by hand. The text
-is set like a magazine, with pull quotes and photos in mixed sizes that hang into both margins.
+The home page opens with the wordmark filling the screen. Below it, each interview gets a
+collage of three of its photos, with the person’s name written over it by hand.
 
-![The start of Jonah’s interview: portrait with “jonah” handwritten across its top edge, the intro on the right](screenshots/interview.jpg)
+![Two collages of interview photos side by side, “jenni” handwritten across the first](screenshots/collages.jpg)
 
-![A pull quote across the text column, and a second one in the right margin](screenshots/pull-quote.jpg)
+Each interview opens with a portrait and the name written across it. The text runs in one
+column, the same on every page, with photos in mixed sizes that hang into both margins.
 
-![A large photo of Jonah in his studio, reaching from the text into the left column](screenshots/wide-photo.jpg)
+![The start of Jonah’s interview: portrait with “jonah” handwritten across its top edge, the content note on the right](screenshots/interview.jpg)
+
+![A large photo of Jonah’s drawings in a drawer, reaching from the text into the left column](screenshots/wide-photo.jpg)
 
 On phones the layout stacks: the home page, the start of an interview, and the end of one with a
 preview of the next interview.

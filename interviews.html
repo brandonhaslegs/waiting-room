@@ -39,21 +39,8 @@
   <main id="main">
     <section class="section" id="interviews">
       <h1 class="label">Interviews</h1>
-      <ol class="episodes">
-        <li>
-          <a class="episode" href="jonah.html">
-            <span class="ep-top">
-              <span class="ep-num">01</span>
-              <span class="ep-num"><span lang="de">12 Min. Lesezeit</span><span lang="en">13 min read</span></span>
-            </span>
-            <span class="scrawl ep-name" data-scrawl="jonah"><span class="vh">Jonah</span></span>
-            <span class="ep-bottom">
-              <img class="photo" src="images/01-jonah.jpg" alt="" width="1086" height="724">
-              <span class="ep-quote" lang="de">„Hi, mein Name ist Jonah, und ich brauche Hilfe.“</span>
-              <span class="ep-quote" lang="en">“Hi, my name is Jonah, and I need help.”</span>
-            </span>
-          </a>
-        </li>
+      <!-- newest first: put a new interview at the top -->
+      <ol class="episodes" reversed>
         <li>
           <a class="episode" href="jenni.html">
             <span class="ep-top">
@@ -62,8 +49,30 @@
             </span>
             <span class="scrawl ep-name" data-scrawl="jenni"><span class="vh">Jenni</span></span>
             <span class="ep-bottom">
-              <img class="photo" src="images/02-jenni.jpg" alt="" width="724" height="1086">
+              <span class="collage" data-seed="jenni">
+                <img class="photo" src="images/02-jenni.jpg" alt="" loading="lazy" width="724" height="1086">
+                <img class="photo" src="images/02-jenni-worktable.jpg" alt="" loading="lazy" width="724" height="1086">
+                <img class="photo" src="images/02-jenni-mirror.jpg" alt="" loading="lazy" width="724" height="1086">
+              </span>
               <span class="ep-quote" lang="de" data-keep>„Aber es sieht keiner, wie es wirklich ist.“</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="episode" href="jonah.html">
+            <span class="ep-top">
+              <span class="ep-num">01</span>
+              <span class="ep-num"><span lang="de">12 Min. Lesezeit</span><span lang="en">13 min read</span></span>
+            </span>
+            <span class="scrawl ep-name" data-scrawl="jonah"><span class="vh">Jonah</span></span>
+            <span class="ep-bottom">
+              <span class="collage" data-seed="jonah">
+                <img class="photo" src="images/01-jonah.jpg" alt="" loading="lazy" width="1086" height="724">
+                <img class="photo" src="images/01-jonah-hands.jpg" alt="" loading="lazy" width="724" height="1086">
+                <img class="photo" src="images/01-jonah-studio.jpg" alt="" loading="lazy" width="724" height="1086">
+              </span>
+              <span class="ep-quote" lang="de">„Hi, mein Name ist Jonah, und ich brauche Hilfe.“</span>
+              <span class="ep-quote" lang="en">“Hi, my name is Jonah, and I need help.”</span>
             </span>
           </a>
         </li>
