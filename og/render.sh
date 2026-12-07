@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TMP=$(mktemp -d)
-for p in home interviews jonah jenni projekt hilfe; do
+for p in home jonah jenni; do
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
     --allow-file-access-from-files --force-prefers-reduced-motion \
     --window-size=1200,630 --virtual-time-budget=10000 \

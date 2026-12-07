@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Share cards: the 1200 × 630 pictures shown when a page is shared (og:image). One per page,
-     chosen with ?p=home|interviews|jonah|jenni|projekt|hilfe. og/render.sh turns each into
+     chosen with ?p=home|jonah|jenni. og/render.sh turns each into
      images/og-*.jpg with headless Chrome. Not linked from the site. -->
 <html lang="de">
 <head>
@@ -65,31 +65,19 @@ body {
 .mark-a { position: absolute; left: 46px; top: 44px; }
 .mark-b { position: absolute; right: 46px; bottom: 44px; }
 #home .chair { width: 152px; left: 524px; top: 196px; }
-#home .tag { position: absolute; left: 60px; bottom: 52px; font-size: 22px; color: var(--muted); line-height: 1.4; }
 
-/* interviews */
-#interviews .text { max-width: 350px; }
-#interviews .collage { width: 350px; top: 140px; }
-#interviews .c1 { left: 430px; }
-#interviews .c2 { left: 810px; }
-#interviews .scrawl { width: 250px; left: calc(4% + var(--tx) * 14%); top: calc(2% + var(--ty) * 8%); }
-#interviews .num { position: absolute; bottom: -42px; left: 0; font-size: 22px; color: var(--muted); }
 
-/* an interview: number and quote on the left, the collage with the name on the right */
+/* an interview: its number on the left, the collage with the name on the right */
 .interview .collage { width: 600px; right: 44px; top: 50px; }
-.interview .scrawl { width: 420px; left: calc(2% + var(--tx) * 12%); top: calc(4% + var(--ty) * 8%); }
+/* the name written big across the whole card, over the empty side and the photos; it may run
+   off the edges */
+.interview > .scrawl { width: 940px; left: calc(90px + var(--tx) * 80px); }
+/* set by eye, so the curve of each j just runs off the bottom edge */
+#jonah > .scrawl { width: 820px; top: 66px; left: 160px; }
+#jenni > .scrawl { top: 104px; left: 170px; }
 .interview .text { max-width: 480px; }
-.interview .num { color: var(--yellow); margin-bottom: 18px; }
-.interview .quote { font-size: 31px; line-height: 1.4; }
-.interview .quote + .quote { margin-top: 14px; }
+.interview .num { color: var(--text); }
 
-/* projekt */
-#projekt .text { max-width: 700px; }
-#projekt .chair { width: 230px; right: 110px; top: 92px; }
-
-/* hilfe */
-#hilfe .text { max-width: 900px; }
-#hilfe .big { font-size: 40px; margin: 10px 0 18px; }
 </style>
 </head>
 <body>
@@ -97,79 +85,32 @@ body {
 <section class="card" id="home">
   <div class="mark"><span class="mark-a">Waiting</span><span class="mark-b">Room</span></div>
   <span class="chair"><img src="../images/chair.png" alt="" width="474" height="703"></span>
-  <p class="tag">über das warten auf<br>einen therapieplatz<br>in berlin</p>
-</section>
-
-<section class="card" id="interviews">
-  <div class="brand">Waiting Room</div>
-  <div class="text">
-    <p class="label">Interviews</p>
-    <p>Menschen, die auf einen Therapieplatz warten</p>
-    <p class="muted">People waiting for a therapy spot</p>
-  </div>
-  <span class="collage c1" data-seed="jenni">
-    <img class="photo" src="../images/02-jenni.jpg" alt="" width="724" height="1086">
-    <img class="photo" src="../images/02-jenni-worktable.jpg" alt="" width="724" height="1086">
-    <img class="photo" src="../images/02-jenni-mirror.jpg" alt="" width="724" height="1086">
-    <span class="scrawl" data-scrawl="jenni"></span>
-    <span class="num">02</span>
-  </span>
-  <span class="collage c2" data-seed="jonah">
-    <img class="photo" src="../images/01-jonah.jpg" alt="" width="1086" height="724">
-    <img class="photo" src="../images/01-jonah-hands.jpg" alt="" width="724" height="1086">
-    <img class="photo" src="../images/01-jonah-studio.jpg" alt="" width="724" height="1086">
-    <span class="scrawl" data-scrawl="jonah"></span>
-    <span class="num">01</span>
-  </span>
 </section>
 
 <section class="card interview" id="jonah">
   <div class="brand">Waiting Room</div>
   <div class="text">
     <p class="num">01</p>
-    <p class="quote">„Hi, mein Name ist Jonah, und ich brauche Hilfe.“</p>
-    <p class="quote muted">“Hi, my name is Jonah, and I need help.”</p>
   </div>
   <span class="collage" data-seed="jonah">
     <img class="photo" src="../images/01-jonah.jpg" alt="" width="1086" height="724">
     <img class="photo" src="../images/01-jonah-hands.jpg" alt="" width="724" height="1086">
     <img class="photo" src="../images/01-jonah-studio.jpg" alt="" width="724" height="1086">
-    <span class="scrawl" data-scrawl="jonah"></span>
   </span>
+  <span class="scrawl" data-scrawl="jonah"></span>
 </section>
 
 <section class="card interview" id="jenni">
   <div class="brand">Waiting Room</div>
   <div class="text">
     <p class="num">02</p>
-    <p class="quote">„Aber es sieht keiner, wie es wirklich ist.“</p>
   </div>
   <span class="collage" data-seed="jenni">
     <img class="photo" src="../images/02-jenni.jpg" alt="" width="724" height="1086">
     <img class="photo" src="../images/02-jenni-worktable.jpg" alt="" width="724" height="1086">
     <img class="photo" src="../images/02-jenni-mirror.jpg" alt="" width="724" height="1086">
-    <span class="scrawl" data-scrawl="jenni"></span>
   </span>
-</section>
-
-<section class="card" id="projekt">
-  <div class="brand">Waiting Room</div>
-  <span class="chair"><img src="../images/chair.png" alt="" width="474" height="703"></span>
-  <div class="text">
-    <p class="label">Projekt / Project</p>
-    <p>Ein dokumentarisches Fotoprojekt über die Menschen hinter den Wartelisten.</p>
-    <p class="muted">A documentary photo project about the people behind the waiting lists.</p>
-  </div>
-</section>
-
-<section class="card" id="hilfe">
-  <div class="brand">Waiting Room</div>
-  <div class="text">
-    <p class="label">Hilfe / Help</p>
-    <p class="big">Du brauchst jetzt Hilfe?<br><span class="muted">Need help right now?</span></p>
-    <p>TelefonSeelsorge, rund um die Uhr, kostenlos und anonym: 0800 111 0 111</p>
-    <p>Im Notfall: 112</p>
-  </div>
+  <span class="scrawl" data-scrawl="jenni"></span>
 </section>
 
 <script>
@@ -210,6 +151,15 @@ body {
       .sort(function (a, b) { return b._area - a._area; })
       .forEach(function (img, k) { img.style.zIndex = k + 1; });
   });
+</script>
+<script>
+  // Names are written at once, finished, so the screenshot never catches one half written or
+  // not yet started: every name counts as in view, and the page asks for reduced motion.
+  delete window.IntersectionObserver;
+  var mm = window.matchMedia.bind(window);
+  window.matchMedia = function (q) {
+    return /prefers-reduced-motion: reduce/.test(q) ? { matches: true, media: q } : mm(q);
+  };
 </script>
 <script src="../scrawl.js"></script>
 </body>
