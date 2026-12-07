@@ -218,7 +218,7 @@ html:not(.js) .teaser .scrawl > .vh { font-size: 16px; }
 /* Below the cover: photos from the interviews in a row you swipe or scroll sideways (Pia asked
    for this in place of the "latest interview" callout). Each photo shows whole, all at one
    height, and opens its interview. Arrows on screens with a mouse; no autoplay. */
-.home .hero { min-height: calc(100svh - 50px); }   /* site.js sets the exact height */
+.home .hero { min-height: calc(86svh - 50px); }   /* site.js sets the exact height, leaving a strip of the slideshow peeking in */
 .home-slides { padding: clamp(28px, 5vw, 56px) 0 0; }
 .slides-head {
   display: flex; align-items: baseline; justify-content: space-between;

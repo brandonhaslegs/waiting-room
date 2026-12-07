@@ -102,7 +102,7 @@
     var g = parseFloat(getComputedStyle(hero).paddingLeft);
     var W = hero.clientWidth - 2 * g;
     var header = document.querySelector('.site-header');
-    // the cover fills the first screen under the header; the slideshow and the text follow below
+    // the cover fills the first screen under the header, bar a strip where the slideshow peeks in
     // measured in CSS's small viewport height, which holds still while a phone's address bar
     // slides in and out (window.innerHeight does not)
     var probe = document.createElement('div');
@@ -110,7 +110,14 @@
     document.body.appendChild(probe);
     var screenH = probe.getBoundingClientRect().height || window.innerHeight;
     probe.remove();
-    var H = screenH - (header ? header.offsetHeight : 0);
+    // a strip of the slideshow peeks in at the bottom (its label and the tops of the photos), so it
+    // is plain there is more below
+    var slides = document.querySelector('.home-slides'), firstPhoto = document.querySelector('.slides .collage');
+    var PEEK = slides && firstPhoto
+      ? firstPhoto.getBoundingClientRect().top - slides.getBoundingClientRect().top + Math.min(70, 0.07 * screenH)
+      : 0;
+    PEEK = Math.round(Math.min(PEEK, 0.22 * screenH));
+    var H = screenH - (header ? header.offsetHeight : 0) - PEEK;
 
     // The tagline: beside the chair, in the gap between the words, where the screen is wide
     // enough; under ROOM, in the bottom left corner, where it is not.
