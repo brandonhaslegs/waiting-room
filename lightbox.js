@@ -13,15 +13,19 @@
     dlg.innerHTML = '<img alt="">' +
       '<button type="button" class="lightbox-close" aria-label="Schließen / Close">×</button>';
     document.body.appendChild(dlg);
-    var big = dlg.querySelector('img'), current = -1;
+    dlg.tabIndex = -1;
+    var big = dlg.querySelector('img'), current = -1, byPointer = false;
 
     // the photos on screen: each photo is in the page twice on Jonah's page, once per language
     function shown() { return imgs.filter(function (i) { return i.offsetParent !== null; }); }
-    function open(img) {
+    // opened by a click or tap: no focus ring on the × now, nor on the photo when it closes
+    // (a keyboard keeps both, so you can see where you are)
+    function open(img, pointer) {
+      if (!dlg.open) byPointer = !!pointer;
       current = shown().indexOf(img);
       big.src = img.currentSrc || img.src;
       big.alt = img.alt;
-      if (!dlg.open) dlg.showModal();
+      if (!dlg.open) { dlg.showModal(); if (byPointer) dlg.focus(); }
     }
     function step(d) {
       var list = shown();
@@ -33,12 +37,17 @@
     imgs.forEach(function (img) {
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
-      img.addEventListener('click', function () { open(img); });
+      img.addEventListener('click', function (e) { open(img, e.detail > 0); });
       img.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
       });
     });
     dlg.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('close', function () {
+      if (byPointer) setTimeout(function () {
+        if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+      }, 0);
+    });
     dlg.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') step(1);
       if (e.key === 'ArrowLeft') step(-1);

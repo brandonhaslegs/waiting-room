@@ -426,6 +426,7 @@ html:not(.js) .scrawl > .vh {
   padding: var(--gutter); border: 0; background: rgb(11 11 11 / 0.97); cursor: zoom-out;
 }
 .lightbox[open] { display: grid; place-items: center; }
+.lightbox:focus { outline: none; }
 .lightbox::backdrop { background: transparent; }
 /* The photo always fits the screen. Its limits are in screen units: a percentage height would
    refer to the grid row, which has no set height, so browsers ignore it and tall photos overflow. */
