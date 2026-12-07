@@ -108,6 +108,11 @@ a:hover { color: var(--text); text-decoration-color: currentColor; }
 .nav a:hover { color: var(--text); }
 .nav a + a::before { content: "•"; margin: 0 0.8ch; color: var(--faint); }
 .lang-toggle { display: flex; }
+/* tight: still one line, with plain spacing instead of the bullets and smaller gaps */
+.site-header.tight { column-gap: 1.5ch; }
+.site-header.tight .nav { gap: 0 1ch; }
+.site-header.tight .lang-toggle button + button::before { margin: 0 0.3ch; }
+.site-header.tight .nav a + a::before { content: none; }
 .site-header.stacked .nav { order: 3; width: 100%; margin-left: 0; gap: 0 1.6ch; }
 .site-header.stacked .nav a + a::before { content: none; }   /* no wrapped line starts with a dot */
 .site-header.stacked .lang-toggle { margin-left: auto; }

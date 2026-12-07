@@ -160,16 +160,24 @@
     hero.style.paddingBottom = ((corner ? Math.max(band, teaserH) : band) + GAP + g) + 'px';
   }
 
-  // The header on one line where it fits; the pages drop to a line of their own only where not.
+  // The header on one line where it fits, tightened if need be; the pages drop to a line of their
+  // own only where even that does not fit (the owner asked: as good as never).
   function fitNav() {
     var h = document.querySelector('.site-header');
     if (!h) return;
-    h.classList.remove('stacked');
+    h.classList.remove('tight', 'stacked');
     var items = Array.prototype.filter.call(h.children, function (e) { return e.offsetParent !== null; });
     // wrapped if one item starts below where another ends (they are centred, so tops differ)
-    var rects = items.map(function (e) { return e.getBoundingClientRect(); });
-    var minBottom = Math.min.apply(null, rects.map(function (r) { return r.bottom; }));
-    if (rects.some(function (r) { return r.top >= minBottom - 1; })) h.classList.add('stacked');
+    function wrapped() {
+      var rects = items.map(function (e) { return e.getBoundingClientRect(); });
+      var minBottom = Math.min.apply(null, rects.map(function (r) { return r.bottom; }));
+      return rects.some(function (r) { return r.top >= minBottom - 1; });
+    }
+    // first try one tighter line (no bullets, smaller gaps); only then two lines
+    if (wrapped()) {
+      h.classList.add('tight');
+      if (wrapped()) { h.classList.remove('tight'); h.classList.add('stacked'); }
+    }
   }
   function fit() { fitNav(); fitMark(); }
 
